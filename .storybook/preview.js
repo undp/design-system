@@ -20,12 +20,13 @@ const parameters = {
       date: /Date$/,
     },
   },
-  html: {
-    prettier: {
+  storyHtml: {
+    panelTitle: 'Rendered HTML',
+    prettierOptions: {
       tabWidth: 2,
       useTabs: false,
-      removeComments: true,
     },
+    waitForRender: 100,
   },
   viewport: {
     options: {
@@ -41,13 +42,6 @@ const parameters = {
       transform: (src, storyContext) => renderToHTML(storyContext.storyFn),
       type: 'code',
     }
-  },
-  options: {
-    storySort: {
-      method: 'alphabetical',
-      order: ['Getting started', ['Intro', 'How to use our design system?', 'Browser support', 'Internationalization'], 'Foundation', 'Components', 'Patterns', 'Utilities', 'Templates'],
-      includeNames: true
-    },
   },
   chromatic: {
     modes: {
@@ -76,7 +70,6 @@ const globalTypes = {
   locale: {
     title: 'Locale',
     description: 'locale',
-    defaultValue: 'en',
     toolbar: {
       icon: 'globe',
       title: 'Locale',
@@ -98,7 +91,6 @@ const globalTypes = {
   accent: {
     title: 'Accent color',
     description: 'Define the accent color.',
-    defaultValue: '',
     toolbar: {
       icon: 'paintbrush',
       title: 'Accent color',
@@ -237,7 +229,7 @@ const setColorThemeBackgroundFromArgs = (Story, context) => {
 export default {
   parameters: parameters,
   globalTypes: globalTypes,
-  initialGlobals: { theme: 'light' },
+  initialGlobals: { theme: 'light', locale: 'en', accent: '' },
   decorators: [getLangCode, sbFrameReset, setDirection, setAccentClass, setColorThemeBackgroundFromArgs, initializeComponents],
   tags: ['autodocs', 'autodocs'],
 };

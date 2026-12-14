@@ -21,8 +21,8 @@ const config = {
     // '@chromatic-com/storybook',
     '@storybook/react-webpack5',
     '@storybook/addon-webpack5-compiler-babel',
-    '@whitespace/storybook-addon-html',
-    '@storybook/addon-docs'
+    '@storybook/addon-docs',
+    'storybook-addon-story-html'
   ],
 
   webpackFinal: async config => {
@@ -116,6 +116,7 @@ const config = {
       defaultFilterSelection: 'exclude', // Or 'include'
     }
   },
+  storySorts: [{ method: 'alphabetical', order: ['Getting started', ['Intro', 'How to use our design system?', 'Browser support', 'Internationalization'], 'Foundation', 'Components', 'Patterns', 'Utilities', 'Templates'], includeNames: true }],
 };
 
 export default config;
