@@ -1,4 +1,4 @@
-import { ArgsTable, Meta, Story, Canvas, Anchor } from "@storybook/addon-docs/blocks";
+import { Story, Canvas } from "@storybook/addon-docs/blocks";
 import { PageHero } from "./PageHero";
 import { PageHeroOption } from "./PageHeroOption";
 import BackgroundImg from "../../../../assets/images/herooption.jpg";
