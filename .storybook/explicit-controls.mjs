@@ -8,13 +8,14 @@ import { filterArgTypes } from 'storybook/preview-api';
 export function explicitControls({ argTypes, parameters }) {
   const controls = parameters.controls || {};
   const filteredArgTypes = filterArgTypes(argTypes, controls.include, controls.exclude);
+  const includedControls = Object.entries(filteredArgTypes)
+    .filter(([, argType]) => argType.control && !argType.control.disable && !argType.table?.disable)
+    .map(([key, argType]) => argType.name || key);
 
   parameters.controls = {
     ...controls,
-    ...(!parameters.__isArgsStory && { disable: true }),
-    include: Object.entries(filteredArgTypes)
-      .filter(([, argType]) => argType.control && !argType.control.disable)
-      .map(([key, argType]) => argType.name || key),
+    ...((!parameters.__isArgsStory || includedControls.length === 0) && { disable: true }),
+    include: includedControls,
   };
 
   return argTypes;
