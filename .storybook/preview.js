@@ -3,6 +3,7 @@
 import { allModes } from './modes'
 import renderToHTML from './renderToHTML'
 import { addons } from 'storybook/preview-api';
+import { explicitControls } from './explicit-controls.mjs';
 
 // include base styling globally
 import '!style-loader!css-loader!sass-loader!../docs/css/components/documentation.min.css'
@@ -229,6 +230,7 @@ const setColorThemeBackgroundFromArgs = (Story, context) => {
 export default {
   parameters: parameters,
   globalTypes: globalTypes,
+  argTypesEnhancers: [explicitControls],
   initialGlobals: { theme: 'light', locale: 'en', accent: '' },
   decorators: [getLangCode, sbFrameReset, setDirection, setAccentClass, setColorThemeBackgroundFromArgs, initializeComponents],
   tags: ['autodocs', 'autodocs'],
