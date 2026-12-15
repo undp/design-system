@@ -1,6 +1,6 @@
 {
   "version": "2.1.0",
-  "generatedAt": "2026-12-15T09:18:33.872Z",
+  "generatedAt": "2026-12-15T10:12:16.265Z",
   "totalComponents": 95,
   "statusSummary": {
     "draft": 0,
@@ -1485,7 +1485,10 @@
       },
       "status": "stable",
       "storyFile": "stories/Atom/Typography/Heading/Heading.stories.js",
-      "stories": [],
+      "stories": [
+        "HeadingScale",
+        "HeadingStory"
+      ],
       "assets": {
         "css": [],
         "js": []
@@ -1519,7 +1522,11 @@
       },
       "status": "stable",
       "storyFile": "stories/Atom/Typography/Lists/Lists.stories.js",
-      "stories": [],
+      "stories": [
+        "UnorderedList",
+        "OrderedList",
+        "DescriptionList"
+      ],
       "assets": {
         "css": [],
         "js": []
