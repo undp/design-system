@@ -1,4 +1,5 @@
-import { Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { PageHero } from "./PageHero";
 import { PageHeroOption } from "./PageHeroOption";
 import BackgroundImg from "../../../../assets/images/herooption.jpg";
@@ -117,7 +118,7 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Components/UI components/Hero/Page/PageHeroOption",
   argTypes: {
     Variant: {
@@ -209,30 +210,7 @@ export default {
             </li>
           </ol>
 
-          <Canvas>
-            <Story name="Page hero tall image">
-              {(args, { globals: { locale } }) => {
-                const caption = getCaptionForLocale(locale);
-                const cta = { label: caption.cta, for_primary: "Arrow" };
-                return (
-                  <PageHeroOption
-                    data={caption.herodata}
-                    title={caption.title}
-                    subtitle={caption?.subtitle}
-                    overline={caption?.content}
-                    variant={args.Variant}
-                    active={"default"}
-                    imgsrc={caption.imgsrc}
-                    imgsrc2={caption.imgsrc2}
-                    imgalt={caption.imgalt}
-                    videosrc={caption.videosrc}
-                    cta={cta}
-                    {...args}
-                  ></PageHeroOption>
-                );
-              }}
-            </Story>
-          </Canvas>
+          <Canvas of={PageHeroOptionStory} />
 
           <h3>Usage:</h3>
 
@@ -250,7 +228,9 @@ export default {
               <code>data-viewport="true"</code> attribute to your HTML element.
             </li>
             <li>
-              If title wraps unexpectedly because of long words - the component automatically uses the fitTitle utility to adjust font size. No additional configuration needed.
+              If title wraps unexpectedly because of long words - the component
+              automatically uses the fitTitle utility to adjust font size. No
+              additional configuration needed.
             </li>
           </ul>
 
@@ -289,15 +269,11 @@ export default {
             When the page is opened, the contents of the card appear beside the
             image.
           </p>
-
-
-
-
         </>
       ),
     },
   },
-};
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -320,5 +296,7 @@ const Template = (args, { globals: { locale } }) => {
   );
 };
 
-export const PageHeroOptionStory = Template.bind({});
-PageHeroOptionStory.storyName = "Page Hero Tall Option";
+export const PageHeroOptionStory = meta.story({
+  render: Template,
+  name: "Page Hero Tall Option",
+});

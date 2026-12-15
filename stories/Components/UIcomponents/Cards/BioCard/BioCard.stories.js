@@ -1,8 +1,9 @@
-import React from 'react';
-import { Canvas, Meta, Story } from '@storybook/addon-docs/blocks';
-import { BioCard } from './BioCard';
-import img from '../../../../assets/images/bio.jpg';
-import img2 from '../../../../assets/images/modal.png';
+import preview from "#.storybook/preview";
+import React from "react";
+import { Canvas } from "@storybook/addon-docs/blocks";
+import { BioCard } from "./BioCard";
+import img from "../../../../assets/images/bio.jpg";
+import img2 from "../../../../assets/images/modal.png";
 
 const getCaptionForLocale = (locale) => {
   switch (locale) {
@@ -68,7 +69,7 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Components/UI components/Cards/Bio card",
   argTypes: {
     size: {
@@ -92,67 +93,93 @@ export default {
         <>
           <h1>Bio Content Card</h1>
 
-          <p>A bio card is a profile summary of an author/leader along with their profile picture.</p>
+          <p>
+            A bio card is a profile summary of an author/leader along with their
+            profile picture.
+          </p>
 
           <h3>Overview</h3>
 
-          <p>A bio card showcases a contributor’s name, title, photo, and a summary of their background and work. It also contains a CTA to open more information in a lightbox modal.</p>
+          <p>
+            A bio card showcases a contributor’s name, title, photo, and a
+            summary of their background and work. It also contains a CTA to open
+            more information in a lightbox modal.
+          </p>
 
-          <p>A bio card is usually displayed with a story or article that the user has contributed to. It is an entry point to a more detailed description of the contributor when clicked on.</p>
+          <p>
+            A bio card is usually displayed with a story or article that the
+            user has contributed to. It is an entry point to a more detailed
+            description of the contributor when clicked on.
+          </p>
 
           <h4>When to use:</h4>
 
-          <p>To give a brief introduction of the author/contributor of the article or story and act as an entry point to more information in a lightbox modal.</p>
+          <p>
+            To give a brief introduction of the author/contributor of the
+            article or story and act as an entry point to more information in a
+            lightbox modal.
+          </p>
 
           <h3>Formatting</h3>
 
           <h4>Default</h4>
 
-          <p>The bio card consists of a user’s first and last names, title, a summary of their background/work, a profile picture, and a CTA that opens up a lightbox modal highlighting salient information about the user.</p>
+          <p>
+            The bio card consists of a user’s first and last names, title, a
+            summary of their background/work, a profile picture, and a CTA that
+            opens up a lightbox modal highlighting salient information about the
+            user.
+          </p>
 
           <h3>Content</h3>
 
-          <p>The bio card requires a profile image, first and last name, title, profile summary, and a CTA that opens the lightbox modal with more information.</p>
+          <p>
+            The bio card requires a profile image, first and last name, title,
+            profile summary, and a CTA that opens the lightbox modal with more
+            information.
+          </p>
 
           <h3>Behaviors</h3>
 
           <h4>States</h4>
 
-          <p>The bio card has a default and hover state. On hover, an accent color overlay is displayed over the profile photo.</p>
+          <p>
+            The bio card has a default and hover state. On hover, an accent
+            color overlay is displayed over the profile photo.
+          </p>
 
-          <Canvas>
-            <Story name="BioCard">
-              {(args) => (
-                <BioCard
-                contenttile={caption.title}
-                contentname={caption.name}
-                descriptionText={caption.descriptionText}
-                descriptionText2={caption.descriptionText2}
-                button={caption.btnlabel}
-                alt={"feature card"}
-                image={img}
-                image2={img2}
-                {...args}
-              ></BioCard>
-              )}
-            </Story>
-          </Canvas>
+          <Canvas of={BioCardStory} />
 
           <h3>Usage</h3>
 
           <ul>
-            <li>Choose the size either large or medium from the control tab on canvas.</li>
-            <li>Copy the HTML from the HTML tab in the canvas and include the CSS and JS files listed below.</li>
-            <li>Add the <code>data-undpds-component="modal"</code> attribute to the container element to enable automatic initialization.</li>
-            <li>If you want left-right animation, add <code>data-viewport=”true”</code> attribute to your HTML element and include <code>viewport.min.js</code> file.</li>
-            <li>If you want to add a modal on click, include <code>modal.min.js</code>. </li>
+            <li>
+              Choose the size either large or medium from the control tab on
+              canvas.
+            </li>
+            <li>
+              Copy the HTML from the HTML tab in the canvas and include the CSS
+              and JS files listed below.
+            </li>
+            <li>
+              Add the <code>data-undpds-component="modal"</code> attribute to
+              the container element to enable automatic initialization.
+            </li>
+            <li>
+              If you want left-right animation, add{" "}
+              <code>data-viewport=”true”</code> attribute to your HTML element
+              and include <code>viewport.min.js</code> file.
+            </li>
+            <li>
+              If you want to add a modal on click, include{" "}
+              <code>modal.min.js</code>.{" "}
+            </li>
           </ul>
           <h4>Example:</h4>
           <pre>
             <code>
-              &lt;div class="grid-x" data-undpds-component="modal"&gt;
-                &lt;!-- BioCard content --&gt;
-              &lt;/div&gt;
+              &lt;div class="grid-x" data-undpds-component="modal"&gt; &lt;!--
+              BioCard content --&gt; &lt;/div&gt;
             </code>
           </pre>
           <h3>CSS and JS References</h3>
@@ -162,53 +189,76 @@ export default {
           <p>Add the base layout style from:</p>
 
           <ul>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css</a></li>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/bio-card.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/bio-card.min.css</a></li>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/modal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/modal.min.css</a></li>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css</a></li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/bio-card.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/bio-card.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/modal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/modal.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css
+              </a>
+            </li>
           </ul>
 
           <h4>JS:</h4>
 
           <ul>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/modal.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/modal.min.js</a></li>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js</a></li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/modal.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/modal.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js
+              </a>
+            </li>
           </ul>
 
           <h3>Interactions</h3>
 
           <ul>
             <li>The hover state is applied to the profile image only.</li>
-            <li>Clicking the bio card opens the information in a lightbox modal.</li>
+            <li>
+              Clicking the bio card opens the information in a lightbox modal.
+            </li>
             <li>The bio card should never be used without the modal.</li>
           </ul>
-
-          
-
-          
-
         </>
       ),
-    }
-  }
-};
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
   return (
     <BioCard
-          contenttile={caption.title}
-          contentname={caption.name}
-          descriptionText={caption.descriptionText}
-          descriptionText2={caption.descriptionText2}
-          button={caption.btnlabel}
-          alt={"feature card"}
-          image={img}
-          image2={img2}
-          {...args}
-        ></BioCard>
+      contenttile={caption.title}
+      contentname={caption.name}
+      descriptionText={caption.descriptionText}
+      descriptionText2={caption.descriptionText2}
+      button={caption.btnlabel}
+      alt={"feature card"}
+      image={img}
+      image2={img2}
+      {...args}
+    ></BioCard>
   );
-}
+};
 
-export const BioCardStory = Template.bind({});
-BioCardStory.storyName = "Bio Card";
+export const BioCardStory = meta.story({
+  render: Template,
+  name: "Bio Card",
+});

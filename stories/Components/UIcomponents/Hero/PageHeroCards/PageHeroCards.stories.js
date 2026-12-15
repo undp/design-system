@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { CountryCardHero } from "./PageHeroCards";
 import field_2 from "../../../../assets/images/field_2.jpg";
 import field from "../../../../assets/images/field.jpg";
@@ -89,7 +90,8 @@ const getCaptionForLocale = (locale) => {
           },
         ],
         title: "«НІХТО НЕ ЗЛЯКАВСЯ ВІДПОВІДАЛЬНОСТІ»",
-        subtitle: "Незважаючи на небезпеку, українські енергетики продовжують працювати",
+        subtitle:
+          "Незважаючи на небезпеку, українські енергетики продовжують працювати",
       };
       return ukText;
     case "arabic":
@@ -267,132 +269,208 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Components/UI components/Hero/Page/Page hero - cards",
-  component: {CountryCardHero},
+  component: { CountryCardHero },
   parameters: {
     docs: {
-        page: () => (
-            <>
-              <h1>Page hero - Cards</h1>
+      page: () => (
+        <>
+          <h1>Page hero - Cards</h1>
 
-              <p>The Page Hero Cards are cards with text and images.</p>
+          <p>The Page Hero Cards are cards with text and images.</p>
 
-              <h3>Overview</h3>
+          <h3>Overview</h3>
 
-              <p>The Page Hero Card component is a multi-usage component that creates boxes that are usually teasing some kind of content like Image, Text, Subtitle, and Breadcrumb. Animation and country card molecules are used for creating this card.</p>
+          <p>
+            The Page Hero Card component is a multi-usage component that creates
+            boxes that are usually teasing some kind of content like Image,
+            Text, Subtitle, and Breadcrumb. Animation and country card molecules
+            are used for creating this card.
+          </p>
 
-              <h4>When to use:</h4>
+          <h4>When to use:</h4>
 
-              <p>When the website needs to grab the user's attention to a particular page.</p>
+          <p>
+            When the website needs to grab the user's attention to a particular
+            page.
+          </p>
 
-              <h3>Formatting</h3>
+          <h3>Formatting</h3>
 
-              <h4>Default</h4>
+          <h4>Default</h4>
 
-              <p>It consists of a grid with title, subtitle, and image.</p>
+          <p>It consists of a grid with title, subtitle, and image.</p>
 
-              <h3>Content</h3>
+          <h3>Content</h3>
 
-              <p>The Page Hero Card consists of text in the topmost part of the card and images in the bottom part of the card.</p>
+          <p>
+            The Page Hero Card consists of text in the topmost part of the card
+            and images in the bottom part of the card.
+          </p>
 
-              <h3>Behaviors</h3>
+          <h3>Behaviors</h3>
 
-              <h4>States</h4>
+          <h4>States</h4>
 
-              <p>There is only one default state for the page hero card.</p>
+          <p>There is only one default state for the page hero card.</p>
 
-              <Canvas>
-                <Story
-                  name="Page hero - cards"
-                >
-                  {(args, { globals: { locale } }) => {
-                    const caption = getCaptionForLocale(locale);
-                    return (
-                      <CountryCardHero
-                        data={caption.countrydata}
-                        title={caption.title}
-                        subtitle={caption.subtitle}
-                      ></CountryCardHero>
-                    );
-                  }}
-                </Story>
-              </Canvas>
+          <Canvas of={PageHeroCardsStory} />
 
-              <h3>Usage:</h3>
+          <h3>Usage:</h3>
 
-              <ul>
-                <li>Copy HTML from the HTML tab of canvas.</li>
-                <li>Make sure to remove <code>swiper-slider-0 swiper-initialized swiper-horizontal swiper-pointer-events</code> classes, remove ID and <code>aria-label</code> attribute.</li>
-                <li>Include CSS and JS files listed below.</li>
-                <li>Include Swiper library from here: <a href="https://swiperjs.com/get-started">https://swiperjs.com/get-started</a> in your HTML page.</li>
-                {/* <li>Initialize swiper by calling <code>swiper('.pagehero-cards-items')</code> function.</li> */}
-                {/* <li>If you are using left-to-right animation, please add <code>data-viewport="true"</code> attribute to your HTML element and include <code>viewport.min.js</code>.</li> */}
-                <li>Refer to <a href="https://github.com/undp/design-system/wiki/Swiper-documentation">this document</a> for Swiper integration & options.</li>
-              </ul>
-              <h4>Method 1: Automatic Initialization (Recommended)</h4>
-              <ul>
-                <li>Include Swiper library from <a href="https://swiperjs.com/get-started">here</a> in your HTML page.</li>
-                <li>Include the component initializer script:
-                  <code>&lt;script src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js"&gt;&lt;/script&gt;</code>
-                </li>
-                <li>Add the required data attributes to your hero cards element:
-                  <code>data-undpds-component="swiper" data-selector=".pagehero-cards-items" data-arrows-selector="false"</code>
-                </li>
-                <li>The swiper will initialize automatically when the page loads - no JavaScript calls required!</li>
-              </ul>
+          <ul>
+            <li>Copy HTML from the HTML tab of canvas.</li>
+            <li>
+              Make sure to remove{" "}
+              <code>
+                swiper-slider-0 swiper-initialized swiper-horizontal
+                swiper-pointer-events
+              </code>{" "}
+              classes, remove ID and <code>aria-label</code> attribute.
+            </li>
+            <li>Include CSS and JS files listed below.</li>
+            <li>
+              Include Swiper library from here:{" "}
+              <a href="https://swiperjs.com/get-started">
+                https://swiperjs.com/get-started
+              </a>{" "}
+              in your HTML page.
+            </li>
+            {/* <li>Initialize swiper by calling <code>swiper('.pagehero-cards-items')</code> function.</li> */}
+            {/* <li>If you are using left-to-right animation, please add <code>data-viewport="true"</code> attribute to your HTML element and include <code>viewport.min.js</code>.</li> */}
+            <li>
+              Refer to{" "}
+              <a href="https://github.com/undp/design-system/wiki/Swiper-documentation">
+                this document
+              </a>{" "}
+              for Swiper integration & options.
+            </li>
+          </ul>
+          <h4>Method 1: Automatic Initialization (Recommended)</h4>
+          <ul>
+            <li>
+              Include Swiper library from{" "}
+              <a href="https://swiperjs.com/get-started">here</a> in your HTML
+              page.
+            </li>
+            <li>
+              Include the component initializer script:
+              <code>
+                &lt;script
+                src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js"&gt;&lt;/script&gt;
+              </code>
+            </li>
+            <li>
+              Add the required data attributes to your hero cards element:
+              <code>
+                data-undpds-component="swiper"
+                data-selector=".pagehero-cards-items"
+                data-arrows-selector="false"
+              </code>
+            </li>
+            <li>
+              The swiper will initialize automatically when the page loads - no
+              JavaScript calls required!
+            </li>
+          </ul>
 
-              <h4>Method 2: Manual Initialization (Traditional)</h4>
-              <ul>
-                <li>Include Swiper library from <a href="https://swiperjs.com/get-started">here</a> in your HTML page.</li>
-                <li>Include <code>swiper.min.js</code> in your HTML.</li>
-                <li>Call the initialization function directly in your JavaScript:
-                  <code>swiper('.pagehero-cards-items', false);</code>
-                </li>
-              </ul>
-              <p>Additional options:</p>
-              <ul>
-                <li>If you are using left-to-right animation, please add <code>data-viewport="true"</code> attribute to your HTML element and include <code>viewport.min.js</code>.</li>
-                <li>Refer to <a href="https://github.com/undp/design-system/wiki/Swiper-documentation">this document</a> for Swiper integration & options.</li>
-              </ul>    
-              <h3>CSS and JS References</h3>
+          <h4>Method 2: Manual Initialization (Traditional)</h4>
+          <ul>
+            <li>
+              Include Swiper library from{" "}
+              <a href="https://swiperjs.com/get-started">here</a> in your HTML
+              page.
+            </li>
+            <li>
+              Include <code>swiper.min.js</code> in your HTML.
+            </li>
+            <li>
+              Call the initialization function directly in your JavaScript:
+              <code>swiper('.pagehero-cards-items', false);</code>
+            </li>
+          </ul>
+          <p>Additional options:</p>
+          <ul>
+            <li>
+              If you are using left-to-right animation, please add{" "}
+              <code>data-viewport="true"</code> attribute to your HTML element
+              and include <code>viewport.min.js</code>.
+            </li>
+            <li>
+              Refer to{" "}
+              <a href="https://github.com/undp/design-system/wiki/Swiper-documentation">
+                this document
+              </a>{" "}
+              for Swiper integration & options.
+            </li>
+          </ul>
+          <h3>CSS and JS References</h3>
 
-              <h4>CSS:</h4>
+          <h4>CSS:</h4>
 
-              <p>Add the base layout style from:</p>
+          <p>Add the base layout style from:</p>
 
-              <ul>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css</a></li>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/pagehero-cards.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/pagehero-cards.min.css</a></li>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/country-card.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/country-card.min.css</a></li>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css</a></li>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/swiper.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/swiper.min.css</a></li>
-              </ul>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/pagehero-cards.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/pagehero-cards.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/country-card.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/country-card.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/swiper.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/swiper.min.css
+              </a>
+            </li>
+          </ul>
 
-              <h4>JS:</h4>
+          <h4>JS:</h4>
 
-              <ul>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/swiper.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/swiper.min.js</a></li>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js</a></li>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js</a> (for automatic initialization)</li>
-              </ul>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/swiper.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/swiper.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js
+              </a>{" "}
+              (for automatic initialization)
+            </li>
+          </ul>
 
-              <h3>Interactions</h3>
+          <h3>Interactions</h3>
 
-              <ul>
-                <li>When the page is opened, the text appears over the image.</li>
-                <li>When clicked on the image, the image lifts up a bit.</li>
-              </ul>
-
-              
-
-              
-
-            </>
-        )
-    }
-  }
-}
+          <ul>
+            <li>When the page is opened, the text appears over the image.</li>
+            <li>When clicked on the image, the image lifts up a bit.</li>
+          </ul>
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -403,7 +481,9 @@ const Template = (args, { globals: { locale } }) => {
       subtitle={caption.subtitle}
     ></CountryCardHero>
   );
-}
+};
 
-export const PageHeroCardsStory = Template.bind({});
-PageHeroCardsStory.storyName = "Page Hero - Cards";
+export const PageHeroCardsStory = meta.story({
+  render: Template,
+  name: "Page Hero - Cards",
+});

@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { ParallaxGallery } from "./ParallaxGallery";
 import galleryImg1 from "../../../../assets/images/parallax-gallery-img1.jpg";
 import galleryImg2 from "../../../../assets/images/parallax-gallery-img2.jpg";
@@ -81,7 +82,7 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Components/UI components/Gallery/Parallax gallery",
   argTypes: {
     Background: {
@@ -94,135 +95,169 @@ export default {
   },
   parameters: {
     docs: {
-        page: () => (
-            <>
-              <h1>Parallax Gallery</h1>
+      page: () => (
+        <>
+          <h1>Parallax Gallery</h1>
 
-              <p>The Parallax Gallery is a trend where the images move at a different speed than the content.</p>
+          <p>
+            The Parallax Gallery is a trend where the images move at a different
+            speed than the content.
+          </p>
 
-              <h3>Overview</h3>
+          <h3>Overview</h3>
 
-              <p>The Parallax Gallery component is created for showing gallery, designation, and images in a particular section. It is a multi-usage component that creates teasing kinds of content.</p>
+          <p>
+            The Parallax Gallery component is created for showing gallery,
+            designation, and images in a particular section. It is a multi-usage
+            component that creates teasing kinds of content.
+          </p>
 
-              <h3>When to use:</h3>
+          <h3>When to use:</h3>
 
-              <p>To create engaging and interactive content.</p>
+          <p>To create engaging and interactive content.</p>
 
-              <h3>Formatting</h3>
+          <h3>Formatting</h3>
 
-              <h4>Default</h4>
+          <h4>Default</h4>
 
-              <p>It consists of a gallery of images, descriptions, and CTA links.</p>
+          <p>
+            It consists of a gallery of images, descriptions, and CTA links.
+          </p>
 
-              <h3>Content</h3>
+          <h3>Content</h3>
 
-              <p>Parallax Gallery has Default or Gray backgrounds.</p>
+          <p>Parallax Gallery has Default or Gray backgrounds.</p>
 
-              <h3>Behaviors</h3>
+          <h3>Behaviors</h3>
 
-              <h4>States</h4>
+          <h4>States</h4>
 
-              <p>There are two states: Default and Mobile.</p>
+          <p>There are two states: Default and Mobile.</p>
 
+          <ul>
+            <li>
+              <strong>Default</strong>
               <ul>
-                <li><strong>Default</strong>
-                  <ul>
-                    <li>Default background:</li>
-                    <li>Gray background:</li>
-                  </ul>
-                </li>
-                <li><strong>Mobile</strong>
-                  <ul>
-                    <li>Default background:</li>
-                    <li>Gray background:</li>
-                  </ul>
-                </li>
+                <li>Default background:</li>
+                <li>Gray background:</li>
               </ul>
-
-              <Canvas>
-                <Story
-                  name="Parallax gallery"
-                >
-                  {(args, { globals: { locale } }) => {
-                    const caption = getCaptionForLocale(locale);
-                    return (
-                      <ParallaxGallery
-                        titleText={caption.titleText}
-                        descText={caption.descText}
-                        buttonText={caption.buttonText}
-                        galleryimg1={caption.galleryimg1}
-                        galleryimg2={caption.galleryimg2}
-                        galleryimg3={caption.galleryimg3}
-                        galleryimg4={caption.galleryimg4}
-                        {...args}
-                      ></ParallaxGallery>
-                    );
-                  }}
-                </Story>
-              </Canvas>
-
-              <h3>Usage:</h3>
-
+            </li>
+            <li>
+              <strong>Mobile</strong>
               <ul>
-                <li>Copy the HTML from the HTML Tab of canvas and include CSS and JS in the ‘CSS and JS References’ section.</li>
-                {/* <li>Initialize the parallaxEffect by calling <code>parallaxEffect('.parallax-gallery-images', '.column', 'top center', 'bottom+=15% center', 'vertical', 'all');</code> function in your JS file.</li> */}
-                <li>Refer to <a href="https://github.com/undp/design-system/wiki/Parallax-documentation">this document</a> for Parallax integration & options.</li>
+                <li>Default background:</li>
+                <li>Gray background:</li>
               </ul>
-              <h4>Method 1: Automatic Initialization (Recommended)</h4>
-              <ul>
-                <li>Include the component initializer script:
-                  <code>&lt;script src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js"&gt;&lt;/script&gt;</code>
-                </li>
-                <li>Add the required data attributes to your parallax gallery element:
-                  <code>data-undpds-component="parallax"</code> and <code>data-options</code> with a JSON configuration.
-                </li>
-                <li>The data-options should contain values for: triggerElement, targetSelector, triggerHook, endTriggerHook, direction, and breakpoints.</li>
-                <li>The parallax effect will initialize automatically when the page loads - no JavaScript calls required!</li>
+            </li>
+          </ul>
 
-              </ul>
-              <p>See the component code for an example of the data-options format.</p>
-              <h4>Method 2: Manual Initialization (Traditional)</h4>
-              <ul>
-                <li>Include <code>parallax.min.js</code> in your HTML.</li>
-                <li>Call the initialization function directly in your JavaScript:
-                  <code>parallaxEffect('.parallax-gallery-images', '.column', 'top center', 'bottom+=15% center', 'vertical', 'all');</code>
-                </li>
-              </ul>
+          <Canvas of={ParallaxGalleryStory} />
 
+          <h3>Usage:</h3>
 
-              <h3>CSS and JS References</h3>
+          <ul>
+            <li>
+              Copy the HTML from the HTML Tab of canvas and include CSS and JS
+              in the ‘CSS and JS References’ section.
+            </li>
+            {/* <li>Initialize the parallaxEffect by calling <code>parallaxEffect('.parallax-gallery-images', '.column', 'top center', 'bottom+=15% center', 'vertical', 'all');</code> function in your JS file.</li> */}
+            <li>
+              Refer to{" "}
+              <a href="https://github.com/undp/design-system/wiki/Parallax-documentation">
+                this document
+              </a>{" "}
+              for Parallax integration & options.
+            </li>
+          </ul>
+          <h4>Method 1: Automatic Initialization (Recommended)</h4>
+          <ul>
+            <li>
+              Include the component initializer script:
+              <code>
+                &lt;script
+                src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js"&gt;&lt;/script&gt;
+              </code>
+            </li>
+            <li>
+              Add the required data attributes to your parallax gallery element:
+              <code>data-undpds-component="parallax"</code> and{" "}
+              <code>data-options</code> with a JSON configuration.
+            </li>
+            <li>
+              The data-options should contain values for: triggerElement,
+              targetSelector, triggerHook, endTriggerHook, direction, and
+              breakpoints.
+            </li>
+            <li>
+              The parallax effect will initialize automatically when the page
+              loads - no JavaScript calls required!
+            </li>
+          </ul>
+          <p>
+            See the component code for an example of the data-options format.
+          </p>
+          <h4>Method 2: Manual Initialization (Traditional)</h4>
+          <ul>
+            <li>
+              Include <code>parallax.min.js</code> in your HTML.
+            </li>
+            <li>
+              Call the initialization function directly in your JavaScript:
+              <code>
+                parallaxEffect('.parallax-gallery-images', '.column', 'top
+                center', 'bottom+=15% center', 'vertical', 'all');
+              </code>
+            </li>
+          </ul>
 
-              <h4>CSS:</h4>
+          <h3>CSS and JS References</h3>
 
-              <p>Add the base layout style from</p>
+          <h4>CSS:</h4>
 
-              <ul>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">Base Layout Style</a></li>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/parallax-gallery.min.css">Parallax Gallery CSS</a></li>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">CTA Link CSS</a></li>
-              </ul>
+          <p>Add the base layout style from</p>
 
-              <h4>JS:</h4>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+                Base Layout Style
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/parallax-gallery.min.css">
+                Parallax Gallery CSS
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">
+                CTA Link CSS
+              </a>
+            </li>
+          </ul>
 
-              <ul>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/parallax.min.js">Parallax JS</a></li>
-              </ul>
+          <h4>JS:</h4>
 
-              <p>The parallax effect is implemented using vanilla JavaScript with scroll event listeners and does not require external animation libraries.</p>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/parallax.min.js">
+                Parallax JS
+              </a>
+            </li>
+          </ul>
 
-              <h3>Interactions</h3>
+          <p>
+            The parallax effect is implemented using vanilla JavaScript with
+            scroll event listeners and does not require external animation
+            libraries.
+          </p>
 
-              <p>On the opening of the page and scrolling, images move.</p>
+          <h3>Interactions</h3>
 
-
-
-
-
-            </>
-        )
-    }
-}
-}
+          <p>On the opening of the page and scrolling, images move.</p>
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -238,7 +273,9 @@ const Template = (args, { globals: { locale } }) => {
       {...args}
     ></ParallaxGallery>
   );
-}
+};
 
-export const ParallaxGalleryStory = Template.bind({});
-ParallaxGalleryStory.storyName = "Parallax Gallery";
+export const ParallaxGalleryStory = meta.story({
+  render: Template,
+  name: "Parallax Gallery",
+});

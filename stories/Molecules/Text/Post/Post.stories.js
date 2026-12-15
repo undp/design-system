@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { Post } from "./Post";
 
 const getCaptionForLocale = (locale) => {
@@ -59,56 +60,74 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
-  title: "Components/UI components/Text/Post block", 
+const meta = preview.meta({
+  title: "Components/UI components/Text/Post block",
   component: Post,
   parameters: {
     docs: {
-        page: () => (
-            <>
-              <h1>Post Block</h1>
+      page: () => (
+        <>
+          <h1>Post Block</h1>
 
-              <p>The Post Block Component defines a section of information data with some items - header title, date, Description. <code>H2</code>, <code>H5</code>, and <code>H6</code> atoms tags are used for creating this section.</p>
+          <p>
+            The Post Block Component defines a section of information data with
+            some items - header title, date, Description. <code>H2</code>,{" "}
+            <code>H5</code>, and <code>H6</code> atoms tags are used for
+            creating this section.
+          </p>
 
-              <p>It is divided into two variations - First with Description option and Second without description option.</p>
+          <p>
+            It is divided into two variations - First with Description option
+            and Second without description option.
+          </p>
 
-              <h3>Post block are of 2 types</h3>
+          <h3>Post block are of 2 types</h3>
 
-              <h4>Post Block with Description</h4>
+          <h4>Post Block with Description</h4>
 
-              <Canvas of={PostWithDescription} />
+          <Canvas of={PostWithDescription.input} />
 
-              <h4>Post Block without Description</h4>
+          <h4>Post Block without Description</h4>
 
-              <Canvas of={PostWithoutDescription} />
+          <Canvas of={PostWithoutDescription.input} />
 
-              <h3>Usage</h3>
+          <h3>Usage</h3>
 
-              <ul>
-                <li>Take HTML from the HTML tab in canvas.</li>
-                <li>Include CSS and JS from the 'CSS and JS References' section.</li>
-              </ul>
+          <ul>
+            <li>Take HTML from the HTML tab in canvas.</li>
+            <li>
+              Include CSS and JS from the 'CSS and JS References' section.
+            </li>
+          </ul>
 
-              <h3>CSS and JS References</h3>
+          <h3>CSS and JS References</h3>
 
-              <h4>CSS:</h4>
-              <p>Add the base style only, located at <strong>dist/css/base-minimal.min.css</strong> along with the following:</p>
-              <ul>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/post.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/post.min.css</a></li>
-              </ul>
+          <h4>CSS:</h4>
+          <p>
+            Add the base style only, located at{" "}
+            <strong>dist/css/base-minimal.min.css</strong> along with the
+            following:
+          </p>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/post.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/post.min.css
+              </a>
+            </li>
+          </ul>
 
-              <h4>JS:</h4>
-              <p><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js</a> (optional for viewport animation)</p>
-
-              
-
-              
-
-            </>
-        )
-    }
-  }
-}
+          <h4>JS:</h4>
+          <p>
+            <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+              https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js
+            </a>{" "}
+            (optional for viewport animation)
+          </p>
+        </>
+      ),
+    },
+  },
+});
 
 const PostTemplate = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -119,7 +138,7 @@ const PostTemplate = (args, { globals: { locale } }) => {
       descriptionText={caption.description}
     ></Post>
   );
-}
+};
 
 const PostWithoutDescTemplate = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -129,10 +148,14 @@ const PostWithoutDescTemplate = (args, { globals: { locale } }) => {
       descriptionText={caption.description}
     ></Post>
   );
-}
+};
 
-export const PostWithDescription = PostTemplate.bind({});
-PostWithDescription.storyName = "Post block with description";
+export const PostWithDescription = meta.story({
+  render: PostTemplate,
+  name: "Post block with description",
+});
 
-export const PostWithoutDescription = PostWithoutDescTemplate.bind({});
-PostWithoutDescription.storyName = "Post block without description";
+export const PostWithoutDescription = meta.story({
+  render: PostWithoutDescTemplate,
+  name: "Post block without description",
+});

@@ -139,5 +139,14 @@
     "esbuild@0.28.2": true,
     "@parcel/watcher@2.6.0": true,
     "core-js@3.51.0": true
+  },
+  "imports": {
+    "#*": [
+      "./*",
+      "./*.ts",
+      "./*.tsx",
+      "./*.js",
+      "./*.jsx"
+    ]
   }
 }

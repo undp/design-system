@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { CountryHomepage } from "./CountryHomepage";
 import { getCaptionForLocale as footerData } from "../../Organism/Footer/FooterUtils.js";
 import { statsArray as statssliderdata } from "../../Patterns/StatsSlider/StatsSliderUtils.js";
@@ -119,18 +120,17 @@ const getCaptionForLocale = (locale) => {
       return engText;
     case "ukrainian":
       const ukText = {
-        titlename: [
-          "«НІХТО НЕ ЗЛЯКАВСЯ ",
-          <br />,
-          "ВІДПОВІДАЛЬНОСТІ»",
-        ],
+        titlename: ["«НІХТО НЕ ЗЛЯКАВСЯ ", <br />, "ВІДПОВІДАЛЬНОСТІ»"],
         text: "Україна",
         btnlabel: "ЧИТАТИ ДАЛІ",
         subtitle:
           "Незважаючи на небезпеку, українські енергетики продовжують працювати",
-        imgsrc: "https://www.undp.org/sites/g/files/zskgke326/files/styles/full_hero_1392x940/public/2023-05/IMG_9127.jpg?h=e5aec6c8&itok=-J1yZOFX",
-        imgsrc2: "https://www.undp.org/sites/g/files/zskgke326/files/styles/full_hero_1392x940/public/2023-05/IMG_9127.jpg?h=e5aec6c8&itok=-J1yZOFX",
-        imgalt: "https://www.undp.org/sites/g/files/zskgke326/files/styles/full_hero_1392x940/public/2023-05/IMG_9127.jpg?h=e5aec6c8&itok=-J1yZOFX",
+        imgsrc:
+          "https://www.undp.org/sites/g/files/zskgke326/files/styles/full_hero_1392x940/public/2023-05/IMG_9127.jpg?h=e5aec6c8&itok=-J1yZOFX",
+        imgsrc2:
+          "https://www.undp.org/sites/g/files/zskgke326/files/styles/full_hero_1392x940/public/2023-05/IMG_9127.jpg?h=e5aec6c8&itok=-J1yZOFX",
+        imgalt:
+          "https://www.undp.org/sites/g/files/zskgke326/files/styles/full_hero_1392x940/public/2023-05/IMG_9127.jpg?h=e5aec6c8&itok=-J1yZOFX",
         videosrc: BackgroundVideo,
         featureddata: [
           {
@@ -369,8 +369,7 @@ const getCaptionForLocale = (locale) => {
           },
           {
             contenttile: "အကြောင်းအရာ TAG",
-            contentname:
-              "Sierra Leone အမျိုးသားလူ့ဖွံ့ဖြိုးတိုးတက်မှုအစီရင်ခံစာ 2019",
+            contentname: "Sierra Leone အမျိုးသားလူ့ဖွံ့ဖြိုးတိုးတက်မှုအစီရင်ခံစာ 2019",
             descriptionText:
               "“လူသားအဖြစ်ဆိုးများစွာနဲ့ ငွေကြေးအရင်းအမြစ် ကန့်သတ်ချက်တွေနဲ့ ရင်ဆိုင်ရရင်တောင် Sierra Leone ဟာ ခံနိုင်ရည်ရှိမှုကို ပြသခဲ့ပါတယ်။",
             button: "ပိုပြီးဖတ်ပါ",
@@ -379,8 +378,7 @@ const getCaptionForLocale = (locale) => {
           },
           {
             contenttile: "အကြောင်းအရာ TAG",
-            contentname:
-              "Sierra Leone အမျိုးသားလူ့ဖွံ့ဖြိုးတိုးတက်မှုအစီရင်ခံစာ 2019",
+            contentname: "Sierra Leone အမျိုးသားလူ့ဖွံ့ဖြိုးတိုးတက်မှုအစီရင်ခံစာ 2019",
             descriptionText:
               "“လူသားအဖြစ်ဆိုးများစွာနဲ့ ငွေကြေးအရင်းအမြစ် ကန့်သတ်ချက်တွေနဲ့ ရင်ဆိုင်ရရင်တောင် Sierra Leone ဟာ ခံနိုင်ရည်ရှိမှုကို ပြသခဲ့ပါတယ်။",
             button: "ပိုပြီးဖတ်ပါ",
@@ -599,193 +597,332 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Templates/Country homepage rtl",
-  tags: ['deprecated'],
+  tags: ["deprecated"],
   parameters: {
     docs: {
-        page: () => (
-            <>
-
-<style>
-  {`
+      page: () => (
+        <>
+          <style>
+            {`
   .sbdocs-preview {display: none}
   `}
-</style>
- <h1>Country Homepage</h1>
+          </style>
+          <h1>Country Homepage</h1>
 
-<p>A country homepage has all the list of content related to one particular country.</p>
+          <p>
+            A country homepage has all the list of content related to one
+            particular country.
+          </p>
 
-<h3>Overview</h3>
-<p>
-    A country homepage has a content list related to one specific country. This includes content lists like articles, publications, success stories, blogs, etc.
+          <h3>Overview</h3>
+          <p>
+            A country homepage has a content list related to one specific
+            country. This includes content lists like articles, publications,
+            success stories, blogs, etc.
+          </p>
 
-</p>
+          <h3>Template Structure</h3>
+          <p>
+            The following components are used to create the “Article Page”
+            template in the design system:
+          </p>
+          <ul>
+            <li>Country header</li>
+            <li>
+              Homepage Hero - Homepage Hero images are large sized images with
+              text in front of the image and present at the top of the homepage.
+            </li>
+            <li>
+              Group of featured cards - Featured card groups that will have CTA
+              links (this can be just #).
+            </li>
+            <li>Background image(color) with text</li>
+            <li>Title for success stories</li>
+            <li>Pagewide featured content card</li>
+            <li>Group of content cards</li>
+            <li>Secondary button, no arrow</li>
+            <li>
+              Stats slider - Group of cards arranged horizontally in two rows
+              that slide in from opposite directions on page scroll.
+            </li>
+            <li>Text title - Take action</li>
+            <li>Group of image reveal cards</li>
+            <li>Standard footer</li>
+            <li>Performance</li>
+          </ul>
+          <p>
+            The page performance will be optimized by considering the following:
+          </p>
+          <ul>
+            <li>Lazy load</li>
+            <li>
+              Use appropriate media renditions based on the client’s viewpoint.
+            </li>
+            <li>
+              Load common/static elements asynchronously (static navigation,
+              menus, countries list, etc)
+            </li>
+            <li>
+              Optimize assets loading - inline important CSS, defer bulky assets
+              calls, preconnect to required origins, etc)
+            </li>
+            <li>
+              Optimize transitions and animations so above-the-fold elements are
+              always loaded first and available for viewers before the rest of
+              the page is processed.
+            </li>
+          </ul>
 
-<h3>Template Structure</h3>
-<p>The following components are used to create the “Article Page” template in the design system:</p>
-<ul>
-    <li>Country header</li>
-    <li>Homepage Hero - Homepage Hero images are large sized images with text in front of the image and present at the top of the homepage.</li>
-    <li>Group of featured cards - Featured card groups that will have CTA links (this can be just #).</li>
-    <li>Background image(color) with text</li>
-    <li>Title for success stories</li>
-    <li>Pagewide featured content card</li>
-    <li>Group of content cards</li>
-    <li>Secondary button, no arrow</li>
-    <li>Stats slider - Group of cards arranged horizontally in two rows that slide in from opposite directions on page scroll.</li>
-    <li>Text title - Take action</li>
-    <li>Group of image reveal cards</li>
-    <li>Standard footer</li>
-    <li>Performance</li>
-</ul>
-<p>The page performance will be optimized by considering the following:</p>
-<ul>
-    <li>Lazy load</li>
-    <li>Use appropriate media renditions based on the client’s viewpoint.</li>
-    <li>Load common/static elements asynchronously (static navigation, menus, countries list, etc)</li>
-    <li>Optimize assets loading - inline important CSS, defer bulky assets calls, preconnect to required origins, etc)</li>
-    <li>Optimize transitions and animations so above-the-fold elements are always loaded first and available for viewers before the rest of the page is processed.</li>
-</ul>
+          <h3>Usage</h3>
+          <p>
+            Copy HTML from the HTML tab of Canvas and include CSS and JS file in
+            ‘CSS and JS References’ section.
+          </p>
+          <p>
+            Initialize navigation, language switcher, accordion, statsHover,
+            swiper, and parallax effect by calling below mentioned functions:
+          </p>
+          <ul>
+            <li>navigationInitialize();</li>
+            <li>langSwitch();</li>
+            <li>
+              accordion('[data-accordion="mobile"]', '.footer-panel', 'active');
+            </li>
+            <li>swiper('.stats-card-slider');</li>
+            <li>parallaxEffect('.stats-card-slider');</li>
+          </ul>
+          <p>
+            Refer{" "}
+            <a href="https://github.com/undp/design-system/wiki/Swiper-documentation">
+              this document
+            </a>{" "}
+            for Swiper integration & options.
+          </p>
+          <p>
+            Refer{" "}
+            <a href="https://github.com/undp/design-system/wiki/Parallax-documentation">
+              this document
+            </a>{" "}
+            for Parallax integration & options.
+          </p>
+          <p>
+            If you want to add left-right animation then add{" "}
+            <code>data-viewport=”true”</code> attribute to your HTML element.
+          </p>
 
-<h3>Usage</h3>
-<p>Copy HTML from the HTML tab of Canvas and include CSS and JS file in ‘CSS and JS References’ section.</p>
-<p>Initialize navigation, language switcher, accordion, statsHover, swiper, and parallax effect by calling below mentioned functions:</p>
-<ul>
-    <li>navigationInitialize();</li>
-    <li>langSwitch();</li>
-    <li>accordion('[data-accordion="mobile"]', '.footer-panel', 'active');</li>
-    <li>swiper('.stats-card-slider');</li>
-    <li>parallaxEffect('.stats-card-slider');</li>
-</ul>
-<p>Refer <a href="https://github.com/undp/design-system/wiki/Swiper-documentation">this document</a> for Swiper integration & options.</p>
-<p>Refer <a href="https://github.com/undp/design-system/wiki/Parallax-documentation">this document</a> for Parallax integration & options.</p>
-<p>If you want to add left-right animation then add <code>data-viewport=”true”</code> attribute to your HTML element.</p>
+          <h4>CSS and JS References</h4>
 
-<h4>CSS and JS References</h4>
+          <h5>CSS:</h5>
+          <p>
+            Add the base layout style from{" "}
+            <code>dist/css/base-minimal.min.css</code>
+          </p>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/country-site-header.min.css">
+                Country Site Header
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/language-switcher.min.css">
+                Language Switcher
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/menu.min.css">
+                Menu
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mega-menu.min.css">
+                Mega Menu
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mobile-nav.min.css">
+                Mobile Nav
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/homepage-hero.min.css">
+                Homepage Hero
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css">
+                Breadcrumbs
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/headingbig.min.css">
+                Heading Big
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/content-card.min.css">
+                Content Card
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/content-card-with-and-without-image.min.css">
+                Content Card With and Without Image
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/featured-content-card.min.css">
+                Featured Content Card
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">
+                CTA Link
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-wide-card.min.css">
+                Page Wide Card
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/image-card.min.css">
+                Image Card
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/image-reveal-cards.min.css">
+                Image Reveal Cards
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/stats.min.css">
+                Stats
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/stats-cards.min.css">
+                Stats Cards
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/stats-slider.min.css">
+                Stats Slider
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-group.min.css">
+                Input Group
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css">
+                Buttons
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css">
+                Newsletter Signup
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css">
+                Accordion
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css">
+                Footer
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/countryhome-page.min.css">
+                Country Homepage
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/article-page.min.css">
+                Article Page
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/swiper.min.css">
+                Swiper
+              </a>
+            </li>
+          </ul>
 
-<h5>CSS:</h5>
-<p>Add the base layout style from <code>dist/css/base-minimal.min.css</code></p>
-<ul>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/country-site-header.min.css">Country Site Header</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/language-switcher.min.css">Language Switcher</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/menu.min.css">Menu</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mega-menu.min.css">Mega Menu</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mobile-nav.min.css">Mobile Nav</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/homepage-hero.min.css">Homepage Hero</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css">Breadcrumbs</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/headingbig.min.css">Heading Big</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/content-card.min.css">Content Card</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/content-card-with-and-without-image.min.css">Content Card With and Without Image</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/featured-content-card.min.css">Featured Content Card</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">CTA Link</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-wide-card.min.css">Page Wide Card</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/image-card.min.css">Image Card</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/image-reveal-cards.min.css">Image Reveal Cards</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/stats.min.css">Stats</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/stats-cards.min.css">Stats Cards</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/stats-slider.min.css">Stats Slider</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-group.min.css">Input Group</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css">Buttons</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css">Newsletter Signup</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css">Accordion</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css">Footer</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/countryhome-page.min.css">Country Homepage</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/article-page.min.css">Article Page</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/swiper.min.css">Swiper</a></li>
-</ul>
+          <h5>JS:</h5>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js">
+                Navigation
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js">
+                UNDP
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js">
+                Language Switcher
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js">
+                Accordion
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/smooth-bg-change.min.js">
+                Smooth BG Change
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/swiper.min.js">
+                Swiper
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/parallax.min.js">
+                Parallax
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+                Viewport
+              </a>
+            </li>
+          </ul>
 
-<h5>JS:</h5>
-<ul>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js">Navigation</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js">UNDP</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js">Language Switcher</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js">Accordion</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/smooth-bg-change.min.js">Smooth BG Change</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/swiper.min.js">Swiper</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/parallax.min.js">Parallax</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">Viewport</a></li>
-</ul>
+          <p>Add following external libraries:</p>
+          <ul>
+            <li>
+              <a href="https://swiperjs.com/get-started">Swiper</a>
+            </li>
+            <li>
+              <a href="https://greensock.com/docs/v3/Installation?checked=core,scrollTrigger,easePack,slowMo">
+                GSAP
+              </a>
+            </li>
+          </ul>
 
-<p>Add following external libraries:</p>
-<ul>
-    <li><a href="https://swiperjs.com/get-started">Swiper</a></li>
-    <li><a href="https://greensock.com/docs/v3/Installation?checked=core,scrollTrigger,easePack,slowMo">GSAP</a></li>
-</ul>
-
-<Canvas>
-  <Story
-    name="Country homepage rtl"
-  >
-    {(args, { globals: { locale, accent } }) => {
-      const caption = getCaptionForLocale(locale);
-      const navigationData = getNavLinks(locale);
-      const leftNavigationData = navigationData.filter(
-        (item) => item.position === "left"
-      );
-      const rightNavigationData = navigationData.filter(
-        (item) => item.position === "right"
-      );
-      const siteTitleData = getSiteTitle(locale);
-      return (
-        <CountryHomepage
-          herotitle={caption.titlename}
-          headingTop={caption.text}
-          herobtnlabel={caption.btnlabel}
-          herosubtitle={caption.subtitle}
-          heroimgsrc={caption.imgsrc}
-          heroimgalt={caption.imgalt}
-          featureddata={caption.featureddata}
-          featureddataafterwedo={caption.featureddataafterwedo}
-          headertext={caption.headertext}
-          PagewidecardTag={caption.tag}
-          PagewidecardTitle={caption.label1}
-          PagewidecardParagraph={caption.label2}
-          PagewidecardBtnlabel={caption.pagewidecardbtn}
-          whatwedoheader={caption.whatwedoheader}
-          whatwedodescription={caption.whatwedodescription}
-          takeactioncard={takeactioncard(locale)}
-          statHeading={caption.statHeading}
-          storiesHeading={caption.storiesHeading}
-          // featureddataafterwedo={contentcardimagesdata(locale)}
-          StatsSliderData={statssliderdata(locale)}
-          footerData={footerData(locale)}
-          locale={locale}
-          leftNavigationData={leftNavigationData}
-          navigationData={navigationData}
-          rightNavigationData={rightNavigationData}
-          menuData={menuData(locale)}
-          languageswitcherData={Languageswitcher(locale)}
-          locationData={getLocationDataForLocale(locale)}
-          langSelect={getSelectlanguage(locale)}
-          backcaption={getBackForLocale(locale)}
-          siteTitleData={getSiteTitle(locale)}
-          logo={logo}
-          logowhite={logowhite}
-          takeAcrtionHead={caption.takeAcrtionHead}
-          storyBtn={caption.storyBtn}
-          {...args}
-        ></CountryHomepage>
-      );
-    }}
-  </Story>
-</Canvas>
-
-            </>
-
-        )
-    }
-  }
-}
+          <Canvas of={CountryHomepageRTL} />
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale, accent } }) => {
   const caption = getCaptionForLocale(locale);
   const navigationData = getNavLinks(locale);
   const leftNavigationData = navigationData.filter(
-    (item) => item.position === "left"
+    (item) => item.position === "left",
   );
   const rightNavigationData = navigationData.filter(
-    (item) => item.position === "right"
+    (item) => item.position === "right",
   );
   const siteTitleData = getSiteTitle(locale);
   return (
@@ -797,7 +934,10 @@ const Template = (args, { globals: { locale, accent } }) => {
       heroimgsrc={caption.imgsrc}
       heroimgalt={caption.imgalt}
       featureddata={caption.featureddata}
-      featureddataafterwedo={{ ...caption.featureddataafterwedo, ...contentcardimagesdata(locale) }}
+      featureddataafterwedo={{
+        ...caption.featureddataafterwedo,
+        ...contentcardimagesdata(locale),
+      }}
       headertext={caption.headertext}
       PagewidecardTag={caption.tag}
       PagewidecardTitle={caption.label1}
@@ -827,8 +967,9 @@ const Template = (args, { globals: { locale, accent } }) => {
       {...args}
     ></CountryHomepage>
   );
-}
+};
 
-export const CountryHomepageRTL = Template.bind({});
-CountryHomepageRTL.storyName = "Country Homepage RTL";
-
+export const CountryHomepageRTL = meta.story({
+  render: Template,
+  name: "Country Homepage RTL",
+});

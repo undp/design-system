@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas, Source } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas, Source } from "@storybook/addon-docs/blocks";
 import { PublicationPage } from "./PublicationPage";
 import { getCaptionForLocale as footerData } from "../../Organism/Footer/FooterUtils.js";
 import logo from "../../assets/images/undp-logo-blue.svg";
@@ -718,243 +719,353 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Templates/Publication page",
   component: PublicationPage,
   argTypes: {
     locale: {
       control: {
         type: "select",
-        options: ["english", "french", "spanish", "arabic", "burmese", "japanese"],
+        options: [
+          "english",
+          "french",
+          "spanish",
+          "arabic",
+          "burmese",
+          "japanese",
+        ],
       },
     },
   },
   parameters: {
     docs: {
-        page: () => (
-            <>
-<style>
-  {`
+      page: () => (
+        <>
+          <style>
+            {`
   .sbdocs-preview {display: none}
   `}
-</style>
+          </style>
 
-<h1>Publication Page</h1>
+          <h1>Publication Page</h1>
 
-<p>A Publication page has information about important things like copyright, publication details, and legal disclaimers.</p>
+          <p>
+            A Publication page has information about important things like
+            copyright, publication details, and legal disclaimers.
+          </p>
 
-<h3>Overview</h3>
+          <h3>Overview</h3>
 
-<p>In the Publication Page, the user can get important information such as copyright, publication details, and legal disclaimers. Real use case - <a href="https://www.undp.org/publications/fossil-fuel-subsidy-reform-lessons-and-opportunities">https://www.undp.org/publications/fossil-fuel-subsidy-reform-lessons-and-opportunities</a></p>
+          <p>
+            In the Publication Page, the user can get important information such
+            as copyright, publication details, and legal disclaimers. Real use
+            case -{" "}
+            <a href="https://www.undp.org/publications/fossil-fuel-subsidy-reform-lessons-and-opportunities">
+              https://www.undp.org/publications/fossil-fuel-subsidy-reform-lessons-and-opportunities
+            </a>
+          </p>
 
-<h3>Template Structure</h3>
+          <h3>Template Structure</h3>
 
-<p>The following components are used to create the “Article Page” template in the design system:</p>
+          <p>
+            The following components are used to create the “Article Page”
+            template in the design system:
+          </p>
 
-<ul>
-  <li>Global header</li>
-  <li>Breadcrumbs - Creates navigation links for the current pathname based on an opinionated configuration object.</li>
-  <li>Download Card - Download the document in the user preferred language.</li>
-  <li>Read more links - Help users quickly understand the context in which they are placed.</li>
-  <li>Post block without description - Defines a section of information data with some items - Header Title, Date.</li>
-  <li>Paragraph</li>
-  <li>Menu links with label - Consists of multiple clickable items placed at the top of the page.</li>
-  <li>Featured Content Cards - Featured card groups that will have CTA links (this can be just #).</li>
-  <li>View more buttons for showing more featured cards - Call to action that will be performed when the user clicks it.</li>
-  <li>Standard footer</li>
-</ul>
+          <ul>
+            <li>Global header</li>
+            <li>
+              Breadcrumbs - Creates navigation links for the current pathname
+              based on an opinionated configuration object.
+            </li>
+            <li>
+              Download Card - Download the document in the user preferred
+              language.
+            </li>
+            <li>
+              Read more links - Help users quickly understand the context in
+              which they are placed.
+            </li>
+            <li>
+              Post block without description - Defines a section of information
+              data with some items - Header Title, Date.
+            </li>
+            <li>Paragraph</li>
+            <li>
+              Menu links with label - Consists of multiple clickable items
+              placed at the top of the page.
+            </li>
+            <li>
+              Featured Content Cards - Featured card groups that will have CTA
+              links (this can be just #).
+            </li>
+            <li>
+              View more buttons for showing more featured cards - Call to action
+              that will be performed when the user clicks it.
+            </li>
+            <li>Standard footer</li>
+          </ul>
 
-<h3>Performance</h3>
+          <h3>Performance</h3>
 
-<p>The page performance will be optimized by considering the following:</p>
+          <p>
+            The page performance will be optimized by considering the following:
+          </p>
 
-<ul>
-  <li>Lazy load</li>
-  <li>Use appropriate media renditions based on the client’s viewpoint.</li>
-  <li>Load common/static elements asynchronously (static navigation, menus, countries list, etc.)</li>
-  <li>Optimize assets loading - inline important CSS, defer bulky assets calls, preconnect to required origins, etc.</li>
-  <li>Optimize transitions and animations so above-the-fold elements are always loaded first and available for viewers before the rest of the page is processed.</li>
-</ul>
+          <ul>
+            <li>Lazy load</li>
+            <li>
+              Use appropriate media renditions based on the client’s viewpoint.
+            </li>
+            <li>
+              Load common/static elements asynchronously (static navigation,
+              menus, countries list, etc.)
+            </li>
+            <li>
+              Optimize assets loading - inline important CSS, defer bulky assets
+              calls, preconnect to required origins, etc.
+            </li>
+            <li>
+              Optimize transitions and animations so above-the-fold elements are
+              always loaded first and available for viewers before the rest of
+              the page is processed.
+            </li>
+          </ul>
 
-<h3>Usage</h3>
+          <h3>Usage</h3>
 
-<ul>
-  <li>Copy HTML from the HTML tab of Canvas and include CSS and JS file in ‘CSS and JS References’ section.</li>
-  <li>Initialize navigation, language switcher, accordion, filter by calling the below-mentioned functions:</li>
-  <ul>
-    <li>navigationInitialize();</li>
-    <li>langSwitch();</li>
-    <li>accordion('[data-accordion="mobile"]', '.footer-panel', 'active');</li>
-  </ul>
-  <li>If you want to add left-right animation then add <code>data-viewport="true"</code> attribute to your HTML element.</li>
-</ul>
+          <ul>
+            <li>
+              Copy HTML from the HTML tab of Canvas and include CSS and JS file
+              in ‘CSS and JS References’ section.
+            </li>
+            <li>
+              Initialize navigation, language switcher, accordion, filter by
+              calling the below-mentioned functions:
+            </li>
+            <ul>
+              <li>navigationInitialize();</li>
+              <li>langSwitch();</li>
+              <li>
+                accordion('[data-accordion="mobile"]', '.footer-panel',
+                'active');
+              </li>
+            </ul>
+            <li>
+              If you want to add left-right animation then add{" "}
+              <code>data-viewport="true"</code> attribute to your HTML element.
+            </li>
+          </ul>
 
+          <h4>CSS and JS References</h4>
 
-<h4>CSS and JS References</h4>
+          <h5>CSS:</h5>
 
-<h5>CSS:</h5>
+          <p>Add the base layout style from:</p>
 
-<p>Add the base layout style from:</p>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-hero.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-hero.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/progress.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/progress.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/content-card.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/content-card.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/swiper.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/swiper.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar-data.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar-data.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/fluid-image-size-carousel.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/fluid-image-size-carousel.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/generic-page.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/generic-page.min.css
+              </a>
+            </li>
+          </ul>
 
-<ul>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-hero.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-hero.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/progress.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/progress.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/content-card.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/content-card.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/swiper.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/swiper.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar-data.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar-data.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/fluid-image-size-carousel.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/fluid-image-size-carousel.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/generic-page.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/generic-page.min.css</a></li>
-</ul>
+          <h5>JS:</h5>
 
-<h5>JS:</h5>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/scrolling-progressbar.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/scrolling-progressbar.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/sidebar.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/sidebar.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/swiper.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/swiper.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js
+              </a>
+            </li>
+          </ul>
 
-<ul>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/scrolling-progressbar.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/scrolling-progressbar.min.js</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/sidebar.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/sidebar.min.js</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/swiper.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/swiper.min.js</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js</a></li>
-</ul>
+          <p>Add the following external libraries:</p>
 
-<p>Add the following external libraries:</p>
+          <ul>
+            <li>
+              Swiper -{" "}
+              <a href="https://swiperjs.com/get-started">
+                https://swiperjs.com/get-started
+              </a>
+            </li>
+            <li>
+              GSAP -{" "}
+              <a href="https://greensock.com/docs/v3/Installation?checked=core,scrollTrigger,easePack,slowMo">
+                https://greensock.com/docs/v3/Installation?checked=core,scrollTrigger,easePack,slowMo
+              </a>
+            </li>
+          </ul>
 
-<ul>
-  <li>Swiper - <a href="https://swiperjs.com/get-started">https://swiperjs.com/get-started</a></li>
-  <li>GSAP - <a href="https://greensock.com/docs/v3/Installation?checked=core,scrollTrigger,easePack,slowMo">https://greensock.com/docs/v3/Installation?checked=core,scrollTrigger,easePack,slowMo</a></li>
-</ul>
-
-<Canvas>
-  <Story
-    name="Publication page"
-    // parameters={{
-    //   layout: "fullscreen",
-    //   docs: {
-    //     story: {
-    //       inline: false,
-    //       iframeHeight: "100%",
-    //     },
-    //   },
-    //   chromatic: { viewports: process.env.CHROMATIC_VIEWPORTS },
-    // }}
-  >
-    {(args, { globals: { locale, accent } }) => {
-      const caption = getCaptionForLocale(locale);
-      const navigationData = getNavLinks(locale);
-      const leftNavigationData = navigationData.filter(
-        (item) => item.position === "left"
-      );
-      const rightNavigationData = navigationData.filter(
-        (item) => item.position === "right"
-      );
-      return (
-        <PublicationPage
-          data={caption.postheaderdata}
-          active={"default"}
-          download={caption.download}
-          readmore={caption.readmore}
-          image
-          blockHeader={caption.header}
-          blockDescription={caption.description}
-          paragraphTop1={caption.paragraphTop1}
-          paragraphTop2={caption.paragraphTop2}
-          paragraphTop3={caption.paragraphTop3}
-          buttontype={caption.buttonname}
-          relatedPublicationHeading={caption.PublicationHeading}
-          ContentCardWithOutImageData={caption.contentdata}
-          footerData={footerData(locale)}
-          logo={logo}
-          logowhite={logowhite}
-          locale={locale}
-          leftNavigationData={leftNavigationData}
-          navigationData={navigationData}
-          rightNavigationData={rightNavigationData}
-          menuData={menuData(locale)}
-          languageswitcherData={Languageswitcher(locale)}
-          locationData={getLocationDataForLocale(locale)}
-          langSelect={getSelectlanguage(locale)}
-          backcaption={getBackForLocale(locale)}
-          menuTitle1={caption.menuTitle1}
-          menuTitle2={caption.menuTitle2}
-          menuTitle3={caption.menuTitle3}
-          menuTitle4={caption.menuTitle4}
-          menuData1={caption.menuData1}
-          menuData2={caption.menuData2}
-          menuData3={caption.menuData3}
-          menuData4={caption.menuData4}
-          FeaturedCardData={caption.featuredcontentdata}
-          {...args}
-        ></PublicationPage>
-      );
-    }}
-  </Story>
-</Canvas>
-            </>
-        )
-    }
-  }
-}
+          <Canvas of={PublicationPageStory} />
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
-      const navigationData = getNavLinks(locale);
-      const leftNavigationData = navigationData.filter(
-        (item) => item.position === "left"
-      );
-      const rightNavigationData = navigationData.filter(
-        (item) => item.position === "right"
-      );
-      return (
-        <PublicationPage
-          data={caption.postheaderdata}
-          active={"default"}
-          download={caption.download}
-          readmore={caption.readmore}
-          image
-          blockHeader={caption.header}
-          blockDescription={caption.description}
-          paragraphTop1={caption.paragraphTop1}
-          paragraphTop2={caption.paragraphTop2}
-          paragraphTop3={caption.paragraphTop3}
-          buttontype={caption.buttonname}
-          relatedPublicationHeading={caption.PublicationHeading}
-          ContentCardWithOutImageData={caption.contentdata}
-          footerData={footerData(locale)}
-          logo={logo}
-          logowhite={logowhite}
-          locale={locale}
-          leftNavigationData={leftNavigationData}
-          navigationData={navigationData}
-          rightNavigationData={rightNavigationData}
-          menuData={menuData(locale)}
-          languageswitcherData={Languageswitcher(locale)}
-          locationData={getLocationDataForLocale(locale)}
-          langSelect={getSelectlanguage(locale)}
-          backcaption={getBackForLocale(locale)}
-          menuTitle1={caption.menuTitle1}
-          menuTitle2={caption.menuTitle2}
-          menuTitle3={caption.menuTitle3}
-          menuTitle4={caption.menuTitle4}
-          menuData1={caption.menuData1}
-          menuData2={caption.menuData2}
-          menuData3={caption.menuData3}
-          menuData4={caption.menuData4}
-          FeaturedCardData={caption.featuredcontentdata}
-          {...args}
-        ></PublicationPage>
-      );
-}
+  const navigationData = getNavLinks(locale);
+  const leftNavigationData = navigationData.filter(
+    (item) => item.position === "left",
+  );
+  const rightNavigationData = navigationData.filter(
+    (item) => item.position === "right",
+  );
+  return (
+    <PublicationPage
+      data={caption.postheaderdata}
+      active={"default"}
+      download={caption.download}
+      readmore={caption.readmore}
+      image
+      blockHeader={caption.header}
+      blockDescription={caption.description}
+      paragraphTop1={caption.paragraphTop1}
+      paragraphTop2={caption.paragraphTop2}
+      paragraphTop3={caption.paragraphTop3}
+      buttontype={caption.buttonname}
+      relatedPublicationHeading={caption.PublicationHeading}
+      ContentCardWithOutImageData={caption.contentdata}
+      footerData={footerData(locale)}
+      logo={logo}
+      logowhite={logowhite}
+      locale={locale}
+      leftNavigationData={leftNavigationData}
+      navigationData={navigationData}
+      rightNavigationData={rightNavigationData}
+      menuData={menuData(locale)}
+      languageswitcherData={Languageswitcher(locale)}
+      locationData={getLocationDataForLocale(locale)}
+      langSelect={getSelectlanguage(locale)}
+      backcaption={getBackForLocale(locale)}
+      menuTitle1={caption.menuTitle1}
+      menuTitle2={caption.menuTitle2}
+      menuTitle3={caption.menuTitle3}
+      menuTitle4={caption.menuTitle4}
+      menuData1={caption.menuData1}
+      menuData2={caption.menuData2}
+      menuData3={caption.menuData3}
+      menuData4={caption.menuData4}
+      FeaturedCardData={caption.featuredcontentdata}
+      {...args}
+    ></PublicationPage>
+  );
+};
 
-export const PublicationPageStory = Template.bind({});
-PublicationPageStory.storyName = "Publication page";
+export const PublicationPageStory = meta.story({
+  render: Template,
+  name: "Publication page",
+});

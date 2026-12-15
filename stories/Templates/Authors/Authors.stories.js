@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import Authors from "./Authors";
 import { getCaptionForLocale as breadcrumbData } from "../../Components/Navigationcomponents/Breadcrumbs/BreadcrumbsUtils.js";
 import { getCaptionForLocale as contentCardData } from "../../Organism/Blocks/ContentCard/ContentCardUtils.js";
@@ -606,143 +607,259 @@ const getfiltertextForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Templates/Author listing page",
   parameters: {
     docs: {
-        page: () => (
-            <>
-<style>
-  {`
+      page: () => (
+        <>
+          <style>
+            {`
   .sbdocs-preview {display: none}
   `}
-</style>
+          </style>
 
-<h1>Authors Listing</h1>
-<p>An Authors page has all information about every author who is registered on the website.</p>
+          <h1>Authors Listing</h1>
+          <p>
+            An Authors page has all information about every author who is
+            registered on the website.
+          </p>
 
-<h3>Overview</h3>
-<p>Authors page has all the information about every author who is registered on the website. The user will get every information about the authors at one place.</p>
+          <h3>Overview</h3>
+          <p>
+            Authors page has all the information about every author who is
+            registered on the website. The user will get every information about
+            the authors at one place.
+          </p>
 
-<h3>Template Structure</h3>
-<p>The following components are used to create the “Authors Listing” template in the design system:</p>
-<ul>
-    <li>Global header</li>
-    <li>Breadcrumbs - Creates navigation links for the current pathname based on an opinionated configuration object.</li>
-    <li>Title has author name</li>
-    <li>Expanding search bar - Used to search for any specific author</li>
-    <li>Select menu with options (Most posts and Alphabetical)</li>
-    <li>Author Card grid - Has image of the author</li>
-    <li>View more button in case of more content available</li>
-    <li>Standard footer</li>
-</ul>
+          <h3>Template Structure</h3>
+          <p>
+            The following components are used to create the “Authors Listing”
+            template in the design system:
+          </p>
+          <ul>
+            <li>Global header</li>
+            <li>
+              Breadcrumbs - Creates navigation links for the current pathname
+              based on an opinionated configuration object.
+            </li>
+            <li>Title has author name</li>
+            <li>
+              Expanding search bar - Used to search for any specific author
+            </li>
+            <li>Select menu with options (Most posts and Alphabetical)</li>
+            <li>Author Card grid - Has image of the author</li>
+            <li>View more button in case of more content available</li>
+            <li>Standard footer</li>
+          </ul>
 
-<h3>Performance</h3>
-<p>The page performance will be optimized by considering the following:</p>
-<ul>
-    <li>Lazy load</li>
-    <li>Use appropriate media renditions based on the client’s viewpoint.</li>
-    <li>Load common/static elements asynchronously (static navigation, menus, countries list, etc)</li>
-    <li>Optimize assets loading - inline important CSS, defer bulky assets calls, preconnect to required origins, etc)</li>
-    <li>Optimize transitions and animations so above-the-fold elements are always loaded first and available for viewers before the rest of the page is processed</li>
-</ul>
+          <h3>Performance</h3>
+          <p>
+            The page performance will be optimized by considering the following:
+          </p>
+          <ul>
+            <li>Lazy load</li>
+            <li>
+              Use appropriate media renditions based on the client’s viewpoint.
+            </li>
+            <li>
+              Load common/static elements asynchronously (static navigation,
+              menus, countries list, etc)
+            </li>
+            <li>
+              Optimize assets loading - inline important CSS, defer bulky assets
+              calls, preconnect to required origins, etc)
+            </li>
+            <li>
+              Optimize transitions and animations so above-the-fold elements are
+              always loaded first and available for viewers before the rest of
+              the page is processed
+            </li>
+          </ul>
 
-<h3>Usage</h3>
-<ul>
-    <li>Copy HTML from the HTML tab of Canvas and include CSS and JS file in ‘CSS and JS References’ section</li>
-    <li>Initialize navigation, language switcher, accordion, select and filter by calling below mentioned functions.</li>
-    <ul>
-        <li><code>navigationInitialize();</code></li>
-        <li><code>langSwitch();</code></li>
-        <li><code>accordion('[data-accordion="mobile"]', '.footer-panel', 'active');</code></li>
-        <li><code>expandSearch();</code></li>
-        <li><code>select();</code></li>
-    </ul>
-    <li>If you want to add left-right animation then add <code>data-viewport=”true”</code> attribute to your HTML element.</li>
-</ul>
+          <h3>Usage</h3>
+          <ul>
+            <li>
+              Copy HTML from the HTML tab of Canvas and include CSS and JS file
+              in ‘CSS and JS References’ section
+            </li>
+            <li>
+              Initialize navigation, language switcher, accordion, select and
+              filter by calling below mentioned functions.
+            </li>
+            <ul>
+              <li>
+                <code>navigationInitialize();</code>
+              </li>
+              <li>
+                <code>langSwitch();</code>
+              </li>
+              <li>
+                <code>
+                  accordion('[data-accordion="mobile"]', '.footer-panel',
+                  'active');
+                </code>
+              </li>
+              <li>
+                <code>expandSearch();</code>
+              </li>
+              <li>
+                <code>select();</code>
+              </li>
+            </ul>
+            <li>
+              If you want to add left-right animation then add{" "}
+              <code>data-viewport=”true”</code> attribute to your HTML element.
+            </li>
+          </ul>
 
-<h3>CSS and JS References</h3>
+          <h3>CSS and JS References</h3>
 
-<h4>CSS:</h4>
-<p>Add the base layout style from</p>
-<ul>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/global-header.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/global-header.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/language-switcher.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/language-switcher.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/menu.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/menu.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mega-menu.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mega-menu.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mobile-nav.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mobile-nav.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/author-card.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/author-card.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/custom-select.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/custom-select.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/search-expand.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/search-expand.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/authors.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/authors.min.css</a></li>
-</ul>
+          <h4>CSS:</h4>
+          <p>Add the base layout style from</p>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/global-header.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/global-header.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/language-switcher.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/language-switcher.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/menu.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/menu.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mega-menu.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mega-menu.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mobile-nav.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mobile-nav.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/author-card.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/author-card.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/custom-select.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/custom-select.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/search-expand.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/search-expand.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/authors.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/authors.min.css
+              </a>
+            </li>
+          </ul>
 
-<h4>JS:</h4>
-<ul>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/animation.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/animation.min.js</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/expand-search.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/expand-search.min.js</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/select.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/select.min.js</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/author-filter.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/author-filter.min.js</a></li>
-</ul>
+          <h4>JS:</h4>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/animation.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/animation.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/expand-search.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/expand-search.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/select.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/select.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/author-filter.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/author-filter.min.js
+              </a>
+            </li>
+          </ul>
 
-<Canvas>
-  <Story
-    name="Author listing page"
-  >
-    {(args, { globals: { locale, accent } }) => {
-      const filtertext = getfiltertextForLocale(locale);
-      const buttonData = getButtonForLocale(locale);
-      const headingData = getheadingForLocale(locale);
-      const navigationData = getNavLinks(locale);
-      const leftNavigationData = navigationData.filter(
-        (item) => item.position === "left"
-      );
-      const rightNavigationData = navigationData.filter(
-        (item) => item.position === "right"
-      );
-      return (
-        <Authors
-          text={filtertext}
-          buttonData={buttonData}
-          footerData={footerData(locale)}
-          authorData={getCaptionForLocale(locale)}
-          breadcrumbData={breadcrumbData(locale)}
-          headingData={headingData}
-          contentCardData={contentCardData(locale)}
-          locale={locale}
-          leftNavigationData={leftNavigationData}
-          navigationData={navigationData}
-          rightNavigationData={rightNavigationData}
-          menuData={menuData(locale)}
-          languageswitcherData={Languageswitcher(locale)}
-          locationData={getLocationDataForLocale(locale)}
-          langSelect={getSelectlanguage(locale)}
-          backcaption={getBackForLocale(locale)}
-          {...args}
-        ></Authors>
-      );
-    }}
-  </Story>
-</Canvas>
-
-            </>
-        )
-    }
-  }
-}
+          <Canvas of={AuthorsStory} />
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const filtertext = getfiltertextForLocale(locale);
@@ -750,10 +867,10 @@ const Template = (args, { globals: { locale } }) => {
   const headingData = getheadingForLocale(locale);
   const navigationData = getNavLinks(locale);
   const leftNavigationData = navigationData.filter(
-    (item) => item.position === "left"
+    (item) => item.position === "left",
   );
   const rightNavigationData = navigationData.filter(
-    (item) => item.position === "right"
+    (item) => item.position === "right",
   );
   return (
     <Authors
@@ -776,8 +893,9 @@ const Template = (args, { globals: { locale } }) => {
       {...args}
     ></Authors>
   );
-}
+};
 
-export const AuthorsStory = Template.bind({});
-AuthorsStory.storyName = "Authors";
-
+export const AuthorsStory = meta.story({
+  render: Template,
+  name: "Authors",
+});

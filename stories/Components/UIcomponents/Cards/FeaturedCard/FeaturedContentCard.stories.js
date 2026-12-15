@@ -1,7 +1,8 @@
-import React from 'react';
-import { Meta, Story, Canvas } from '@storybook/addon-docs/blocks';
-import { FeaturedContentCard } from './FeaturedContentCard';
-import img from '../../../../assets/images/card2.jpg';
+import preview from "#.storybook/preview";
+import React from "react";
+import { Canvas } from "@storybook/addon-docs/blocks";
+import { FeaturedContentCard } from "./FeaturedContentCard";
+import img from "../../../../assets/images/card2.jpg";
 
 const getCaptionForLocale = (locale) => {
   switch (locale) {
@@ -25,7 +26,8 @@ const getCaptionForLocale = (locale) => {
         featuredcontentdata: [
           {
             contenttile: "ТЕГ ВМІСТУ",
-            contentname: "Програма ПРООН із підвищення стійкості та відновлення",
+            contentname:
+              "Програма ПРООН із підвищення стійкості та відновлення",
             descriptionText:
               "Будучи агентством Організації Об'єднаних Націй, що спеціалізується на питаннях розвитку, ПРООН підтримує стратегічні ініціативи, спрямовані на розвиток потенціалу, аби сприяти всебічному зростанню і сталому людському розвитку. ",
             button: "ЧИТАТИ ДАЛІ",
@@ -183,23 +185,23 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
-  title: 'Components/UI components/Cards/Featured card',
+const meta = preview.meta({
+  title: "Components/UI components/Cards/Featured card",
   argTypes: {
     image: {
-      name: 'Image',
-      options: ['image', 'color'],
-      control: { type: 'inline-radio' },
+      name: "Image",
+      options: ["image", "color"],
+      control: { type: "inline-radio" },
     },
     size: {
-      name: 'Size variant',
-      options: ['large', 'medium', 'small'],
-      control: { type: 'inline-radio' },
+      name: "Size variant",
+      options: ["large", "medium", "small"],
+      control: { type: "inline-radio" },
     },
   },
   args: {
-    image: 'image',
-    size: 'medium',
+    image: "image",
+    size: "medium",
   },
   parameters: {
     docs: {
@@ -207,11 +209,20 @@ export default {
         <>
           <h1>Featured Content Card</h1>
 
-          <p>The Featured Content Card components are cards with information and/or image.</p>
+          <p>
+            The Featured Content Card components are cards with information
+            and/or image.
+          </p>
 
           <h3>Overview</h3>
 
-          <p>The Featured Content Card component defines a card of information with some items - Tag, Title, Image, Paragraph, and CTA Link. It uses a grid system to manage the different sizes. It is a multi-usage component that creates boxes that are usually teasing some kind of content.</p>
+          <p>
+            The Featured Content Card component defines a card of information
+            with some items - Tag, Title, Image, Paragraph, and CTA Link. It
+            uses a grid system to manage the different sizes. It is a
+            multi-usage component that creates boxes that are usually teasing
+            some kind of content.
+          </p>
 
           <h4>When to use:</h4>
 
@@ -221,11 +232,17 @@ export default {
 
           <h4>Default</h4>
 
-          <p>It consists of a grid with title, paragraph, CTA link, and/or image.</p>
+          <p>
+            It consists of a grid with title, paragraph, CTA link, and/or image.
+          </p>
 
           <h3>Content</h3>
 
-          <p>There are two types of featured card components: Featured Card with Image and Featured Card without Image. It consists of three sizes: Small, Default, and Large.</p>
+          <p>
+            There are two types of featured card components: Featured Card with
+            Image and Featured Card without Image. It consists of three sizes:
+            Small, Default, and Large.
+          </p>
 
           <ul>
             <li>Small</li>
@@ -240,33 +257,39 @@ export default {
           <p>There are two states in Featured Cards: Default, Hover.</p>
 
           <ul>
-            <li><strong>Default:</strong> It shows the title, paragraph, CTA link, and image for Featured Card with Image and title, paragraph, and CTA Link for Featured Card without Image.</li>
-            <li><strong>Hover:</strong> In hover state, when the mouse hovers over the Featured Card with Image, the image is displayed. While for Featured Cards without Image, when the mouse hovers over it, yellow color is displayed without image.</li>
+            <li>
+              <strong>Default:</strong> It shows the title, paragraph, CTA link,
+              and image for Featured Card with Image and title, paragraph, and
+              CTA Link for Featured Card without Image.
+            </li>
+            <li>
+              <strong>Hover:</strong> In hover state, when the mouse hovers over
+              the Featured Card with Image, the image is displayed. While for
+              Featured Cards without Image, when the mouse hovers over it,
+              yellow color is displayed without image.
+            </li>
           </ul>
 
           <h4>Featured card</h4>
 
-          <Canvas>
-            <Story name="Featured card">
-              {(args, { globals: { locale, accent } }) => {
-                const caption = getCaptionForLocale(locale);
-                return (
-                  <FeaturedContentCard
-                    data={caption.featuredcontentdata}
-                    headertext={caption.headertext}
-                    {...args}
-                  ></FeaturedContentCard>
-                );
-              }}
-            </Story>
-          </Canvas>
+          <Canvas of={FeaturedContentCardStory} />
 
           <h3>Usage</h3>
 
           <ul>
-            <li>From the control tab of canvas, choose Image control either Image or Color, and Size control either Large, Medium or Small.</li>
-            <li>Copy the HTML from the HTML tab and include the CSS and JS files listed below.</li>
-            <li>If you want to add left-right animation then add data-viewport=”true” attribute to your HTML element and include viewport.min.js.</li>
+            <li>
+              From the control tab of canvas, choose Image control either Image
+              or Color, and Size control either Large, Medium or Small.
+            </li>
+            <li>
+              Copy the HTML from the HTML tab and include the CSS and JS files
+              listed below.
+            </li>
+            <li>
+              If you want to add left-right animation then add
+              data-viewport=”true” attribute to your HTML element and include
+              viewport.min.js.
+            </li>
           </ul>
 
           <h3>CSS and JS References</h3>
@@ -276,15 +299,31 @@ export default {
           <p>Add the base layout style from:</p>
 
           <ul>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css</a></li>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css</a></li>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/featured-content-card.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/featured-content-card.min.css</a></li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/featured-content-card.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/featured-content-card.min.css
+              </a>
+            </li>
           </ul>
 
           <h4>JS:</h4>
 
           <ul>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js</a></li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js
+              </a>
+            </li>
           </ul>
 
           <h3>Interactions</h3>
@@ -293,16 +332,11 @@ export default {
             <li>Hover state applies to the image only.</li>
             <li>By clicking on the CTA Link, the associated page is opened.</li>
           </ul>
-
-
-
-
-
         </>
       ),
-    }
-  }
-};
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -313,7 +347,9 @@ const Template = (args, { globals: { locale } }) => {
       {...args}
     ></FeaturedContentCard>
   );
-}
+};
 
-export const FeaturedContentCardStory = Template.bind({});
-FeaturedContentCardStory.storyName = 'Featured Card';
+export const FeaturedContentCardStory = meta.story({
+  render: Template,
+  name: "Featured Card",
+});
