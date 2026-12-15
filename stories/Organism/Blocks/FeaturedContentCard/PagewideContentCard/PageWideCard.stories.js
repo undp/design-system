@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas, Source } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas, Source } from "@storybook/addon-docs/blocks";
 import { PageWideCard } from "./PageWideCard";
 // import user from '../../../../assets/images/Pagewide.jpg';
 
@@ -23,10 +24,17 @@ const getCaptionForLocale = (locale) => {
     case "ukrainian":
       const ukText = {
         tag: "Блог",
-        label1: [<a href="#">Конкурс грантів для підсилення можливості громад, постраждалих від мінно-вибухової діяльності, шляхом надання комплексної підтримки</a>],
+        label1: [
+          <a href="#">
+            Конкурс грантів для підсилення можливості громад, постраждалих від
+            мінно-вибухової діяльності, шляхом надання комплексної підтримки
+          </a>,
+        ],
         label2: [
           <a href="#">
-            Програма розвитку ООН (ПРООН) запрошує українські неурядові громадські чи благодійні організації, громадські спілки до участі в грантовому конкурсі «Підсилення мо...
+            Програма розвитку ООН (ПРООН) запрошує українські неурядові
+            громадські чи благодійні організації, громадські спілки до участі в
+            грантовому конкурсі «Підсилення мо...
           </a>,
         ],
         btnlabel: "Читати далі",
@@ -52,11 +60,10 @@ const getCaptionForLocale = (locale) => {
         label1: [<a href="#">COVID-19 ၏ လူမှုစီးပွား သက်ရောက်မှု</a>],
         label2: [
           <a href="#">
-            ကမ္ဘာတစ်ဝှမ်းတွင် Covid-19 ၏ လူမှုစီးပွားဆိုင်ရာ သက်ရောက်မှုများကို
-            အကဲဖြတ်ရန် ပြင်ဆင်နေသည့် နိုင်ငံများအား ကုလသမဂ္ဂက
-            ပံ့ပိုးပေးလျက်ရှိသည်။ ဒီအကဲဖြတ်ချက်တွေက ဘာပြောသလဲ၊ ကမ္ဘာ့ကုလသမဂ္ဂနဲ့
-            သူ့ရဲ့လုပ်ဖော်ကိုင်ဖက်တွေက မြေပြင်မှာ မြင်နေရတဲ့ ကပ်ရောဂါကြောင့်
-            ဖြစ်ရတဲ့ အဓိက လူမှုစီးပွားပြဿနာတွေက ဘာတွေလဲ။
+            ကမ္ဘာတစ်ဝှမ်းတွင် Covid-19 ၏ လူမှုစီးပွားဆိုင်ရာ သက်ရောက်မှုများကို အကဲဖြတ်ရန် ပြင်ဆင်နေသည့်
+            နိုင်ငံများအား ကုလသမဂ္ဂက ပံ့ပိုးပေးလျက်ရှိသည်။ ဒီအကဲဖြတ်ချက်တွေက ဘာပြောသလဲ၊ ကမ္ဘာ့ကုလသမဂ္ဂနဲ့
+            သူ့ရဲ့လုပ်ဖော်ကိုင်ဖက်တွေက မြေပြင်မှာ မြင်နေရတဲ့ ကပ်ရောဂါကြောင့် ဖြစ်ရတဲ့ အဓိက
+            လူမှုစီးပွားပြဿနာတွေက ဘာတွေလဲ။
           </a>,
         ],
         btnlabel: "ပိုပြီးဖတ်ပါ",
@@ -92,9 +99,9 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Components/UI components/Pagewide featured content card",
-  component: {PageWideCard},
+  component: { PageWideCard },
   argTypes: {
     Hovercolors: {
       name: "Hover accent color",
@@ -107,101 +114,121 @@ export default {
   },
   parameters: {
     docs: {
-        page: () => (
-            <>
-              <h1>Pagewide Card</h1>
+      page: () => (
+        <>
+          <h1>Pagewide Card</h1>
 
-              <p>The Card pagewide components are cards with information along with an image and CTA link.</p>
+          <p>
+            The Card pagewide components are cards with information along with
+            an image and CTA link.
+          </p>
 
-              <h3>Overview</h3>
+          <h3>Overview</h3>
 
-              <p>The Card pagewide component defines a card of information with some items: Tag, Title, Image, Paragraph, and CTA Link.</p>
+          <p>
+            The Card pagewide component defines a card of information with some
+            items: Tag, Title, Image, Paragraph, and CTA Link.
+          </p>
 
-              <h4>When to use:</h4>
+          <h4>When to use:</h4>
 
-              <p>When a card with data, CTA link, and image is to be displayed.</p>
+          <p>When a card with data, CTA link, and image is to be displayed.</p>
 
-              <h3>Formatting</h3>
+          <h3>Formatting</h3>
 
-              <h4>Default</h4>
+          <h4>Default</h4>
 
-              <p>It consists of a grid with title tag, paragraph, CTA link, and image.</p>
+          <p>
+            It consists of a grid with title tag, paragraph, CTA link, and
+            image.
+          </p>
 
-              <h3>Content</h3>
+          <h3>Content</h3>
 
-              <p>The card pagewide requires an image, some information, a title, a content tag, and a CTA that opens with more information.</p>
+          <p>
+            The card pagewide requires an image, some information, a title, a
+            content tag, and a CTA that opens with more information.
+          </p>
 
-              <h3>Behaviors</h3>
+          <h3>Behaviors</h3>
 
-              <h4>States</h4>
+          <h4>States</h4>
 
-              <p>There are two states for card pagewide components: Default and Hover.</p>
+          <p>
+            There are two states for card pagewide components: Default and
+            Hover.
+          </p>
 
-              <ul>
-                  <li><strong>Default:</strong> It shows the title, paragraph, CTA link, and image for the card with pagewide.</li>
-                  <li><strong>Hover:</strong> In the hover state, when the mouse hovers over the card, an image is displayed. The yellow color is displayed with the image.</li>
-              </ul>
+          <ul>
+            <li>
+              <strong>Default:</strong> It shows the title, paragraph, CTA link,
+              and image for the card with pagewide.
+            </li>
+            <li>
+              <strong>Hover:</strong> In the hover state, when the mouse hovers
+              over the card, an image is displayed. The yellow color is
+              displayed with the image.
+            </li>
+          </ul>
 
-              <Canvas>
-                <Story
-                  name="Pagewide featured content card"
-                >
-                  {(args, { globals: { locale, accent } }) => {
-                    const caption = getCaptionForLocale(locale);
-                    return (
-                      <PageWideCard
-                        label={caption.tag}
-                        title={caption.label1}
-                        paragraph={caption.label2}
-                        button={caption.btnlabel}
-                        {...args}
-                      ></PageWideCard>
-                    );
-                  }}
-                </Story>
-              </Canvas>
+          <Canvas of={PageWideCardStory} />
 
-              <h3>Usage:</h3>
+          <h3>Usage:</h3>
 
-              <ul>
-                  <li>Copy the HTML from the HTML tab into your HTML file.</li>
-                  <li>If you want to add visibility animation, then add <code>data-viewport=”true”</code> attribute to your HTML element and include the <code>viewport.min.js</code> file.</li>
-              </ul>
+          <ul>
+            <li>Copy the HTML from the HTML tab into your HTML file.</li>
+            <li>
+              If you want to add visibility animation, then add{" "}
+              <code>data-viewport=”true”</code> attribute to your HTML element
+              and include the <code>viewport.min.js</code> file.
+            </li>
+          </ul>
 
-              <h3>CSS and JS References</h3>
+          <h3>CSS and JS References</h3>
 
-              <h4>CSS:</h4>
+          <h4>CSS:</h4>
 
-              <p>Add the base layout style from:</p>
+          <p>Add the base layout style from:</p>
 
-              <ul>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css</a></li>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-wide-card.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-wide-card.min.css</a></li>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css</a></li>
-              </ul>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-wide-card.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-wide-card.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css
+              </a>
+            </li>
+          </ul>
 
-              <h4>JS:</h4>
+          <h4>JS:</h4>
 
-              <ul>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js</a></li>
-              </ul>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js
+              </a>
+            </li>
+          </ul>
 
-              <h3>Interactions</h3>
+          <h3>Interactions</h3>
 
-              <ul>
-                  <li>Hover state applies to the image only.</li>
-                  <li>By clicking on the CTA Link, the associated page is opened.</li>
-              </ul>
-
-              
-
-              
-
-            </>
-        )
-    }
-  }
-}
+          <ul>
+            <li>Hover state applies to the image only.</li>
+            <li>By clicking on the CTA Link, the associated page is opened.</li>
+          </ul>
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -214,7 +241,9 @@ const Template = (args, { globals: { locale } }) => {
       {...args}
     ></PageWideCard>
   );
-}
+};
 
-export const PageWideCardStory = Template.bind({});
-PageWideCardStory.storyName = "Pagewide featured content card";
+export const PageWideCardStory = meta.story({
+  render: Template,
+  name: "Pagewide featured content card",
+});

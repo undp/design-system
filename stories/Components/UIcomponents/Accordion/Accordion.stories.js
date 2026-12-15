@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Accordion } from "./Accordion";
 
@@ -54,7 +55,7 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Components/UI components/Accordion",
   component: Accordion,
   argTypes: {
@@ -109,19 +110,7 @@ export default {
           </ul>
           <h3>Formatting</h3>
           <h4>Default</h4>
-          <Canvas>
-            <Story name="Accordion">
-              {(args, { globals: { locale } }) => {
-                const caption = getCaptionForLocale(locale);
-                return (
-                  <Accordion
-                    headerText={caption.header}
-                    descriptionText={caption.description}
-                  ></Accordion>
-                );
-              }}
-            </Story>
-          </Canvas>
+          <Canvas of={AccordionStory} />
           <h4>CSS</h4>
           <p>Add following CSS in your project</p>
           <ul>
@@ -146,19 +135,23 @@ export default {
           </p>
           <h4>Initialization</h4>
           <p>There are two ways to initialize the accordion component:</p>
-          
+
           <h5>Method 1: Automatic Initialization (Recommended)</h5>
           <p>
-            Add the <code>data-undpds-component="accordion"</code> attribute to the accordion element and include the component initializer script:
+            Add the <code>data-undpds-component="accordion"</code> attribute to
+            the accordion element and include the component initializer script:
           </p>
           <pre>
             <code>
-              &lt;script src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.js"&gt;&lt;/script&gt;
+              &lt;script
+              src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.js"&gt;&lt;/script&gt;
             </code>
           </pre>
-          
+
           <h5>Method 2: Manual Initialization</h5>
-          <p>Call the <code>accordion()</code> function in your JavaScript:</p>
+          <p>
+            Call the <code>accordion()</code> function in your JavaScript:
+          </p>
           <pre>
             <code>
               $(document).ready(function() &#123; <br />
@@ -243,13 +236,11 @@ export default {
               back the navigation history while clicking Back button.
             </li>
           </ul>
-          
-          
         </>
       ),
     },
   },
-};
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -261,9 +252,11 @@ const Template = (args, { globals: { locale } }) => {
   );
 };
 
-export const AccordionStory = Template.bind({});
-AccordionStory.storyName = "Accordion";
-AccordionStory.argTypes = {
-  headerText: { table: { disable: true } },
-  descriptionText: { table: { disable: true } },
-};
+export const AccordionStory = meta.story({
+  render: Template,
+  name: "Accordion",
+  argTypes: {
+    headerText: { table: { disable: true } },
+    descriptionText: { table: { disable: true } },
+  },
+});

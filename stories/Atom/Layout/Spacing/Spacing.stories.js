@@ -1,10 +1,11 @@
-import React from 'react';
-import { Meta, Story, Canvas } from '@storybook/addon-docs/blocks';
-import { Spacing } from './Spacing';
-import './spacing.scss';
+import preview from "#.storybook/preview";
+import React from "react";
+import { Canvas } from "@storybook/addon-docs/blocks";
+import { Spacing } from "./Spacing";
+import "./spacing.scss";
 
-export default {
-  title: 'Foundation/Layout/Spacing',
+const meta = preview.meta({
+  title: "Foundation/Layout/Spacing",
   component: Spacing,
   parameters: {
     docs: {
@@ -21,21 +22,19 @@ export default {
           <h3>States</h3>
           <p>There are thirteen states with different spacing widths.</p>
 
-          <Canvas>
-            <Story name="Spacing">
-              <Spacing />
-            </Story>
-          </Canvas>
+          <Canvas of={SpacingStory} />
 
           <h3>Usage</h3>
           <p>
-            Use of standard spaces are already applied on different components. If you want to change the space, that can be done in <strong>stories/assets/scss/_variables.scss</strong>.
+            Use of standard spaces are already applied on different components.
+            If you want to change the space, that can be done in{" "}
+            <strong>stories/assets/scss/_variables.scss</strong>.
           </p>
         </section>
       ),
     },
   },
-};
+});
 
 const Template = () => (
   <div className="spacing-wrapper">
@@ -111,5 +110,7 @@ const Template = () => (
   </div>
 );
 
-export const SpacingStory = Template.bind({});
-SpacingStory.storyName = 'Spacing';
+export const SpacingStory = meta.story({
+  render: Template,
+  name: "Spacing",
+});

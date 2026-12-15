@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { Tertiary } from "./Tertiary";
 
 const getCaptionForLocale = (locale) => {
@@ -53,59 +54,56 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Components/UI components/Text/Tertiary block",
   component: Tertiary,
   parameters: {
     docs: {
-        page: () => (
-            <>
-              <h1>Tertiary Block</h1>
+      page: () => (
+        <>
+          <h1>Tertiary Block</h1>
 
-              <p>The Tertiary Block defines a section of information data with some items - location, country, and description. <code>H2</code>, <code>H4</code>, and <code>P</code> atom tags are used for creating this section.</p>
+          <p>
+            The Tertiary Block defines a section of information data with some
+            items - location, country, and description. <code>H2</code>,{" "}
+            <code>H4</code>, and <code>P</code> atom tags are used for creating
+            this section.
+          </p>
 
-              <Canvas>
-                <Story name="Tertiary block">
-                  {(args, { globals: { locale } }) => {
-                    const caption = getCaptionForLocale(locale);
-                    return (
-                      <Tertiary
-                        headerText={caption.header}
-                        countryText={caption.country}
-                        descriptionText={caption.description}
-                      ></Tertiary>
-                    );
-                  }}
-                </Story>
-              </Canvas>
+          <Canvas of={TertiaryBlockStory} />
 
-              <h3>Usage</h3>
+          <h3>Usage</h3>
 
-              <ul>
-                <li>Take HTML from the HTML tab in canvas.</li>
-                <li>Include CSS and JS from the 'CSS and JS References' section.</li>
-              </ul>
+          <ul>
+            <li>Take HTML from the HTML tab in canvas.</li>
+            <li>
+              Include CSS and JS from the 'CSS and JS References' section.
+            </li>
+          </ul>
 
-              <h3>CSS and JS References</h3>
+          <h3>CSS and JS References</h3>
 
-              <h4>CSS:</h4>
-              <p>Add the base style only, located at <strong>dist/css/base-minimal.min.css</strong> along with the following:</p>
-              <ul>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/teritiary.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/teritiary.min.css</a></li>
-              </ul>
+          <h4>CSS:</h4>
+          <p>
+            Add the base style only, located at{" "}
+            <strong>dist/css/base-minimal.min.css</strong> along with the
+            following:
+          </p>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/teritiary.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/teritiary.min.css
+              </a>
+            </li>
+          </ul>
 
-              <h4>JS:</h4>
-              <p>NA</p>
-
-              
-
-              
-
-            </>
-        )
-    }
-  }
-}
+          <h4>JS:</h4>
+          <p>NA</p>
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -116,7 +114,9 @@ const Template = (args, { globals: { locale } }) => {
       descriptionText={caption.description}
     ></Tertiary>
   );
-}
+};
 
-export const TertiaryBlockStory = Template.bind({});
-TertiaryBlockStory.storyName = "Tertiary block";
+export const TertiaryBlockStory = meta.story({
+  render: Template,
+  name: "Tertiary block",
+});

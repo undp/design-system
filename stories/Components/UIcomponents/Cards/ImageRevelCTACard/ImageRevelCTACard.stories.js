@@ -1,8 +1,9 @@
-import React from 'react';
-import { Meta, Story, Canvas } from '@storybook/addon-docs/blocks';
-import { ImageRevelCard } from './ImageRevelCTACard';
-import img from '../../../../assets/images/cardimage.jpg';
-import imgsmall from '../../../../assets/images/CardImgsmall.jpg';
+import preview from "#.storybook/preview";
+import React from "react";
+import { Canvas } from "@storybook/addon-docs/blocks";
+import { ImageRevelCard } from "./ImageRevelCTACard";
+import img from "../../../../assets/images/cardimage.jpg";
+import imgsmall from "../../../../assets/images/CardImgsmall.jpg";
 
 const getCaptionForLocale = (locale) => {
   switch (locale) {
@@ -24,7 +25,8 @@ const getCaptionForLocale = (locale) => {
       const ukText = {
         data: [
           {
-            contentname: "Програма ПРООН із підвищення стійкості та відновлення",
+            contentname:
+              "Програма ПРООН із підвищення стійкості та відновлення",
             btnlabel: "ЧИТАТИ ДАЛІ",
             link: "#",
             size: "medium-4",
@@ -90,23 +92,23 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
-  title: 'Components/UI components/Cards/Image reveal card',
+const meta = preview.meta({
+  title: "Components/UI components/Cards/Image reveal card",
   argTypes: {
     Size: {
-      name: 'Size variant',
-      options: ['Large', 'Small'],
-      control: { type: 'inline-radio' },
+      name: "Size variant",
+      options: ["Large", "Small"],
+      control: { type: "inline-radio" },
     },
     Hovercolor: {
-      name: 'Hover accent color',
-      options: ['global', 'yellow', 'red', 'green', 'blue'],
-      control: { type: 'inline-radio' },
+      name: "Hover accent color",
+      options: ["global", "yellow", "red", "green", "blue"],
+      control: { type: "inline-radio" },
     },
   },
   args: {
-    Size: 'Large',
-    Hovercolor: 'global',
+    Size: "Large",
+    Hovercolor: "global",
   },
   parameters: {
     docs: {
@@ -114,11 +116,18 @@ export default {
         <>
           <h1>Image Reveal Card</h1>
 
-          <p>Image reveal cards are cards with information about the image and CTA links for detailed information.</p>
+          <p>
+            Image reveal cards are cards with information about the image and
+            CTA links for detailed information.
+          </p>
 
           <h3>Overview</h3>
 
-          <p>The Image reveals card component is a multi-usage component that creates boxes that are usually teasing some kind of content like- Image, Text, and CTA Link.</p>
+          <p>
+            The Image reveals card component is a multi-usage component that
+            creates boxes that are usually teasing some kind of content like-
+            Image, Text, and CTA Link.
+          </p>
 
           <h4>When to use:</h4>
 
@@ -135,8 +144,14 @@ export default {
           <p>There are two types of image reveal card: Medium and Small</p>
 
           <ul>
-            <li><strong>Medium:</strong> Image Reveal Card of medium-size shows the Image and CTA Link. The Text will show on hover.</li>
-            <li><strong>Small:</strong> Image Reveal Card of small size comes with a different Image and CTA Link. The Text will show on hover.</li>
+            <li>
+              <strong>Medium:</strong> Image Reveal Card of medium-size shows
+              the Image and CTA Link. The Text will show on hover.
+            </li>
+            <li>
+              <strong>Small:</strong> Image Reveal Card of small size comes with
+              a different Image and CTA Link. The Text will show on hover.
+            </li>
           </ul>
 
           <h3>Behaviors</h3>
@@ -146,13 +161,16 @@ export default {
           <p>There are 2 states in the Image Reveal Card: Default and Hover.</p>
 
           <ul>
-            <li><strong>Default:</strong> It consists of Image and CTA Link.
+            <li>
+              <strong>Default:</strong> It consists of Image and CTA Link.
               <ul>
                 <li>Medium size</li>
                 <li>Small size</li>
               </ul>
             </li>
-            <li><strong>Hover:</strong> It consists of Image, Text, and CTA Link. It changes appearance when the mouse hovers over it.
+            <li>
+              <strong>Hover:</strong> It consists of Image, Text, and CTA Link.
+              It changes appearance when the mouse hovers over it.
               <ul>
                 <li>Medium size</li>
                 <li>Small size</li>
@@ -162,25 +180,24 @@ export default {
 
           <h4>Image reveal card</h4>
 
-          <Canvas>
-            <Story name="Image reveal card">
-              {(args, { globals: { locale, accent } }) => {
-                const caption = getCaptionForLocale(locale);
-                return (
-                  <ImageRevelCard data={caption.data} {...args}>
-                    {" "}
-                  </ImageRevelCard>
-                );
-              }}
-            </Story>
-          </Canvas>
+          <Canvas of={ImageRevelCTACard} />
 
           <h3>Usage</h3>
 
           <ul>
-            <li>Select size control either Large or Small from the control tab on canvas.</li>
-            <li>Copy the HTML from the HTML tab and include the below listed CSS and JS files.</li>
-            <li>If you want to add left-right animation then add data-viewport=”true” attribute to your HTML element and include viewport.min.js file.</li>
+            <li>
+              Select size control either Large or Small from the control tab on
+              canvas.
+            </li>
+            <li>
+              Copy the HTML from the HTML tab and include the below listed CSS
+              and JS files.
+            </li>
+            <li>
+              If you want to add left-right animation then add
+              data-viewport=”true” attribute to your HTML element and include
+              viewport.min.js file.
+            </li>
           </ul>
 
           <h3>CSS and JS References</h3>
@@ -190,33 +207,47 @@ export default {
           <p>Add the base layout style from:</p>
 
           <ul>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css</a></li>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css</a></li>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/image-revel-cta-card.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/image-revel-cta-card.min.css</a></li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/image-revel-cta-card.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/image-revel-cta-card.min.css
+              </a>
+            </li>
           </ul>
 
           <h4>JS:</h4>
 
           <ul>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js</a></li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js
+              </a>
+            </li>
           </ul>
 
           <h3>Interactions</h3>
 
           <ul>
             <li>Hover state applies to the entire card.</li>
-            <li>By clicking on the CTA Link, the page is forwarded to the detailed information page.</li>
+            <li>
+              By clicking on the CTA Link, the page is forwarded to the detailed
+              information page.
+            </li>
           </ul>
-
-          
-
-          
-
         </>
-      )
-    }
-  }
-};
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -225,7 +256,9 @@ const Template = (args, { globals: { locale } }) => {
       {" "}
     </ImageRevelCard>
   );
-}
+};
 
-export const ImageRevelCTACard = Template.bind({});
-ImageRevelCTACard.storyName = 'Image reveal card';
+export const ImageRevelCTACard = meta.story({
+  render: Template,
+  name: "Image reveal card",
+});

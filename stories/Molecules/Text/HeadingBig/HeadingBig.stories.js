@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { HeadingBig } from "./HeadingBig";
 
 const getCaptionForLocale = (locale) => {
@@ -47,7 +48,7 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Components/UI components/Text/Heading big block",
   component: HeadingBig,
   // argTypes: {
@@ -61,44 +62,72 @@ export default {
   // },
   parameters: {
     docs: {
-        page: () => (
-            <>
-              <style>
-                {`
+      page: () => (
+        <>
+          <style>
+            {`
                       .background_gray {
                         background-color: #edeff0;
                       }
                     `}
-              </style>
-              <h1>Heading Big Block</h1>
+          </style>
+          <h1>Heading Big Block</h1>
 
-              <p>The Heading Block defines a section of information data with some items - Header title, Description and animated background. <code>H2</code> <code>H4</code> atoms tags are used for creating this section.</p>
+          <p>
+            The Heading Block defines a section of information data with some
+            items - Header title, Description and animated background.{" "}
+            <code>H2</code> <code>H4</code> atoms tags are used for creating
+            this section.
+          </p>
 
-              <Canvas className="background_gray" of={HeadingBigStory} />
+          <Canvas className="background_gray" of={HeadingBigStory.input} />
 
-              <h3>Usage</h3>
+          <h3>Usage</h3>
 
-              <ul>
-                  <li>Take HTML from the HTML tab in canvas whichever (select variant you like).</li>
-                  <li>Include CSS and JS from the 'CSS and JS References' section.</li>
-              </ul>
+          <ul>
+            <li>
+              Take HTML from the HTML tab in canvas whichever (select variant
+              you like).
+            </li>
+            <li>
+              Include CSS and JS from the 'CSS and JS References' section.
+            </li>
+          </ul>
 
-              <h3>CSS and JS References</h3>
+          <h3>CSS and JS References</h3>
 
-              <h4>CSS:</h4>
-              <p>Add the base style only, located at <strong>dist/css/base-minimal.min.css</strong> along with the following:</p>
-              <ul>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/headingbig.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/headingbig.min.css</a></li>
-              </ul>
+          <h4>CSS:</h4>
+          <p>
+            Add the base style only, located at{" "}
+            <strong>dist/css/base-minimal.min.css</strong> along with the
+            following:
+          </p>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/headingbig.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/headingbig.min.css
+              </a>
+            </li>
+          </ul>
 
-              <h4>JS:</h4>
-              <p><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/smooth-bg-change.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/smooth-bg-change.min.js</a> background animation</p>
-              <p><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js</a> (optional for viewport animation)</p>
-            </>
-        )
-    }
-  }
-}
+          <h4>JS:</h4>
+          <p>
+            <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/smooth-bg-change.min.js">
+              https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/smooth-bg-change.min.js
+            </a>{" "}
+            background animation
+          </p>
+          <p>
+            <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+              https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js
+            </a>{" "}
+            (optional for viewport animation)
+          </p>
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -111,7 +140,9 @@ const Template = (args, { globals: { locale } }) => {
       {...args}
     ></HeadingBig>
   );
-}
+};
 
-export const HeadingBigStory = Template.bind({});
-HeadingBigStory.storyName = "Heading big block";
+export const HeadingBigStory = meta.story({
+  render: Template,
+  name: "Heading big block",
+});

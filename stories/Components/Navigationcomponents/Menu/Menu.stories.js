@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { Menu } from "./Menu";
 
 const getCaptionForLocale = (locale) => {
@@ -150,7 +151,7 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Components/Navigation components/Menu",
   component: Menu,
   parameters: {
@@ -159,40 +160,24 @@ export default {
         <>
           <h1>Menu</h1>
           <p>
-          The Horizontal Menu consists of multiple clickable items placed at the top of the page. The navigation stays unchanged when browswing through the site and is present on every page.
+            The Horizontal Menu consists of multiple clickable items placed at
+            the top of the page. The navigation stays unchanged when browswing
+            through the site and is present on every page.
           </p>
 
-          <Canvas>
-            <Story name="Menu">
-              {(args) => (
-                <Menu
-                  data={getCaptionForLocale("english")}
-                  role="navigation"
-                  arialabel="menu"
-                  {...args}
-                />
-              )}
-            </Story>
-          </Canvas>
+          <Canvas of={MenuStory} />
         </>
-      )
-    }
-  }
+      ),
+    },
+  },
+});
+
+const Template = (args, { globals: { locale } }) => {
+  const caption = getCaptionForLocale(locale);
+  return <Menu data={caption} role="navigation" arialabel="menu" {...args} />;
 };
 
-const Template =  (args, { globals: { locale } }) => {
-  const caption = getCaptionForLocale(locale);
-  return (
-    <Menu
-      data={caption}
-      role="navigation"
-      arialabel="menu"
-      {...args}
-    />
-  );
-}
-
-export const MenuStory = Template.bind({});
-MenuStory.storyNamer = "Menu";
-
-
+export const MenuStory = meta.story({
+  render: Template,
+  storyNamer: "Menu",
+});

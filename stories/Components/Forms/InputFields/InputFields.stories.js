@@ -1,5 +1,6 @@
+import preview from "#.storybook/preview";
 import React from "react";
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { Inputcomponent } from "./InputFields";
 
 const getCaptionForLocale = (locale) => {
@@ -169,7 +170,7 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Components/Forms/Input fields",
   argTypes: {
     State: {
@@ -266,7 +267,8 @@ export default {
             </li>
             <li>
               <strong>Week:</strong> Input elements of type week create input
-              fields allowing easy entry of a year plus the ISO 8601 week number.
+              fields allowing easy entry of a year plus the ISO 8601 week
+              number.
             </li>
             <li>
               <strong>Month:</strong> Input elements of type month create input
@@ -274,12 +276,12 @@ export default {
             </li>
             <li>
               <strong>Datetime-local:</strong> Input elements of type
-              datetime-local create input controls that let the user easily enter
-              both a date and a time.
+              datetime-local create input controls that let the user easily
+              enter both a date and a time.
             </li>
             <li>
-              <strong>Color:</strong> Input elements of type color provide a user
-              interface element that lets a user specify a color.
+              <strong>Color:</strong> Input elements of type color provide a
+              user interface element that lets a user specify a color.
             </li>
             <li>
               <strong>Range:</strong> Input elements of type range let the user
@@ -305,46 +307,46 @@ export default {
             Disabled.
           </p>
 
-          <Canvas of={InputcomponentDate} />
+          <Canvas of={InputcomponentDate.input} />
           <p></p>
 
-          <Canvas of={InputcomponentNumber} />
+          <Canvas of={InputcomponentNumber.input} />
           <p></p>
 
-          <Canvas of={InputcomponentPassword} />
+          <Canvas of={InputcomponentPassword.input} />
           <p></p>
 
-          <Canvas of={InputcomponentTelephone} />
+          <Canvas of={InputcomponentTelephone.input} />
           <p></p>
 
-          <Canvas of={InputcomponentText} />
+          <Canvas of={InputcomponentText.input} />
           <p></p>
 
-          <Canvas of={InputcomponentEmail} />
+          <Canvas of={InputcomponentEmail.input} />
           <p></p>
 
-          <Canvas of={InputcomponentUrl} />
+          <Canvas of={InputcomponentUrl.input} />
           <p></p>
 
-          <Canvas of={InputcomponentTime} />
+          <Canvas of={InputcomponentTime.input} />
           <p></p>
 
-          <Canvas of={InputcomponentWeek} />
+          <Canvas of={InputcomponentWeek.input} />
           <p></p>
 
-          <Canvas of={InputcomponentMonth} />
+          <Canvas of={InputcomponentMonth.input} />
           <p></p>
 
-          <Canvas of={InputcomponentDatetimeLocal} />
+          <Canvas of={InputcomponentDatetimeLocal.input} />
           <p></p>
 
-          <Canvas of={InputcomponentColor} />
+          <Canvas of={InputcomponentColor.input} />
           <p></p>
 
-          <Canvas of={InputcomponentRange} />
+          <Canvas of={InputcomponentRange.input} />
           <p></p>
 
-          <Canvas of={InputcomponentFile} />
+          <Canvas of={InputcomponentFile.input} />
 
           <h3>Usage</h3>
           <ol>
@@ -392,12 +394,11 @@ export default {
               By clicking on the box, the user can fill in the information.
             </li>
           </ul>
-
         </>
       ),
     },
   },
-};
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -415,136 +416,163 @@ const Template = (args, { globals: { locale } }) => {
   );
 };
 
-export const InputcomponentDate = Template.bind({});
-InputcomponentDate.args = {
-  labelText: "Date",
-  element: "input",
-  type: "date",
-  id: "date",
-};
-export const InputcomponentNumber = Template.bind({});
-InputcomponentNumber.args = {
-  labelText: "Number",
-  element: "input",
-  type: "number",
-  id: "number",
-  pattern: "[0-9]*",
-  placeholder: "Enter search term",
-};
-export const InputcomponentPassword = Template.bind({});
-InputcomponentPassword.args = {
-  labelText: "Password",
-  element: "input",
-  type: "password",
-  id: "password",
-  minlength: "8",
-  placeholder: "Password",
-};
-export const InputcomponentTelephone = Template.bind({});
-InputcomponentTelephone.args = {
-  labelText: "Telephone",
-  element: "input",
-  type: "tel",
-  id: "tel",
-  placeholder: "+234 000 000 0000",
-  pattern: "[0-9]{3}-[0-9]{2}-[0-9]{3}",
-};
-export const InputcomponentText = Template.bind({});
-InputcomponentText.args = {
-  labelText: "Text",
-  element: "input",
-  type: "text",
-  id: "text",
-  placeholder: "Placeholder",
-};
+export const InputcomponentDate = meta.story({
+  render: Template,
+  args: {
+    labelText: "Date",
+    element: "input",
+    type: "date",
+    id: "date",
+  },
+  name: "Date",
+});
+export const InputcomponentNumber = meta.story({
+  render: Template,
+  args: {
+    labelText: "Number",
+    element: "input",
+    type: "number",
+    id: "number",
+    pattern: "[0-9]*",
+    placeholder: "Enter search term",
+  },
+  name: "Number",
+});
+export const InputcomponentPassword = meta.story({
+  render: Template,
+  args: {
+    labelText: "Password",
+    element: "input",
+    type: "password",
+    id: "password",
+    minlength: "8",
+    placeholder: "Password",
+  },
+  name: "Password",
+});
+export const InputcomponentTelephone = meta.story({
+  render: Template,
+  args: {
+    labelText: "Telephone",
+    element: "input",
+    type: "tel",
+    id: "tel",
+    placeholder: "+234 000 000 0000",
+    pattern: "[0-9]{3}-[0-9]{2}-[0-9]{3}",
+  },
+  name: "Telephone",
+});
+export const InputcomponentText = meta.story({
+  render: Template,
+  args: {
+    labelText: "Text",
+    element: "input",
+    type: "text",
+    id: "text",
+    placeholder: "Placeholder",
+  },
+  name: "Text",
+});
 
-export const InputcomponentEmail = Template.bind({});
-InputcomponentEmail.args = {
-  labelText: "Email",
-  element: "input",
-  type: "email",
-  id: "email",
-  placeholder: "example@email.com",
-};
+export const InputcomponentEmail = meta.story({
+  render: Template,
+  args: {
+    labelText: "Email",
+    element: "input",
+    type: "email",
+    id: "email",
+    placeholder: "example@email.com",
+  },
+  name: "Email",
+});
 
-export const InputcomponentUrl = Template.bind({});
-InputcomponentUrl.args = {
-  labelText: "URL",
-  element: "input",
-  type: "url",
-  id: "url",
-  placeholder: "https://example.com",
-};
+export const InputcomponentUrl = meta.story({
+  render: Template,
+  args: {
+    labelText: "URL",
+    element: "input",
+    type: "url",
+    id: "url",
+    placeholder: "https://example.com",
+  },
+  name: "URL",
+});
 
-export const InputcomponentTime = Template.bind({});
-InputcomponentTime.args = {
-  labelText: "Time",
-  element: "input",
-  type: "time",
-  id: "time",
-};
+export const InputcomponentTime = meta.story({
+  render: Template,
+  args: {
+    labelText: "Time",
+    element: "input",
+    type: "time",
+    id: "time",
+  },
+  name: "Time",
+});
 
-export const InputcomponentWeek = Template.bind({});
-InputcomponentWeek.args = {
-  labelText: "Week",
-  element: "input",
-  type: "week",
-  id: "week",
-};
+export const InputcomponentWeek = meta.story({
+  render: Template,
+  args: {
+    labelText: "Week",
+    element: "input",
+    type: "week",
+    id: "week",
+  },
+  name: "Week",
+});
 
-export const InputcomponentMonth = Template.bind({});
-InputcomponentMonth.args = {
-  labelText: "Month",
-  element: "input",
-  type: "month",
-  id: "month",
-};
+export const InputcomponentMonth = meta.story({
+  render: Template,
+  args: {
+    labelText: "Month",
+    element: "input",
+    type: "month",
+    id: "month",
+  },
+  name: "Month",
+});
 
-export const InputcomponentDatetimeLocal = Template.bind({});
-InputcomponentDatetimeLocal.args = {
-  labelText: "Local date and time",
-  element: "input",
-  type: "datetime-local",
-  id: "datetime-local",
-};
+export const InputcomponentDatetimeLocal = meta.story({
+  render: Template,
+  args: {
+    labelText: "Local date and time",
+    element: "input",
+    type: "datetime-local",
+    id: "datetime-local",
+  },
+  name: "Datetime-local",
+});
 
-export const InputcomponentColor = Template.bind({});
-InputcomponentColor.args = {
-  labelText: "Color",
-  element: "input",
-  type: "color",
-  id: "color",
-};
+export const InputcomponentColor = meta.story({
+  render: Template,
+  args: {
+    labelText: "Color",
+    element: "input",
+    type: "color",
+    id: "color",
+  },
+  name: "Color",
+});
 
-export const InputcomponentRange = Template.bind({});
-InputcomponentRange.args = {
-  labelText: "Range",
-  element: "input",
-  type: "range",
-  id: "range",
-  min: "0",
-  max: "100",
-};
+export const InputcomponentRange = meta.story({
+  render: Template,
+  args: {
+    labelText: "Range",
+    element: "input",
+    type: "range",
+    id: "range",
+    min: "0",
+    max: "100",
+  },
+  name: "Range",
+});
 
-export const InputcomponentFile = Template.bind({});
-InputcomponentFile.args = {
-  labelText: "File",
-  element: "input",
-  type: "file",
-  id: "file",
-};
-
-InputcomponentDate.storyName = "Date";
-InputcomponentNumber.storyName = "Number";
-InputcomponentPassword.storyName = "Password";
-InputcomponentTelephone.storyName = "Telephone";
-InputcomponentText.storyName = "Text";
-InputcomponentEmail.storyName = "Email";
-InputcomponentUrl.storyName = "URL";
-InputcomponentTime.storyName = "Time";
-InputcomponentWeek.storyName = "Week";
-InputcomponentMonth.storyName = "Month";
-InputcomponentDatetimeLocal.storyName = "Datetime-local";
-InputcomponentColor.storyName = "Color";
-InputcomponentRange.storyName = "Range";
-InputcomponentFile.storyName = "File";
+export const InputcomponentFile = meta.story({
+  render: Template,
+  args: {
+    labelText: "File",
+    element: "input",
+    type: "file",
+    id: "file",
+  },
+  name: "File",
+});

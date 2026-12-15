@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas, ArgTypes } from "@storybook/addon-docs/blocks";
 import { FormTypes } from "./TextPanel";
 
 const getCaptionForLocale = (locale) => {
@@ -84,7 +85,7 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Components/Forms/Text panel",
   component: FormTypes,
   argTypes: {
@@ -109,7 +110,10 @@ export default {
           <p>On the text panel, it shows all the forms structures.</p>
 
           <h3>Overview</h3>
-          <p>The text panel is the page for form structure that shows how input fields can be used in various ways.</p>
+          <p>
+            The text panel is the page for form structure that shows how input
+            fields can be used in various ways.
+          </p>
 
           <h4>When to use:</h4>
           <ul>
@@ -127,56 +131,46 @@ export default {
             <li>Stacked form</li>
           </ol>
 
-          <Canvas>
-            <Story
-              name="Text panel"
-            >
-              {(args) => (
-                <FormTypes
-                  element="input"
-                  typeemail="email"
-                  typename="text"
-                  typelname="text"
-                  required="required"
-                  mode="form-email"
-                  errorText={caption.errorLabel}
-                  label={caption.labelname}
-                  button={caption.buttonname}
-                  placeholder={caption.placeholdername}
-                  placeholderemail={caption.placeholderemail}
-                  placeholderfirst={caption.firstname}
-                  placeholderlast={caption.lastname}
-                  anchorTag={caption.heading}
-                  anchorTag2={caption.heading2}
-                  para={caption.para}
-                  {...args}
-                ></FormTypes>
-              )}
-            </Story>
-          </Canvas>
+          <Canvas of={TextPanelStory} />
 
           <h3>Usage</h3>
-          <p>Copy the HTML from the HTML tab of the canvas and include the CSS files mentioned below.</p>
+          <p>
+            Copy the HTML from the HTML tab of the canvas and include the CSS
+            files mentioned below.
+          </p>
 
           <h3>CSS and JS References</h3>
 
           <h4>CSS:</h4>
           <p>Add the base layout style from:</p>
           <ul>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css" target="_blank" rel="noopener noreferrer">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css</a></li>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/text-panel.min.css" target="_blank" rel="noopener noreferrer">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/text-panel.min.css</a></li>
+            <li>
+              <a
+                href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/text-panel.min.css"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/text-panel.min.css
+              </a>
+            </li>
           </ul>
 
           <h4>JS:</h4>
           <p>NA</p>
-
-          
-          
         </>
-      )
-    }
-  }
-}
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -201,7 +195,9 @@ const Template = (args, { globals: { locale } }) => {
       {...args}
     ></FormTypes>
   );
-}
+};
 
-export const TextPanelStory = Template.bind({});
-TextPanelStory.storyName = 'Text panel';
+export const TextPanelStory = meta.story({
+  render: Template,
+  name: "Text panel",
+});

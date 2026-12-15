@@ -1,63 +1,65 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { TextCta } from "./TextCta";
 import { getCaptionForLocale } from "./TextCtaUtils";
 
-export default {
+const meta = preview.meta({
   title: "Components/UI components/Text/Text cta",
-  component: {TextCta},
+  component: { TextCta },
   parameters: {
     docs: {
-        page: () => (
-            <>
-              <h1>Text CTA</h1>
+      page: () => (
+        <>
+          <h1>Text CTA</h1>
 
-              <p>The Text CTA block defines a section of information data with some items - title, button/CTA, and description. <code>H2</code>, <code>P</code>, and <code>Button</code> atom tags are used for creating this section.</p>
+          <p>
+            The Text CTA block defines a section of information data with some
+            items - title, button/CTA, and description. <code>H2</code>,{" "}
+            <code>P</code>, and <code>Button</code> atom tags are used for
+            creating this section.
+          </p>
 
-              <Canvas>
-                <Story name="Text cta">
-                  {(args, { globals: { locale } }) => {
-                    const caption = getCaptionForLocale(locale);
-                    return (
-                      <TextCta
-                        headerText={caption.header}
-                        descriptionText={caption.description}
-                        label={caption.button}
-                      ></TextCta>
-                    );
-                  }}
-                </Story>
-              </Canvas>
+          <Canvas of={TextCtaStory} />
 
-              <h3>Usage</h3>
+          <h3>Usage</h3>
 
-              <ul>
-                <li>Take HTML from the HTML tab in canvas.</li>
-                <li>Include CSS and JS from the 'CSS and JS References' section.</li>
-              </ul>
+          <ul>
+            <li>Take HTML from the HTML tab in canvas.</li>
+            <li>
+              Include CSS and JS from the 'CSS and JS References' section.
+            </li>
+          </ul>
 
-              <h3>CSS and JS References</h3>
+          <h3>CSS and JS References</h3>
 
-              <h4>CSS:</h4>
-              <p>Add the base style only, located at <strong>dist/css/base-minimal.min.css</strong> along with the following:</p>
-              <ul>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/textcta.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/textcta.min.css</a></li>
-              </ul>
+          <h4>CSS:</h4>
+          <p>
+            Add the base style only, located at{" "}
+            <strong>dist/css/base-minimal.min.css</strong> along with the
+            following:
+          </p>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/textcta.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/textcta.min.css
+              </a>
+            </li>
+          </ul>
 
-              <h4>JS:</h4>
-              <p>Optional for viewport animation:</p>
-              <ul>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js</a></li>
-              </ul>
-
-              
-
-              
-
-            </>
-        )
-    }
-  }
-}
+          <h4>JS:</h4>
+          <p>Optional for viewport animation:</p>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js
+              </a>
+            </li>
+          </ul>
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -68,7 +70,9 @@ const Template = (args, { globals: { locale } }) => {
       label={caption.button}
     ></TextCta>
   );
-}
+};
 
-export const TextCtaStory = Template.bind({});
-TextCtaStory.storyName = "Text Cta";
+export const TextCtaStory = meta.story({
+  render: Template,
+  name: "Text Cta",
+});

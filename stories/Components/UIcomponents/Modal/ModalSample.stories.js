@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { ModalSample } from "./ModalSample";
 import img from "../../../assets/images/bio.jpg";
 import img2 from "../../../assets/images/modal.png";
@@ -73,122 +74,154 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
-  title: "Components/UI components/Modal" ,
+const meta = preview.meta({
+  title: "Components/UI components/Modal",
   parameters: {
     docs: {
-        page: () => (
-            <>
-              <h1>Modal</h1>
+      page: () => (
+        <>
+          <h1>Modal</h1>
 
-              <p>The Modal is a popup window or dialog box that appears on the top of the current page.</p>
+          <p>
+            The Modal is a popup window or dialog box that appears on the top of
+            the current page.
+          </p>
 
-              <h3>Overview</h3>
+          <h3>Overview</h3>
 
-              <p>The Modal component is a popup window or dialog box, which is a secondary window that appears over the primary window, disabling the primary window but keeping it visible. An overlay with the “frosty” effect is applied to the underlying page if the modal window size is smaller than the viewport.</p>
+          <p>
+            The Modal component is a popup window or dialog box, which is a
+            secondary window that appears over the primary window, disabling the
+            primary window but keeping it visible. An overlay with the “frosty”
+            effect is applied to the underlying page if the modal window size is
+            smaller than the viewport.
+          </p>
 
-              <h4>When to use:</h4>
+          <h4>When to use:</h4>
 
-              <p>To direct the user’s attention to other important actions that need to be completed before operating the primary window.</p>
+          <p>
+            To direct the user’s attention to other important actions that need
+            to be completed before operating the primary window.
+          </p>
 
-              <h3>Formatting</h3>
+          <h3>Formatting</h3>
 
-              <h4>Default</h4>
+          <h4>Default</h4>
 
-              <p>It consists of a dialog box or popup window.</p>
+          <p>It consists of a dialog box or popup window.</p>
 
-              <h3>Content</h3>
+          <h3>Content</h3>
 
-              <p>Any image, information, or image with information can be placed in the modal window.</p>
+          <p>
+            Any image, information, or image with information can be placed in
+            the modal window.
+          </p>
 
-              <h3>Behaviors</h3>
+          <h3>Behaviors</h3>
 
-              <h4>States</h4>
+          <h4>States</h4>
 
-              <p>There is only one state in Modal.</p>
+          <p>There is only one state in Modal.</p>
 
-              <Canvas>
-                <Story name="Modal">
-                  {(args, { globals: { locale } }) => {
-                    const caption = getCaptionForLocale(locale);
-                    return (
-                      <ModalSample
-                        contenttile={caption.title}
-                        contentname={caption.name}
-                        descriptionText={caption.descriptionText}
-                        descriptionText2={caption.descriptionText2}
-                        button={caption.btnlabel}
-                        alt={"modal image"}
-                        image={img}
-                        image2={img2}
-                        {...args}
-                      ></ModalSample>
-                    );
-                  }}
-                </Story>
-              </Canvas>
+          <Canvas of={ModalSampleStory} />
 
-              <h3>Usage</h3>
+          <h3>Usage</h3>
 
-              <ul>
-                  <li>Grab the HTML from the HTML tab in the canvas and include the JS and CSS in the ‘CSS and JS References’ section.</li>
-                  <li>Make sure to add <code>data-toggle=’modal’</code> and <code>data-target-modal=’your-modal-id’</code> to your button or link that will open the modal box.</li>
-                  {/* <li>Include <code>modal.min.js</code> file and initialize <code>modal()</code>.</li> */}
-                  <li>Choose one of the following initialization methods:</li>
-              </ul>
-              <h4>Method 1: Automatic Initialization (Recommended)</h4>
-              <ul>
-                <li>Include the component initializer script:
-                  <code>&lt;script src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js"&gt;&lt;/script&gt;</code>
-                </li>
-                <li>Add the required data attribute to your modal element:
-                  <code>data-undpds-component="modal"</code>
-                </li>
-                <li>The modal will initialize automatically when the page loads - no JavaScript calls required!</li>
-              </ul>
-              <h4>Method 2: Manual Initialization (Traditional)</h4>
-              <ul>
-                <li>Include <code>modal.min.js</code> in your HTML.</li>
-                <li>Call the initialization function directly in your JavaScript:
-                  <code>modal();</code>
-                </li>
-              </ul>
+          <ul>
+            <li>
+              Grab the HTML from the HTML tab in the canvas and include the JS
+              and CSS in the ‘CSS and JS References’ section.
+            </li>
+            <li>
+              Make sure to add <code>data-toggle=’modal’</code> and{" "}
+              <code>data-target-modal=’your-modal-id’</code> to your button or
+              link that will open the modal box.
+            </li>
+            {/* <li>Include <code>modal.min.js</code> file and initialize <code>modal()</code>.</li> */}
+            <li>Choose one of the following initialization methods:</li>
+          </ul>
+          <h4>Method 1: Automatic Initialization (Recommended)</h4>
+          <ul>
+            <li>
+              Include the component initializer script:
+              <code>
+                &lt;script
+                src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js"&gt;&lt;/script&gt;
+              </code>
+            </li>
+            <li>
+              Add the required data attribute to your modal element:
+              <code>data-undpds-component="modal"</code>
+            </li>
+            <li>
+              The modal will initialize automatically when the page loads - no
+              JavaScript calls required!
+            </li>
+          </ul>
+          <h4>Method 2: Manual Initialization (Traditional)</h4>
+          <ul>
+            <li>
+              Include <code>modal.min.js</code> in your HTML.
+            </li>
+            <li>
+              Call the initialization function directly in your JavaScript:
+              <code>modal();</code>
+            </li>
+          </ul>
 
-              <h3>CSS and JS References</h3>
+          <h3>CSS and JS References</h3>
 
-              <h4>CSS:</h4>
+          <h4>CSS:</h4>
 
-              <p>Add the base layout style from:</p>
+          <p>Add the base layout style from:</p>
 
-              <ul>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css</a></li>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css</a></li>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/bio-card.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/bio-card.min.css</a></li>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/modal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/modal.min.css</a></li>
-              </ul>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/bio-card.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/bio-card.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/modal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/modal.min.css
+              </a>
+            </li>
+          </ul>
 
-              <h4>JS:</h4>
+          <h4>JS:</h4>
 
-              <ul>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/modal.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/modal.min.js</a></li>
-              </ul>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/modal.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/modal.min.js
+              </a>
+            </li>
+          </ul>
 
-              <h3>Interactions</h3>
+          <h3>Interactions</h3>
 
-              <ul>
-                  <li>By clicking on the image/text, it pops up.</li>
-                  <li>The pop-up window can be closed by clicking on the cross icon or anywhere outside of the modal container.</li>
-              </ul>
-
-              
-
-              
-
-            </>
-        )
-    }
-  }
-}
+          <ul>
+            <li>By clicking on the image/text, it pops up.</li>
+            <li>
+              The pop-up window can be closed by clicking on the cross icon or
+              anywhere outside of the modal container.
+            </li>
+          </ul>
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -205,7 +238,9 @@ const Template = (args, { globals: { locale } }) => {
       {...args}
     ></ModalSample>
   );
-}
+};
 
-export const ModalSampleStory = Template.bind({});
-ModalSampleStory.storyName = "Modal";
+export const ModalSampleStory = meta.story({
+  render: Template,
+  name: "Modal",
+});

@@ -1,11 +1,12 @@
 // import React from "react";
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { Icons } from "./Icons";
 import data from "./Icons.json";
 import "./icons.scss";
 
-export default {
-  title: 'Foundation/Icons',
+const meta = preview.meta({
+  title: "Foundation/Icons",
   component: Icons,
   parameters: {
     docs: {
@@ -29,47 +30,7 @@ export default {
                 phrases.
               </li>
             </ul>
-            <Canvas>
-              <Story
-                name="Icons"
-                parameters={{
-                  viewMode: "docs",
-                  docs: {
-                    source: {
-                      code: data.icons
-                        .map((item) => {
-                          if (item.type === "img") {
-                            return `<img src="icons/${item.name}.svg" alt="icon"/>\n`;
-                          } else {
-                            return `<span class="${item.name}"></span>\n`;
-                          }
-                        })
-                        .join(""),
-                    },
-                  },
-                }}
-              >
-                {() => (
-                  <div className="icons-container">
-                    {data.icons.map((item, index) => (
-                      <div key={index}>
-                        {item.type === "img" ? (
-                          <>
-                            <img src={`icons/${item.name}.svg`} alt={item.label} />
-                            <p>{item.label}</p>
-                          </>
-                        ) : (
-                          <>
-                            <span className={item.name}></span>
-                            <p>{item.label}</p>
-                          </>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </Story>
-            </Canvas>
+            <Canvas of={IconsStory} />
             <h3>Usage</h3>
             <ul>
               <li>
@@ -77,7 +38,15 @@ export default {
                 webpage.
               </li>
               <li>
-                To get other icons, for example, the Threads Icon, use the Icon library <a href="https://remixicon.com/" target="_blank" rel="noreferrer">here</a>
+                To get other icons, for example, the Threads Icon, use the Icon
+                library{" "}
+                <a
+                  href="https://remixicon.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  here
+                </a>
               </li>
               <li>
                 For CSS based icons eg: .chevron-right-animated,
@@ -100,7 +69,7 @@ export default {
       ),
     },
   },
-};
+});
 
 const Template = () => (
   <div className="icons-container">
@@ -122,20 +91,22 @@ const Template = () => (
   </div>
 );
 
-export const IconsStory = Template.bind({});
-IconsStory.storyName = 'Icons';
-IconsStory.parameters = {
-  docs: {
-    source: {
-      code: data.icons
-        .map((item) => {
-          if (item.type === "img") {
-            return `<img src="icons/${item.name}.svg" alt="icon"/>\n`;
-          } else {
-            return `<span class="${item.name}"></span>\n`;
-          }
-        })
-        .join(""),
+export const IconsStory = meta.story({
+  render: Template,
+  name: "Icons",
+  parameters: {
+    docs: {
+      source: {
+        code: data.icons
+          .map((item) => {
+            if (item.type === "img") {
+              return `<img src="icons/${item.name}.svg" alt="icon"/>\n`;
+            } else {
+              return `<span class="${item.name}"></span>\n`;
+            }
+          })
+          .join(""),
+      },
     },
   },
-};
+});

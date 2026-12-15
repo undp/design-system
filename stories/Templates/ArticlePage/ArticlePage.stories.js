@@ -1,11 +1,11 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import ArticlePage from "./ArticlePage";
 import { getCaptionForLocale as imageCaptionData } from "../../Atom/Images/ImageCaptionCredit/ImageCaptionCreditUtils.js";
 import { getCaptionForLocale as PostHeadData } from "../../Organism/Text/PostHeader/PostHeaderUtils.js";
 import { getCaptionForLocale as AuthorCardData } from "../../Components/UIcomponents/Author/AuthorColumn/AuthorUtils.js";
 import { getCaptionForLocale as blockquoteData } from "../../Molecules/Text/BlockquoteComponent/BlockquoteComponentUtils.js";
 import { getCaptionForLocale as paraLabel } from "../../Atom/BaseTypography/Paragraph/ParagraphUtils.js";
-import { getCaptionForLocale as headingData } from "../../Atom/Typography/Heading/Heading.stories.js";
 import { getCaptionForLocale as listData } from "../../Atom/Typography/Lists/ListsUtils.js";
 import { getCaptionForLocale as footerData } from "../../Organism/Footer/FooterUtils.js";
 import { getCaptionForLocale as featuredCardContent } from "../../Organism/Blocks/FeaturedContentCard/FeaturedCard/FeaturedContentCardUtils.js";
@@ -25,7 +25,6 @@ import farmlandmd from "../../assets/images/farmland-md.jpg";
 import farmlandsm from "../../assets/images/farmland-sm.jpg";
 import logo from "../../assets/images/undp-logo-blue.svg";
 import logowhite from "../../assets/images/undp-logo-white.svg";
-
 
 const getParaForLocale = (locale) => {
   switch (locale) {
@@ -153,8 +152,7 @@ const getHeadingCaptionForLocale = (locale) => {
       const arabicText = "تشمل بعض إنجازات المشروع ما يلي:";
       return arabicText;
     case "burmese":
-      const burmeseText =
-        "ပရောဂျက်၏ အောင်မြင်မှုအချို့မှာ အောက်ပါတို့ ပါဝင်သည်-";
+      const burmeseText = "ပရောဂျက်၏ အောင်မြင်မှုအချို့မှာ အောက်ပါတို့ ပါဝင်သည်-";
       return burmeseText;
     case "japanese":
       const japaneseText = "プロジェクトのいくつかの成果は次のとおりです。";
@@ -164,212 +162,321 @@ const getHeadingCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Templates/Article page",
   parameters: {
     docs: {
-        page: () => (
-            <>
-
-<style>
-  {`
+      page: () => (
+        <>
+          <style>
+            {`
   .sbdocs-preview {display: none}
   `}
-</style>
-<h1>Article Page</h1>
-<p>On an Article page, it shows all the blogs and articles that are written by authors.</p>
+          </style>
+          <h1>Article Page</h1>
+          <p>
+            On an Article page, it shows all the blogs and articles that are
+            written by authors.
+          </p>
 
-<h3>Overview</h3>
-<p>Article Page is the template for all the articles and blogs that are written by authors. The user can also see the related and featured articles or blogs in this. This helps the users to get related and featured articles or blogs directly on the article page.</p>
+          <h3>Overview</h3>
+          <p>
+            Article Page is the template for all the articles and blogs that are
+            written by authors. The user can also see the related and featured
+            articles or blogs in this. This helps the users to get related and
+            featured articles or blogs directly on the article page.
+          </p>
 
-<h3>Template Structure</h3>
-<p>The following components are used to create the “Article Page” template in the design system:</p>
-<ul>
-    <li>Global header</li>
-    <li>Progress bar - reading meter, updated on scroll based on the amount of text remaining in the article. The related content part is not counted, only the actual Article’s content.</li>
-    <li>Breadcrumbs</li>
-    <li>Post Title along with date and subtitle</li>
-    <li>Image with caption (Wide) will expand the size animation when the user refreshes/page loads.</li>
-    <li>Author information</li>
-    <li>Text with variations - simple paragraph, a grid showing two columns, etc.</li>
-    <li>Blockquote</li>
-    <li>Image with caption(Medium) will expand the size animation on page load/refresh</li>
-    <li>Section header which will be pulled out. This will be the LTR transition.</li>
-    <li>Gallery example with 3 photos</li>
-    <li>Featured card groups which will have CTA links (this can be just #).</li>
-    <li>Standard footer</li>
-</ul>
+          <h3>Template Structure</h3>
+          <p>
+            The following components are used to create the “Article Page”
+            template in the design system:
+          </p>
+          <ul>
+            <li>Global header</li>
+            <li>
+              Progress bar - reading meter, updated on scroll based on the
+              amount of text remaining in the article. The related content part
+              is not counted, only the actual Article’s content.
+            </li>
+            <li>Breadcrumbs</li>
+            <li>Post Title along with date and subtitle</li>
+            <li>
+              Image with caption (Wide) will expand the size animation when the
+              user refreshes/page loads.
+            </li>
+            <li>Author information</li>
+            <li>
+              Text with variations - simple paragraph, a grid showing two
+              columns, etc.
+            </li>
+            <li>Blockquote</li>
+            <li>
+              Image with caption(Medium) will expand the size animation on page
+              load/refresh
+            </li>
+            <li>
+              Section header which will be pulled out. This will be the LTR
+              transition.
+            </li>
+            <li>Gallery example with 3 photos</li>
+            <li>
+              Featured card groups which will have CTA links (this can be just
+              #).
+            </li>
+            <li>Standard footer</li>
+          </ul>
 
-<h3>Performance</h3>
-<ul>
-    <li>The page performance will be optimized by considering the following:</li>
-    <ul>
-        <li>Lazy load</li>
-        <li>Use appropriate media renditions based on the client’s viewpoint.</li>
-        <li>Load common/static elements asynchronously (static navigation, menus, countries list, etc)</li>
-        <li>Optimize assets loading - inline important CSS, defer bulky assets calls, preconnect to required origins, etc)</li>
-        <li>Optimize transitions and animations so above-the-fold elements are always loaded first and available for viewers before the rest of the page is processed</li>
-    </ul>
-</ul>
+          <h3>Performance</h3>
+          <ul>
+            <li>
+              The page performance will be optimized by considering the
+              following:
+            </li>
+            <ul>
+              <li>Lazy load</li>
+              <li>
+                Use appropriate media renditions based on the client’s
+                viewpoint.
+              </li>
+              <li>
+                Load common/static elements asynchronously (static navigation,
+                menus, countries list, etc)
+              </li>
+              <li>
+                Optimize assets loading - inline important CSS, defer bulky
+                assets calls, preconnect to required origins, etc)
+              </li>
+              <li>
+                Optimize transitions and animations so above-the-fold elements
+                are always loaded first and available for viewers before the
+                rest of the page is processed
+              </li>
+            </ul>
+          </ul>
 
-<h3>Usage</h3>
-<ul>
-    <li>Copy the HTML from the HTML tab of canvas and include CSS and JS file in ‘CSS and JS References’ section</li>
-    <li>Initialize the navigation, accordion, language switcher by calling below function.</li>
-    <ul>
-        <li><code>navigationInitialize();</code></li>
-        <li><code>langSwitch();</code></li>
-        <li><code>accordion(‘[data-accordion="mobile"]', '.footer-panel', 'active');</code></li>
-    </ul>
-    <li>If you want to add left-right animation then add <code>data-viewport=”true”</code> attribute to your HTML element.</li>
-</ul>
+          <h3>Usage</h3>
+          <ul>
+            <li>
+              Copy the HTML from the HTML tab of canvas and include CSS and JS
+              file in ‘CSS and JS References’ section
+            </li>
+            <li>
+              Initialize the navigation, accordion, language switcher by calling
+              below function.
+            </li>
+            <ul>
+              <li>
+                <code>navigationInitialize();</code>
+              </li>
+              <li>
+                <code>langSwitch();</code>
+              </li>
+              <li>
+                <code>
+                  accordion(‘[data-accordion="mobile"]', '.footer-panel',
+                  'active');
+                </code>
+              </li>
+            </ul>
+            <li>
+              If you want to add left-right animation then add{" "}
+              <code>data-viewport=”true”</code> attribute to your HTML element.
+            </li>
+          </ul>
 
-<h3>CSS and JS References</h3>
+          <h3>CSS and JS References</h3>
 
-<h4>CSS:</h4>
-<p>Add the base layout style from</p>
-<ul>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/global-header.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/global-header.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/language-switcher.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/language-switcher.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/menu.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/menu.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mega-menu.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mega-menu.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mobile-nav.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mobile-nav.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/post-header.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/post-header.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/image-caption.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/image-caption.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/blockquotecomp.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/blockquotecomp.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/authors.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/authors.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/featured-content-card.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/featured-content-card.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/article-page.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/article-page.min.css</a></li>
-</ul>
+          <h4>CSS:</h4>
+          <p>Add the base layout style from</p>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/global-header.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/global-header.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/language-switcher.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/language-switcher.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/menu.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/menu.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mega-menu.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mega-menu.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mobile-nav.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/mobile-nav.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/post-header.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/post-header.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/image-caption.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/image-caption.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/blockquotecomp.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/blockquotecomp.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/authors.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/authors.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/featured-content-card.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/featured-content-card.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/article-page.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/article-page.min.css
+              </a>
+            </li>
+          </ul>
 
-<h4>JS:</h4>
-<ul>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/animation.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/animation.min.js</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js</a></li>
-    <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js</a></li>
-</ul>
+          <h4>JS:</h4>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/animation.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/animation.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js
+              </a>
+            </li>
+          </ul>
 
-<Canvas>
-  <Story
-    name="Article page"
-
-  >
-    {(args, { globals: { locale, accent } }) => {
-      const caption = PostHeadData(locale);
-      const headingLabel = getHeadingCaptionForLocale(locale);
-      const navigationData = getNavLinks(locale);
-      const leftNavigationData = navigationData.filter(
-        (item) => item.position === "left"
-      );
-      const rightNavigationData = navigationData.filter(
-        (item) => item.position === "right"
-      );
-      args.accent = accent;
-      return (
-        <ArticlePage
-          featuredCardContent={featuredCardContent(locale)}
-          headingLabel={headingLabel}
-          para={getParaForLocale(locale)}
-          footerData={footerData(locale)}
-          listData={listData(locale)}
-          headingData={getAuthorCaptionForLocale(locale)}
-          paraLabel={paraLabel(locale)}
-          blockquoteData={blockquoteData(locale)}
-          authorCardData={AuthorCardData(locale)}
-          imageCaptionData={imageCaptionData(locale)}
-          data={caption.postheaderdata}
-          header={caption.header}
-          country={caption.country}
-          description={caption.description}
-          active={"default"}
-          locale={locale}
-          leftNavigationData={leftNavigationData}
-          navigationData={navigationData}
-          rightNavigationData={rightNavigationData}
-          menuData={menuData(locale)}
-          languageswitcherData={Languageswitcher(locale)}
-          locationData={getLocationDataForLocale(locale)}
-          langSelect={getSelectlanguage(locale)}
-          backcaption={getBackForLocale(locale)}
-          mongoliaGoat={mongoliaGoat}
-          farmlandlg={farmlandlg}
-          farmlandmd={farmlandmd}
-          farmlandsm={farmlandsm}
-          logo={logo}
-          logowhite={logowhite}
-          {...args}
-        ></ArticlePage>
-      );
-    }}
-  </Story>
-</Canvas>
-
-            </>
-        )
-    }
-  }
-}
+          <Canvas of={ArticlePageStory} />
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale, accent } }) => {
-
   const caption = PostHeadData(locale);
   const headingLabel = getHeadingCaptionForLocale(locale);
   const navigationData = getNavLinks(locale);
   const leftNavigationData = navigationData.filter(
-    (item) => item.position === "left"
+    (item) => item.position === "left",
   );
   const rightNavigationData = navigationData.filter(
-    (item) => item.position === "right"
+    (item) => item.position === "right",
   );
   args.accent = accent;
   return (
     <ArticlePage
-    featuredCardContent={featuredCardContent(locale)}
-    headingLabel={headingLabel}
-    para={getParaForLocale(locale)}
-    footerData={footerData(locale)}
-    listData={listData(locale)}
-    headingData={getAuthorCaptionForLocale(locale)}
-    paraLabel={paraLabel(locale)}
-    blockquoteData={blockquoteData(locale)}
-    authorCardData={AuthorCardData(locale)}
-    imageCaptionData={imageCaptionData(locale)}
-    data={caption.postheaderdata}
-    header={caption.header}
-    country={caption.country}
-    description={caption.description}
-    active={"default"}
-    locale={locale}
-    leftNavigationData={leftNavigationData}
-    navigationData={navigationData}
-    rightNavigationData={rightNavigationData}
-    menuData={menuData(locale)}
-    languageswitcherData={Languageswitcher(locale)}
-    locationData={getLocationDataForLocale(locale)}
-    langSelect={getSelectlanguage(locale)}
-    backcaption={getBackForLocale(locale)}
-    mongoliaGoat={mongoliaGoat}
-    farmlandlg={farmlandlg}
-    farmlandmd={farmlandmd}
-    farmlandsm={farmlandsm}
-    logo={logo}
-    logowhite={logowhite}
-    {...args}
-  ></ArticlePage>
+      featuredCardContent={featuredCardContent(locale)}
+      headingLabel={headingLabel}
+      para={getParaForLocale(locale)}
+      footerData={footerData(locale)}
+      listData={listData(locale)}
+      headingData={getAuthorCaptionForLocale(locale)}
+      paraLabel={paraLabel(locale)}
+      blockquoteData={blockquoteData(locale)}
+      authorCardData={AuthorCardData(locale)}
+      imageCaptionData={imageCaptionData(locale)}
+      data={caption.postheaderdata}
+      header={caption.header}
+      country={caption.country}
+      description={caption.description}
+      active={"default"}
+      locale={locale}
+      leftNavigationData={leftNavigationData}
+      navigationData={navigationData}
+      rightNavigationData={rightNavigationData}
+      menuData={menuData(locale)}
+      languageswitcherData={Languageswitcher(locale)}
+      locationData={getLocationDataForLocale(locale)}
+      langSelect={getSelectlanguage(locale)}
+      backcaption={getBackForLocale(locale)}
+      mongoliaGoat={mongoliaGoat}
+      farmlandlg={farmlandlg}
+      farmlandmd={farmlandmd}
+      farmlandsm={farmlandsm}
+      logo={logo}
+      logowhite={logowhite}
+      {...args}
+    ></ArticlePage>
   );
+};
 
-}
-
-export const ArticlePageStory = Template.bind({});
-ArticlePageStory.storyName = "Article page";
+export const ArticlePageStory = meta.story({
+  render: Template,
+  name: "Article page",
+});

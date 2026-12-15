@@ -1,5 +1,6 @@
+import preview from "#.storybook/preview";
 import React from "react";
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { StatsCards } from "./StatsCards";
 
 const getCaptionForLocale = (locale) => {
@@ -55,7 +56,7 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Components/UI components/Cards/Stats card",
   component: { StatsCards },
   argTypes: {
@@ -158,22 +159,7 @@ export default {
               removing the default maximum width constraint.
             </li>
           </ul>
-          <Canvas>
-            <Story name="Stats card">
-              {(args, { globals: { locale, accent } }) => {
-                const caption = getCaptionForLocale(locale);
-                return (
-                  <StatsCards
-                    title={caption.titlename}
-                    percent={caption.percentname}
-                    content={caption.text}
-                    number={caption.numbername}
-                    {...args}
-                  ></StatsCards>
-                );
-              }}
-            </Story>
-          </Canvas>
+          <Canvas of={StatsCardStory} />
 
           <h3>Usage</h3>
 
@@ -226,15 +212,11 @@ export default {
           <h3>Interactions</h3>
 
           <p>The hover state is applied to the entire card.</p>
-
-          
-
-          
         </>
       ),
     },
   },
-};
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -249,5 +231,7 @@ const Template = (args, { globals: { locale } }) => {
   );
 };
 
-export const StatsCardStory = Template.bind({});
-StatsCardStory.storyName = "Stats card";
+export const StatsCardStory = meta.story({
+  render: Template,
+  name: "Stats card",
+});

@@ -1,5 +1,10 @@
-import { addons } from 'storybook/manager-api';
+import { addons, types } from 'storybook/manager-api';
+import { configurePanelVisibility } from './panel-visibility.mjs';
 import theme from './theme';
+
+addons.register('undp/panel-visibility', (api) => {
+  configurePanelVisibility(addons, types.PANEL, api);
+});
 
 addons.setConfig({
   sidebar: {
