@@ -1,4 +1,5 @@
-import { ArgsTable, Meta, Story, Canvas, Anchor } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { PageHero } from "./PageHero";
 import { PageHeroOption } from "./PageHeroOption";
 import BackgroundImg from "../../../../assets/images/herooption.jpg";
@@ -35,8 +36,7 @@ const getCaptionForLocale = (locale) => {
           { text: "Назва сторінки" },
         ],
         title: "ЦСР У ДІЇ",
-        subtitle:
-          "Програма ПРООН із підвищення стійкості та відновлення",
+        subtitle: "Програма ПРООН із підвищення стійкості та відновлення",
         content: "Наші теми",
         imgsrc: BackgroundImg,
         imgsrc2: BackgroundImg2,
@@ -118,7 +118,7 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Components/UI components/Hero/Page/PageHero",
   argTypes: {
     Variant: {
@@ -141,7 +141,7 @@ export default {
       options: ["On", "Off"],
       control: { type: "inline-radio" },
     },
-      MobileImagePosition: {
+    MobileImagePosition: {
       name: "Mobile Image Position",
       options: ["left", "center", "right"],
       control: { type: "inline-radio" },
@@ -156,131 +156,180 @@ export default {
   },
   parameters: {
     docs: {
-        page: () => (
-            <>
-              <h1>Page Hero - Full-width</h1>
+      page: () => (
+        <>
+          <h1>Page Hero - Full-width</h1>
 
-              <p>The Full-width homepage Hero images are large-sized with text in front of the image and present at the top of the page.</p>
+          <p>
+            The Full-width homepage Hero images are large-sized with text in
+            front of the image and present at the top of the page.
+          </p>
 
-              <h3>Overview</h3>
+          <h3>Overview</h3>
 
-              <p>The Page Hero component is a multi-usage component that creates boxes that are usually teasing some kind of content like Image, Text, Subtitle, and Breadcrumb. Animation and atom tags are used for creating this card.</p>
+          <p>
+            The Page Hero component is a multi-usage component that creates
+            boxes that are usually teasing some kind of content like Image,
+            Text, Subtitle, and Breadcrumb. Animation and atom tags are used for
+            creating this card.
+          </p>
 
-              <h4>When to use:</h4>
+          <h4>When to use:</h4>
 
-              <p>When the website needs to grab the user's attention to a particular page.</p>
+          <p>
+            When the website needs to grab the user's attention to a particular
+            page.
+          </p>
 
-              <h3>Formatting</h3>
+          <h3>Formatting</h3>
 
-              <h4>Default</h4>
+          <h4>Default</h4>
 
-              <p>It consists of a grid with title, subtitle, image, and breadcrumbs.</p>
+          <p>
+            It consists of a grid with title, subtitle, image, and breadcrumbs.
+          </p>
 
-              <h3>Content</h3>
+          <h3>Content</h3>
 
-              <p>The Full-width Page Hero image consists of an Image and text, subtitle, and breadcrumbs in front of the image. The image covers the entire grid.</p>
+          <p>
+            The Full-width Page Hero image consists of an Image and text,
+            subtitle, and breadcrumbs in front of the image. The image covers
+            the entire grid.
+          </p>
 
-              <h3>Behaviors</h3>
+          <h3>Behaviors</h3>
 
-              <h4>States</h4>
+          <h4>States</h4>
 
-              <p>There are two states in the Full-width Page: Default and Mobile.</p>
+          <p>
+            There are two states in the Full-width Page: Default and Mobile.
+          </p>
 
-              <ol>
-                  <li><strong>Default:</strong> It consists of an image and breadcrumbs in front of the image at the top and title and subtitle below it.</li>
-                  <li><strong>Mobile:</strong> It consists of a vertical image with breadcrumbs, title, and subtitles in front of the image.</li>
-              </ol>
+          <ol>
+            <li>
+              <strong>Default:</strong> It consists of an image and breadcrumbs
+              in front of the image at the top and title and subtitle below it.
+            </li>
+            <li>
+              <strong>Mobile:</strong> It consists of a vertical image with
+              breadcrumbs, title, and subtitles in front of the image.
+            </li>
+          </ol>
 
-              <Canvas>
-                <Story
-                  name="Page hero full-width"
-                >
-                  {(args, { globals: { locale } }) => {
-                    const caption = getCaptionForLocale(locale);
-                    const cta = { label: caption.cta, for_primary: "Arrow" };
-                    return (
-                      <PageHero
-                        data={caption.herodata}
-                        title={caption.title}
-                        subtitle={caption?.subtitle}
-                        content={caption?.content}
-                        variant={args.Variant}
-                        active={"white"}
-                        imgsrc={caption.imgsrc}
-                        imgalt={caption.imgalt}
-                        cta={cta}
-                        mobileImagePosition={args.MobileImagePosition}
-                        {...args}
-                      ></PageHero>
-                    );
-                  }}
-                </Story>
-              </Canvas>
+          <Canvas of={PageHeroStory} />
 
-              <h3>Usage:</h3>
+          <h3>Usage:</h3>
 
-              <ul>
-                  <li>Choose the variant either video or Image from the control tab on canvas.</li>
-                  <li>Grab the HTML from the HTML tab and also include the CSS and JS files listed below.</li>
-                  {/* <li>If you want to add left-right animation then add <code>data-viewport="true"</code> attribute to your HTML element and include <code>viewport.min.js</code> file.</li> */}
-                  <li>Choose one of the following initialization methods for the expandToSize effect:</li>
-              </ul>
-              <h4>Method 1: Automatic Initialization (Recommended)</h4>
-              <ul>
-                <li>Include the component initializer script:
-                  <code>&lt;script src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js"&gt;&lt;/script&gt;</code>
-                </li>
-                <li>Add the required data attributes to your hero element with class <code>.pagehero-full</code>: <br />
-                  <code>data-undpds-component="expandToSize"</code>
-                </li>
-                <li>The expand effect will initialize automatically when the page loads - no JavaScript calls required!</li>
-              </ul>
-              <h4>Method 2: Manual Initialization (Traditional)</h4>
-              <ul>
-                <li>Include <code>animation.min.js</code> in your HTML.</li>
-                <li>Call the initialization function directly in your JavaScript:
-                  <code>expandToSize('.pagehero-full');</code>
-                </li>
-              </ul>
+          <ul>
+            <li>
+              Choose the variant either video or Image from the control tab on
+              canvas.
+            </li>
+            <li>
+              Grab the HTML from the HTML tab and also include the CSS and JS
+              files listed below.
+            </li>
+            {/* <li>If you want to add left-right animation then add <code>data-viewport="true"</code> attribute to your HTML element and include <code>viewport.min.js</code> file.</li> */}
+            <li>
+              Choose one of the following initialization methods for the
+              expandToSize effect:
+            </li>
+          </ul>
+          <h4>Method 1: Automatic Initialization (Recommended)</h4>
+          <ul>
+            <li>
+              Include the component initializer script:
+              <code>
+                &lt;script
+                src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js"&gt;&lt;/script&gt;
+              </code>
+            </li>
+            <li>
+              Add the required data attributes to your hero element with class{" "}
+              <code>.pagehero-full</code>: <br />
+              <code>data-undpds-component="expandToSize"</code>
+            </li>
+            <li>
+              The expand effect will initialize automatically when the page
+              loads - no JavaScript calls required!
+            </li>
+          </ul>
+          <h4>Method 2: Manual Initialization (Traditional)</h4>
+          <ul>
+            <li>
+              Include <code>animation.min.js</code> in your HTML.
+            </li>
+            <li>
+              Call the initialization function directly in your JavaScript:
+              <code>expandToSize('.pagehero-full');</code>
+            </li>
+          </ul>
 
-              <p>Additional options:</p>
-              <ul>
-                <li>If you want to add left-right animation, add <code>data-viewport="true"</code> attribute to your HTML element and include <code>viewport.min.js</code> file.</li>
-              </ul>
+          <p>Additional options:</p>
+          <ul>
+            <li>
+              If you want to add left-right animation, add{" "}
+              <code>data-viewport="true"</code> attribute to your HTML element
+              and include <code>viewport.min.js</code> file.
+            </li>
+          </ul>
 
-              <h3>CSS and JS References</h3>
+          <h3>CSS and JS References</h3>
 
-              <h4>CSS:</h4>
+          <h4>CSS:</h4>
 
-              <p>Add the base layout style from:</p>
+          <p>Add the base layout style from:</p>
 
-              <ul>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css</a></li>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-hero.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-hero.min.css</a></li>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css</a></li>
-              </ul>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-hero.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-hero.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css
+              </a>
+            </li>
+          </ul>
 
-              <h4>JS:</h4>
+          <h4>JS:</h4>
 
-              <ul>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/animation.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/animation.min.js</a></li>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js</a></li>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js</a> (for automatic initialization)</li>
-              </ul>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/animation.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/animation.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js
+              </a>{" "}
+              (for automatic initialization)
+            </li>
+          </ul>
 
-              <h3>Interactions</h3>
+          <h3>Interactions</h3>
 
-              <p>When the page is opened, the contents of the card appear beside the image, and the image zooms in.</p>
-
-              
-
-              
-
-            </>
-        )
-    }
-  }
-}
+          <p>
+            When the page is opened, the contents of the card appear beside the
+            image, and the image zooms in.
+          </p>
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -300,7 +349,9 @@ const Template = (args, { globals: { locale } }) => {
       {...args}
     ></PageHero>
   );
-}
+};
 
-export const PageHeroStory = Template.bind({});
-PageHeroStory.storyName = "Page Hero - full width";
+export const PageHeroStory = meta.story({
+  render: Template,
+  name: "Page Hero - full width",
+});

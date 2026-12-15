@@ -7,8 +7,8 @@
  * Naming convention for the file:
  *   stories/Components/<Category>/<ComponentName>/<ComponentName>.stories.js
  *
- * Lifecycle status — add one of these as a JSDoc @status tag on the default
- * export to drive component-metadata.json generation:
+ * Lifecycle status — add one of these as a JSDoc @status tag on the meta
+ * declaration to drive component-metadata.json generation:
  *   draft      early-stage, API may change, not for production
  *   beta       feature-complete, under review, may have minor changes
  *   stable     production-ready, stable API (default assumption)
@@ -16,21 +16,22 @@
  *
  * @example
  *   @status beta
- *   export default { … }
+ *   const meta = preview.meta({ … });
  */
 
-import { Meta, Story, Canvas } from '@storybook/addon-docs/blocks';
+import preview from '#.storybook/preview';
+import { Canvas } from '@storybook/addon-docs/blocks';
 import { <ComponentName> } from './<ComponentName>';
 import { getCaptionForLocale } from './<ComponentName>Utils';
 
 // ---------------------------------------------------------------------------
-// Default export — story metadata
+// CSF 4 factory — story metadata
 // ---------------------------------------------------------------------------
 
 /**
  * @status stable
  */
-export default {
+const meta = preview.meta({
   title: 'Components/<Category>/<ComponentName>',
 
   component: <ComponentName>,
@@ -104,30 +105,18 @@ export default {
           </ul>
 
           {/* ----------------------------------------------------------------
-            Section 2: Live demo (Canvas + Story)
+            Section 2: Live demo (exported CSF 4 story)
           ----------------------------------------------------------------- */}
           <h3>Default</h3>
-          <Canvas>
-            <Story name="<ComponentName>">
-              {(args, { globals: { locale } }) => {
-                const data = getCaptionForLocale(locale);
-                return <ComponentName {...args} data={data} />;
-              }}
-            </Story>
-          </Canvas>
+          <Canvas of={Default} />
 
           {/* ----------------------------------------------------------------
             Section 3: States (add more Canvas blocks as needed)
           ----------------------------------------------------------------- */}
           {/*
           <h3>States</h3>
-          <h4>Hover / Focus</h4>
-          <p>Description of the hover and focus states.</p>
-          <Canvas>
-            <Story name="Focused">
-              {(args) => <ComponentName {...args} forceFocus />}
-            </Story>
-          </Canvas>
+          <h4>Dark theme</h4>
+          <Canvas of={Dark} />
           */}
 
           {/* ----------------------------------------------------------------
@@ -218,7 +207,7 @@ export default {
       ),
     },
   },
-};
+});
 
 // ---------------------------------------------------------------------------
 // Template — shared render function
@@ -234,14 +223,18 @@ const Template = (args, { globals: { locale } }) => {
 // ---------------------------------------------------------------------------
 
 // Default / light theme
-export const Default = Template.bind({});
-Default.storyName = '<ComponentName>';
-Default.args = { colorTheme: 'light' };
+export const Default = meta.story({
+  render: Template,
+  name: '<ComponentName>',
+  args: { colorTheme: 'light' },
+});
 
 // Dark theme variant
-export const Dark = Template.bind({});
-Dark.storyName = '<ComponentName> — Dark';
-Dark.args = { colorTheme: 'dark' };
-Dark.parameters = {
-  chromatic: { modes: { dark: { colorTheme: 'dark' } } },
-};
+export const Dark = meta.story({
+  render: Template,
+  name: '<ComponentName> — Dark',
+  args: { colorTheme: 'dark' },
+  parameters: {
+    chromatic: { modes: { dark: { colorTheme: 'dark' } } },
+  },
+});

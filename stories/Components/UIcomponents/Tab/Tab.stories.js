@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { Tab } from "./Tab";
 
 const getCaptionForLocale = (locale) => {
@@ -132,132 +133,188 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Components/UI components/Tabs",
   component: Tab,
   parameters: {
     docs: {
-        page: () => (
-            <>
-              <h1>Tab</h1>
+      page: () => (
+        <>
+          <h1>Tab</h1>
 
-              <p>The Tabs are used to navigate through the same groups of content.</p>
+          <p>
+            The Tabs are used to navigate through the same groups of content.
+          </p>
 
-              <h3>Overview</h3>
+          <h3>Overview</h3>
 
-              <p>The Tab components are used to show the tabs to alternate between views within the same content, not to navigate to different areas. The active tab is highlighted with the red color.</p>
+          <p>
+            The Tab components are used to show the tabs to alternate between
+            views within the same content, not to navigate to different areas.
+            The active tab is highlighted with the red color.
+          </p>
 
-              <h4>When to use:</h4>
+          <h4>When to use:</h4>
 
-              <p>To navigate through the same groups of content.</p>
+          <p>To navigate through the same groups of content.</p>
 
-              <h3>Formatting</h3>
+          <h3>Formatting</h3>
 
-              <h4>Default</h4>
+          <h4>Default</h4>
 
-              <p>It consists of different tabs and a tab border.</p>
+          <p>It consists of different tabs and a tab border.</p>
 
-              <h4>Content</h4>
+          <h4>Content</h4>
 
-              <p>There are two types of tabs: single tab and tab bar with wrapping.</p>
+          <p>
+            There are two types of tabs: single tab and tab bar with wrapping.
+          </p>
 
-              <ol>
-                  <li><strong>Single tab:</strong></li>
-                  <li><strong>Tab bar with wrapping:</strong></li>
-              </ol>
+          <ol>
+            <li>
+              <strong>Single tab:</strong>
+            </li>
+            <li>
+              <strong>Tab bar with wrapping:</strong>
+            </li>
+          </ol>
 
-              <h3>Behaviors</h3>
+          <h3>Behaviors</h3>
 
-              <h4>States</h4>
+          <h4>States</h4>
 
-              <p>There are three states: Default, Hover, and Selected.</p>
+          <p>There are three states: Default, Hover, and Selected.</p>
 
-              <ol>
-                  <li><strong>Default:</strong> It is the tab bar that is displayed when the page opens.</li>
-                  <li><strong>Hover:</strong> It changes appearance once the mouse hovers over it.</li>
-                  <li><strong>Selected:</strong> It is a selected state with a red horizontal line below it.</li>
-              </ol>
+          <ol>
+            <li>
+              <strong>Default:</strong> It is the tab bar that is displayed when
+              the page opens.
+            </li>
+            <li>
+              <strong>Hover:</strong> It changes appearance once the mouse
+              hovers over it.
+            </li>
+            <li>
+              <strong>Selected:</strong> It is a selected state with a red
+              horizontal line below it.
+            </li>
+          </ol>
 
-              <Canvas>
-                <Story name="Tabs">
-                  {(args, { globals: { locale } }) => {
-                    const caption = getCaptionForLocale(locale);
-                    return <Tab tabdata={caption}></Tab>;
-                  }}
-                </Story>
-              </Canvas>
+          <Canvas of={TabStory} />
 
-              <h3>Usage:</h3>
+          <h3>Usage:</h3>
 
-              <ul>
-                  <li>Copy the HTML from the HTML tab (Canvas) into your HTML file.</li>
-                  <li>Include <code>tabs.min.js</code> to enable tab switching, keyboard navigation, and optional deep-link behavior.</li>
-                  <li><strong>Optional:</strong> If you want to add left-right animation then add <code>data-viewport="true"</code> attribute to your HTML element and include <code>viewport.min.js</code>.</li>
-                  <li>Add other resources in your HTML file given below.</li>
-                  <li>Choose one of the following initialization methods:</li>
-              </ul>
-              
-              <h4>Method 1: Automatic Initialization (Recommended)</h4>
-              <ul>
-                <li>Include the component initializer script:
-                  <code>&lt;script src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js"&gt;&lt;/script&gt;</code>
-                </li>
-                <li>Add the required data attribute to your tabs element:
-                  <code>data-undpds-component="tabs"</code>
-                </li>
-                <li>The tabs will initialize automatically when the page loads - no JavaScript calls required!</li>
-              </ul>
+          <ul>
+            <li>
+              Copy the HTML from the HTML tab (Canvas) into your HTML file.
+            </li>
+            <li>
+              Include <code>tabs.min.js</code> to enable tab switching, keyboard
+              navigation, and optional deep-link behavior.
+            </li>
+            <li>
+              <strong>Optional:</strong> If you want to add left-right animation
+              then add <code>data-viewport="true"</code> attribute to your HTML
+              element and include <code>viewport.min.js</code>.
+            </li>
+            <li>Add other resources in your HTML file given below.</li>
+            <li>Choose one of the following initialization methods:</li>
+          </ul>
 
-              <h4>Method 2: Manual Initialization (Traditional)</h4>
-              <ul>
-                <li>Include <code>tabs.min.js</code> in your HTML.</li>
-                <li>Call the initialization function directly in your JavaScript:
-                  <code>tabs();</code>
-                </li>
-              </ul>
+          <h4>Method 1: Automatic Initialization (Recommended)</h4>
+          <ul>
+            <li>
+              Include the component initializer script:
+              <code>
+                &lt;script
+                src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js"&gt;&lt;/script&gt;
+              </code>
+            </li>
+            <li>
+              Add the required data attribute to your tabs element:
+              <code>data-undpds-component="tabs"</code>
+            </li>
+            <li>
+              The tabs will initialize automatically when the page loads - no
+              JavaScript calls required!
+            </li>
+          </ul>
 
-              <h4>Accessibility and Keyboard</h4>
-              <ul>
-                <li>Tabs use ARIA tab semantics and maintain active state with <code>aria-selected</code> and <code>aria-controls</code>.</li>
-                <li>Use Arrow keys to move between tabs, and Home/End to jump to the first or last tab.</li>
-                <li>If <code>data-deep-link="true"</code> is present, the URL hash will track the active tab panel.</li>
-              </ul>
+          <h4>Method 2: Manual Initialization (Traditional)</h4>
+          <ul>
+            <li>
+              Include <code>tabs.min.js</code> in your HTML.
+            </li>
+            <li>
+              Call the initialization function directly in your JavaScript:
+              <code>tabs();</code>
+            </li>
+          </ul>
 
-              <h3>CSS and JS References</h3>
+          <h4>Accessibility and Keyboard</h4>
+          <ul>
+            <li>
+              Tabs use ARIA tab semantics and maintain active state with{" "}
+              <code>aria-selected</code> and <code>aria-controls</code>.
+            </li>
+            <li>
+              Use Arrow keys to move between tabs, and Home/End to jump to the
+              first or last tab.
+            </li>
+            <li>
+              If <code>data-deep-link="true"</code> is present, the URL hash
+              will track the active tab panel.
+            </li>
+          </ul>
 
-              <h4>CSS:</h4>
-              <ul>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css</a></li>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/tab.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/tab.min.css</a></li>
-              </ul>
+          <h3>CSS and JS References</h3>
 
-              <h4>JS:</h4>
-              <ul>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/tabs.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/tabs.min.js</a></li>
-                  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js</a></li>
-              </ul>
+          <h4>CSS:</h4>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/tab.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/tab.min.css
+              </a>
+            </li>
+          </ul>
 
-              <h3>Interactions</h3>
+          <h4>JS:</h4>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/tabs.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/tabs.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js
+              </a>
+            </li>
+          </ul>
 
-              <ul>
-                  <li>Hover state applies to the entire tab.</li>
-                  <li>By clicking on the tab, the particular tab opens.</li>
-              </ul>
+          <h3>Interactions</h3>
 
-              
-
-              
-
-            </>
-        )
-    }
-  }
-}
+          <ul>
+            <li>Hover state applies to the entire tab.</li>
+            <li>By clicking on the tab, the particular tab opens.</li>
+          </ul>
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
   return <Tab tabdata={caption}></Tab>;
-}
+};
 
-export const TabStory = Template.bind({});
-TabStory.storyName = "Tabs";
+export const TabStory = meta.story({
+  render: Template,
+  name: "Tabs",
+});

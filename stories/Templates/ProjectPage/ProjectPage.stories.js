@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { ProjectPage } from "./ProjectPage";
 import { getCaptionForLocale as footerData } from "../../Organism/Footer/FooterUtils.js";
 import { getCaptionForLocale as Languageswitcher } from "../../Components/UIcomponents/LanguageSwitcher/LanguageSwitcherUtils.js";
@@ -758,11 +759,7 @@ const getCaptionForLocale = (locale) => {
         imgsrc: BackgroundImg,
         imgalt: BackgroundImg,
         videosrc: BackgroundVideo,
-        topHeading: [
-          "ကုလသမဂ္ဂ ပစိဖိတ်",
-          <br />,
-          "ဒေသတွင်း အဂတိလိုက်စားမှု တိုက်ဖျက်ရေး စီမံကိန်း",
-        ],
+        topHeading: ["ကုလသမဂ္ဂ ပစိဖိတ်", <br />, "ဒေသတွင်း အဂတိလိုက်စားမှု တိုက်ဖျက်ရေး စီမံကိန်း"],
         topParagraph:
           "ကုလသမဂ္ဂ ပစိဖိတ်ဒေသတွင်း အဂတိလိုက်စားမှု တိုက်ဖျက်ရေး ပရောဂျက်သည် ကုလသမဂ္ဂ မူးယစ်ဆေးဝါးနှင့် ရာဇ၀တ်မှုဆိုင်ရာရုံးနှင့် ကုလသမဂ္ဂ ဖွံ့ဖြိုးတိုးတက်ရေး အစီအစဉ်တို့ ပူးပေါင်းလုပ်ဆောင်မှုဖြစ်ပြီး ပစိဖိတ်ကျွန်းနိုင်ငံ ၁၄ နိုင်ငံနှင့် Tokelau ပိုင်နက်တို့တွင် အဂတိလိုက်စားမှုကို တားဆီးနှိမ်နင်းရန် ထူးခြားသော ပူးပေါင်းဆောင်ရွက်မှု ဖြစ်သည်။",
         topParagraph1:
@@ -770,14 +767,11 @@ const getCaptionForLocale = (locale) => {
         whatwedoheader: ["ဘာလဲ", <br />, "ကျွန်တော်တို"],
         whatwedodescription: [
           "ပရောဂျက်၏ ရည်မှန်းချက်မှာ ပစိဖိတ်ဒေသတွင် အဂတိလိုက်စားမှုကို ပိုမိုထိရောက်စွာ တိုက်ဖျက်ရန် အစီအမံများကို မြှင့်တင်ရန်နှင့် အားကောင်းစေရန် ဖြစ်သည်။ ဒါက ရည်ရွယ်ချက်နဲ့ ကိုက်ညီတယ်။",
-          <a href="#">
-            ကုလသမဂ္ဂ အဂတိလိုက်စားမှု ဆန့်ကျင်ရေး သဘောတူစာချုပ် (UNCAC)၊
-          </a>,
+          <a href="#">ကုလသမဂ္ဂ အဂတိလိုက်စားမှု ဆန့်ကျင်ရေး သဘောတူစာချုပ် (UNCAC)၊</a>,
           "၏အောင်မြင်မှုကိုအထောက်အကူပြုသည်။",
           <a href="#">
-            ငြိမ်းချမ်းရေး၊ တရားမျှတမှုနှင့် ခိုင်မာသော
-            အင်စတီကျူးရှင်းများဆိုင်ရာ စဉ်ဆက်မပြတ်ဖွံ့ဖြိုးတိုးတက်ရေးပန်းတိုင်
-            (SDG) 16။
+            ငြိမ်းချမ်းရေး၊ တရားမျှတမှုနှင့် ခိုင်မာသော အင်စတီကျူးရှင်းများဆိုင်ရာ
+            စဉ်ဆက်မပြတ်ဖွံ့ဖြိုးတိုးတက်ရေးပန်းတိုင် (SDG) 16။
           </a>,
           <br />,
           <br />,
@@ -787,16 +781,13 @@ const getCaptionForLocale = (locale) => {
         downloadTitle:
           "နိုင်ငံကိုယ်ရေးအကျဉ်းများ - အကျင့်ပျက်ခြစားမှုဆန့်ကျင်ရေး ကုလသမဂ္ဂသဘောတူညီချက်ကို အကောင်အထည်ဖော်မှု ပြန်လည်သုံးသပ်ခြင်းအတွက် ယန္တရား၏ရလဒ်များ",
         downloadTitle1: "UNCAC အကောင်အထည်ဖော်မှုအတွက် ဥပဒေပြုလမ်းညွှန်",
-        downloadTitle2:
-          "ပစိဖိတ်လူငယ် အဂတိလိုက်စားမှု တိုက်ဖျက်ရေးရှေ့နေ၏ ကိရိယာတန်ဆာပလာ",
+        downloadTitle2: "ပစိဖိတ်လူငယ် အဂတိလိုက်စားမှု တိုက်ဖျက်ရေးရှေ့နေ၏ ကိရိယာတန်ဆာပလာ",
         downloadTitle3:
           "ကုလသမဂ္ဂ အဂတိလိုက်စားမှု တိုက်ဖျက်ရေး သဘောတူညီချက်ကို အကောင်အထည်ဖော်ရေး ပြန်လည်သုံးသပ်ရေး ယန္တရား",
         downloadTitle4:
           "Travaux Préparatoires သည် ကုလသမဂ္ဂ အဂတိလိုက်စားမှု ဆန့်ကျင်ရေး ကွန်ဗင်းရှင်းကို အသေးစိတ် ဆွေးနွေးညှိနှိုင်းမှုများ၊",
-        downloadTitle5:
-          "ကုလသမဂ္ဂ အဂတိလိုက်စားမှု တိုက်ဖျက်ရေး ကွန်ဗင်းရှင်းဆိုင်ရာ နည်းပညာလမ်းညွှန်",
-        downloadTitle6:
-          "ကုလသမဂ္ဂ အဂတိလိုက်စားမှု ဆန့်ကျင်ရေး သဘောတူစာချုပ် (UNCAC)၊",
+        downloadTitle5: "ကုလသမဂ္ဂ အဂတိလိုက်စားမှု တိုက်ဖျက်ရေး ကွန်ဗင်းရှင်းဆိုင်ရာ နည်းပညာလမ်းညွှန်",
+        downloadTitle6: "ကုလသမဂ္ဂ အဂတိလိုက်စားမှု ဆန့်ကျင်ရေး သဘောတူစာချုပ် (UNCAC)၊",
         download: "ဒေါင်းလုဒ်လုပ်ပါ။",
         readmore: "ပိုပြီးဖတ်ပါ",
         impactHead: "ထိခိုက်မှု",
@@ -868,8 +859,7 @@ const getCaptionForLocale = (locale) => {
           },
           {
             contenttile: "အကြောင်းအရာ TAG",
-            contentname:
-              "ပုံပြင်အတိတ်တစ်ခုပါရှိသော စပျစ်ဥယျာဉ်သည် ဘဝသစ်ကို ဆေးထိုးခြင်းခံရသည်။",
+            contentname: "ပုံပြင်အတိတ်တစ်ခုပါရှိသော စပျစ်ဥယျာဉ်သည် ဘဝသစ်ကို ဆေးထိုးခြင်းခံရသည်။",
             button: "စူးစမ်းပါ။",
             link: "#",
             imgback: img1,
@@ -988,8 +978,7 @@ const getCaptionForLocale = (locale) => {
           },
           {
             contenttile: "အကြောင်းအရာ TAG",
-            contentname:
-              "ပုံပြင်အတိတ်တစ်ခုပါရှိသော စပျစ်ဥယျာဉ်သည် ဘဝသစ်ကို ဆေးထိုးခြင်းခံရသည်။",
+            contentname: "ပုံပြင်အတိတ်တစ်ခုပါရှိသော စပျစ်ဥယျာဉ်သည် ဘဝသစ်ကို ဆေးထိုးခြင်းခံရသည်။",
             button: "စူးစမ်းပါ။",
             link: "#",
             imgback: img1,
@@ -1907,293 +1896,368 @@ const statsArray = (locale) => {
   }
 };
 
-export default {
+const meta = preview.meta({
   title: "Templates/Project page",
   parameters: {
     docs: {
-        page: () => (
-            <>
-<style>
-  {`
+      page: () => (
+        <>
+          <style>
+            {`
   .sbdocs-preview {display: none}
   `}
-</style>
+          </style>
 
-<h1>Project Page</h1>
+          <h1>Project Page</h1>
 
-<p>A Project page has the list of projects that the company is dealing with.</p>
+          <p>
+            A Project page has the list of projects that the company is dealing
+            with.
+          </p>
 
-<h3>Overview</h3>
+          <h3>Overview</h3>
 
-<p>A project page has all the projects listed. This helps the user to get all the list of projects in one place. Real use case: <a href="https://undp-design-system.azurewebsites.net/project-page">https://undp-design-system.azurewebsites.net/project-page</a></p>
+          <p>
+            A project page has all the projects listed. This helps the user to
+            get all the list of projects in one place. Real use case:{" "}
+            <a href="https://undp-design-system.azurewebsites.net/project-page">
+              https://undp-design-system.azurewebsites.net/project-page
+            </a>
+          </p>
 
-<h3>Template Structure</h3>
+          <h3>Template Structure</h3>
 
-<p>The following components are used to create the “Article page” template in the design system:</p>
+          <p>
+            The following components are used to create the “Article page”
+            template in the design system:
+          </p>
 
-<ul>
-  <li>Country header</li>
-  <li>Homepage Hero - Homepage Hero images are large-sized images with text in front of the image and present at the top of the homepage.</li>
-  <li>Breadcrumbs - Creates navigation links for the current pathname based on an opinionated configuration object.</li>
-  <li>Title of the project</li>
-  <li>Text</li>
-  <li>Text with background image</li>
-  <li>Title</li>
-  <li>Group of download modules where the document can be downloaded.</li>
-  <li>Title</li>
-  <li>Project Details - Complete details about the project like status, start date, Project office, contribution amount, donors, Implementing partners.</li>
-  <li>Secondary button with text: “FULL PROJECT INFORMATION”</li>
-  <li>Title</li>
-  <li>Grid of content cards with image, without image, with emphasis</li>
-  <li>Secondary button, no arrow</li>
-  <li>Standard footer</li>
-</ul>
+          <ul>
+            <li>Country header</li>
+            <li>
+              Homepage Hero - Homepage Hero images are large-sized images with
+              text in front of the image and present at the top of the homepage.
+            </li>
+            <li>
+              Breadcrumbs - Creates navigation links for the current pathname
+              based on an opinionated configuration object.
+            </li>
+            <li>Title of the project</li>
+            <li>Text</li>
+            <li>Text with background image</li>
+            <li>Title</li>
+            <li>
+              Group of download modules where the document can be downloaded.
+            </li>
+            <li>Title</li>
+            <li>
+              Project Details - Complete details about the project like status,
+              start date, Project office, contribution amount, donors,
+              Implementing partners.
+            </li>
+            <li>Secondary button with text: “FULL PROJECT INFORMATION”</li>
+            <li>Title</li>
+            <li>
+              Grid of content cards with image, without image, with emphasis
+            </li>
+            <li>Secondary button, no arrow</li>
+            <li>Standard footer</li>
+          </ul>
 
-<h3>Performance</h3>
+          <h3>Performance</h3>
 
-<p>The page performance will be optimized by considering the following:</p>
+          <p>
+            The page performance will be optimized by considering the following:
+          </p>
 
-<ul>
-  <li>Lazy load</li>
-  <li>Use appropriate media renditions based on the client’s viewpoint.</li>
-  <li>Load common/static elements asynchronously (static navigation, menus, countries list, etc.)</li>
-  <li>Optimize assets loading - inline important CSS, defer bulky assets calls, preconnect to required origins, etc.</li>
-  <li>Optimize transitions and animations so above-the-fold elements are always loaded first and available for viewers before the rest of the page is processed.</li>
-</ul>
+          <ul>
+            <li>Lazy load</li>
+            <li>
+              Use appropriate media renditions based on the client’s viewpoint.
+            </li>
+            <li>
+              Load common/static elements asynchronously (static navigation,
+              menus, countries list, etc.)
+            </li>
+            <li>
+              Optimize assets loading - inline important CSS, defer bulky assets
+              calls, preconnect to required origins, etc.
+            </li>
+            <li>
+              Optimize transitions and animations so above-the-fold elements are
+              always loaded first and available for viewers before the rest of
+              the page is processed.
+            </li>
+          </ul>
 
-<h3>Usage</h3>
+          <h3>Usage</h3>
 
-<ul>
-  <li>Copy HTML from the HTML tab of Canvas and include CSS and JS file in the ‘CSS and JS References’ section.</li>
-  <li>Initialize navigation, language switcher, accordion, swiper, and animation by calling the below-mentioned functions:</li>
-  <ul>
-    <li>expandToSize('.pagehero-full');</li>
-    <li>navigationInitialize();</li>
-    <li>langSwitch();</li>
-    <li>accordion('[data-accordion="mobile"]', '.footer-panel', 'active');</li>
-    <li>swiper('.stats-slider');</li>
-  </ul>
-  <li>Refer to <a href="https://github.com/undp/design-system/wiki/Swiper-documentation">this document</a> for Swiper integration & options.</li>
-  <li>If you want to add left-right animation then add <code>data-viewport="true"</code> attribute to your HTML element.</li>
-</ul>
+          <ul>
+            <li>
+              Copy HTML from the HTML tab of Canvas and include CSS and JS file
+              in the ‘CSS and JS References’ section.
+            </li>
+            <li>
+              Initialize navigation, language switcher, accordion, swiper, and
+              animation by calling the below-mentioned functions:
+            </li>
+            <ul>
+              <li>expandToSize('.pagehero-full');</li>
+              <li>navigationInitialize();</li>
+              <li>langSwitch();</li>
+              <li>
+                accordion('[data-accordion="mobile"]', '.footer-panel',
+                'active');
+              </li>
+              <li>swiper('.stats-slider');</li>
+            </ul>
+            <li>
+              Refer to{" "}
+              <a href="https://github.com/undp/design-system/wiki/Swiper-documentation">
+                this document
+              </a>{" "}
+              for Swiper integration & options.
+            </li>
+            <li>
+              If you want to add left-right animation then add{" "}
+              <code>data-viewport="true"</code> attribute to your HTML element.
+            </li>
+          </ul>
 
+          <h4>CSS and JS References</h4>
 
-<h4>CSS and JS References</h4>
+          <h5>CSS:</h5>
 
-<h5>CSS:</h5>
+          <p>Add the base layout style from:</p>
 
-<p>Add the base layout style from:</p>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-hero.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-hero.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/progress.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/progress.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/content-card.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/content-card.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/swiper.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/swiper.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar-data.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar-data.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/fluid-image-size-carousel.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/fluid-image-size-carousel.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/generic-page.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/generic-page.min.css
+              </a>
+            </li>
+          </ul>
 
-<ul>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-hero.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/page-hero.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/breadcrumbs.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/progress.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/progress.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/content-card.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/content-card.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/cta-link.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/swiper.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/swiper.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar-data.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/sidebar-data.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/fluid-image-size-carousel.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/fluid-image-size-carousel.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/input-fields.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/buttons.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/newsletter-signup.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/accordion.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/footer.min.css</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/generic-page.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates/generic-page.min.css</a></li>
-</ul>
+          <h5>JS:</h5>
 
-<h5>JS:</h5>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/scrolling-progressbar.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/scrolling-progressbar.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/sidebar.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/sidebar.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/swiper.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/swiper.min.js
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js
+              </a>
+            </li>
+          </ul>
 
-<ul>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/navigation.min.js</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/undp.min.js</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lang-switcher.min.js</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/accordion.min.js</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/scrolling-progressbar.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/scrolling-progressbar.min.js</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/sidebar.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/sidebar.min.js</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/swiper.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/swiper.min.js</a></li>
-  <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/viewport.min.js</a></li>
-</ul>
+          <p>Add the following external libraries:</p>
 
-<p>Add the following external libraries:</p>
+          <ul>
+            <li>
+              Swiper -{" "}
+              <a href="https://swiperjs.com/get-started">
+                https://swiperjs.com/get-started
+              </a>
+            </li>
+            <li>
+              GSAP -{" "}
+              <a href="https://greensock.com/docs/v3/Installation?checked=core,scrollTrigger,easePack,slowMo">
+                https://greensock.com/docs/v3/Installation?checked=core,scrollTrigger,easePack,slowMo
+              </a>
+            </li>
+          </ul>
 
-<ul>
-  <li>Swiper - <a href="https://swiperjs.com/get-started">https://swiperjs.com/get-started</a></li>
-  <li>GSAP - <a href="https://greensock.com/docs/v3/Installation?checked=core,scrollTrigger,easePack,slowMo">https://greensock.com/docs/v3/Installation?checked=core,scrollTrigger,easePack,slowMo</a></li>
-</ul>
-
-<Canvas>
-  <Story
-    name="Project page"
-    // parameters={{
-    //   layout: "fullscreen",
-    //   docs: {
-    //     story: {
-    //       inline: false,
-    //       iframeHeight: "100%",
-    //     },
-    //   },
-    //   chromatic: { viewports: process.env.CHROMATIC_VIEWPORTS },
-    // }}
-  >
-    {(args, { globals: { locale, accent } }) => {
-      const caption = getCaptionForLocale(locale);
-      const navigationData = getNavLinks(locale);
-      const leftNavigationData = navigationData.filter(
-        (item) => item.position === "left"
-      );
-      const rightNavigationData = navigationData.filter(
-        (item) => item.position === "right"
-      );
-      const siteTitleData = getSiteTitle(locale);
-      const statCaption = statsArray(locale);
-      return (
-        <ProjectPage
-          herodata={caption.herodata}
-          title={caption.title}
-          content={caption.content}
-          active={"default"}
-          imgsrc={caption.imgsrc}
-          imgalt={caption.imgalt}
-          videosrc={caption.videosrc}
-          topHeading={caption.topHeading}
-          topParagraph={caption.topParagraph}
-          topParagraph1={caption.topParagraph1}
-          whatwedoheader={caption.whatwedoheader}
-          relatedHeading={caption.relatedHeading}
-          whatwedodescription={caption.whatwedodescription}
-          download={caption.download}
-          readmore={caption.readmore}
-          downloadTitle={caption.downloadTitle}
-          downloadTitle1={caption.downloadTitle1}
-          downloadTitle2={caption.downloadTitle2}
-          downloadTitle3={caption.downloadTitle3}
-          downloadTitle4={caption.downloadTitle4}
-          downloadTitle5={caption.downloadTitle5}
-          downloadTitle6={caption.downloadTitle6}
-          footerData={footerData(locale)}
-          locale={locale}
-          leftNavigationData={leftNavigationData}
-          navigationData={navigationData}
-          rightNavigationData={rightNavigationData}
-          menuData={menuData(locale)}
-          languageswitcherData={Languageswitcher(locale)}
-          locationData={getLocationDataForLocale(locale)}
-          langSelect={getSelectlanguage(locale)}
-          backcaption={getBackForLocale(locale)}
-          siteTitleData={getSiteTitle(locale)}
-          logo={logo}
-          logowhite={logowhite}
-          impactHead={caption.impactHead}
-          title1={caption.title1}
-          title2={caption.title2}
-          title3={caption.title3}
-          title4={caption.title4}
-          title5={caption.title5}
-          title6={caption.title6}
-          title7={caption.title7}
-          subtitle1={caption.subtitle1}
-          subtitle2={caption.subtitle2}
-          subtitle3={caption.subtitle3}
-          subtitle4={caption.subtitle4}
-          subtitle5={caption.subtitle5}
-          subtitle6={caption.subtitle6}
-          subtitle7={caption.subtitle7}
-          buttonProjectInfo={caption.buttonProjectInfo}
-          supportHeading={caption.supportHeading}
-          exploreHeading={caption.exploreHeading}
-          exploreMoreData={caption.contentdata}
-          exploreMoreBtn={caption.storyBtn}
-          statsliderdata={statCaption}
-          listData={caption.listData}
-          {...args}
-        ></ProjectPage>
-      );
-    }}
-  </Story>
-</Canvas>
-            </>
-        )
-    }
-  }
-}
+          <Canvas of={ProjectPageStory} />
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale, accent } }) => {
   const caption = getCaptionForLocale(locale);
-      const navigationData = getNavLinks(locale);
-      const leftNavigationData = navigationData.filter(
-        (item) => item.position === "left"
-      );
-      const rightNavigationData = navigationData.filter(
-        (item) => item.position === "right"
-      );
-      const siteTitleData = getSiteTitle(locale);
-      const statCaption = statsArray(locale);
-      return (
-        <ProjectPage
-          herodata={caption.herodata}
-          title={caption.title}
-          content={caption.content}
-          active={"default"}
-          imgsrc={caption.imgsrc}
-          imgalt={caption.imgalt}
-          videosrc={caption.videosrc}
-          topHeading={caption.topHeading}
-          topParagraph={caption.topParagraph}
-          topParagraph1={caption.topParagraph1}
-          whatwedoheader={caption.whatwedoheader}
-          relatedHeading={caption.relatedHeading}
-          whatwedodescription={caption.whatwedodescription}
-          download={caption.download}
-          readmore={caption.readmore}
-          downloadTitle={caption.downloadTitle}
-          downloadTitle1={caption.downloadTitle1}
-          downloadTitle2={caption.downloadTitle2}
-          downloadTitle3={caption.downloadTitle3}
-          downloadTitle4={caption.downloadTitle4}
-          downloadTitle5={caption.downloadTitle5}
-          downloadTitle6={caption.downloadTitle6}
-          footerData={footerData(locale)}
-          locale={locale}
-          leftNavigationData={leftNavigationData}
-          navigationData={navigationData}
-          rightNavigationData={rightNavigationData}
-          menuData={menuData(locale)}
-          languageswitcherData={Languageswitcher(locale)}
-          locationData={getLocationDataForLocale(locale)}
-          langSelect={getSelectlanguage(locale)}
-          backcaption={getBackForLocale(locale)}
-          siteTitleData={getSiteTitle(locale)}
-          logo={logo}
-          logowhite={logowhite}
-          impactHead={caption.impactHead}
-          title1={caption.title1}
-          title2={caption.title2}
-          title3={caption.title3}
-          title4={caption.title4}
-          title5={caption.title5}
-          title6={caption.title6}
-          title7={caption.title7}
-          subtitle1={caption.subtitle1}
-          subtitle2={caption.subtitle2}
-          subtitle3={caption.subtitle3}
-          subtitle4={caption.subtitle4}
-          subtitle5={caption.subtitle5}
-          subtitle6={caption.subtitle6}
-          subtitle7={caption.subtitle7}
-          buttonProjectInfo={caption.buttonProjectInfo}
-          supportHeading={caption.supportHeading}
-          exploreHeading={caption.exploreHeading}
-          exploreMoreData={caption.contentdata}
-          exploreMoreBtn={caption.storyBtn}
-          statsliderdata={statCaption}
-          listData={caption.listData}
-          {...args}
-        ></ProjectPage>
-      );
-}
+  const navigationData = getNavLinks(locale);
+  const leftNavigationData = navigationData.filter(
+    (item) => item.position === "left",
+  );
+  const rightNavigationData = navigationData.filter(
+    (item) => item.position === "right",
+  );
+  const siteTitleData = getSiteTitle(locale);
+  const statCaption = statsArray(locale);
+  return (
+    <ProjectPage
+      herodata={caption.herodata}
+      title={caption.title}
+      content={caption.content}
+      active={"default"}
+      imgsrc={caption.imgsrc}
+      imgalt={caption.imgalt}
+      videosrc={caption.videosrc}
+      topHeading={caption.topHeading}
+      topParagraph={caption.topParagraph}
+      topParagraph1={caption.topParagraph1}
+      whatwedoheader={caption.whatwedoheader}
+      relatedHeading={caption.relatedHeading}
+      whatwedodescription={caption.whatwedodescription}
+      download={caption.download}
+      readmore={caption.readmore}
+      downloadTitle={caption.downloadTitle}
+      downloadTitle1={caption.downloadTitle1}
+      downloadTitle2={caption.downloadTitle2}
+      downloadTitle3={caption.downloadTitle3}
+      downloadTitle4={caption.downloadTitle4}
+      downloadTitle5={caption.downloadTitle5}
+      downloadTitle6={caption.downloadTitle6}
+      footerData={footerData(locale)}
+      locale={locale}
+      leftNavigationData={leftNavigationData}
+      navigationData={navigationData}
+      rightNavigationData={rightNavigationData}
+      menuData={menuData(locale)}
+      languageswitcherData={Languageswitcher(locale)}
+      locationData={getLocationDataForLocale(locale)}
+      langSelect={getSelectlanguage(locale)}
+      backcaption={getBackForLocale(locale)}
+      siteTitleData={getSiteTitle(locale)}
+      logo={logo}
+      logowhite={logowhite}
+      impactHead={caption.impactHead}
+      title1={caption.title1}
+      title2={caption.title2}
+      title3={caption.title3}
+      title4={caption.title4}
+      title5={caption.title5}
+      title6={caption.title6}
+      title7={caption.title7}
+      subtitle1={caption.subtitle1}
+      subtitle2={caption.subtitle2}
+      subtitle3={caption.subtitle3}
+      subtitle4={caption.subtitle4}
+      subtitle5={caption.subtitle5}
+      subtitle6={caption.subtitle6}
+      subtitle7={caption.subtitle7}
+      buttonProjectInfo={caption.buttonProjectInfo}
+      supportHeading={caption.supportHeading}
+      exploreHeading={caption.exploreHeading}
+      exploreMoreData={caption.contentdata}
+      exploreMoreBtn={caption.storyBtn}
+      statsliderdata={statCaption}
+      listData={caption.listData}
+      {...args}
+    ></ProjectPage>
+  );
+};
 
-export const ProjectPageStory = Template.bind({});
-ProjectPageStory.storyName = "Project page";
-
+export const ProjectPageStory = meta.story({
+  render: Template,
+  name: "Project page",
+});

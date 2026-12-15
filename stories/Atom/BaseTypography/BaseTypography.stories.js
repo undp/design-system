@@ -1,4 +1,5 @@
-import { Canvas, Meta, Story, Source, Anchor } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas, Source, Anchor } from "@storybook/addon-docs/blocks";
 import React from "react";
 
 import { Heading } from "../Typography/Heading/Heading";
@@ -16,331 +17,441 @@ import { Descriptionlist } from "../Typography/Lists/Descriptionlist";
 import { DetailsTag } from "../ReachElement/Details/Details";
 import { Figcaption } from "../ReachElement/Figcaption/Figcaption";
 
-
-export default {
-    title: "Foundation/Typography/Base typography",
-    parameters: {
+const meta = preview.meta({
+  title: "Foundation/Typography/Base typography",
+  parameters: {
     docs: {
       page: () => (
         <section>
-        <h1>Base Typography</h1>
-        <p>Basic elements which the design system has some styling listed here, you can use the elements as it is, without any specific CSS classes.</p>
-        <h3>Abbreviation</h3>
-        <p>Abbreviation component defines an abbreviation or an acronym, like "HTML", "CSS", "Mr.", "Dr.", "ASAP", "ATM".</p>
-        <ul>
-            <li>We can use the <code>abbr tag</code> in any component, to display as a tooltip when you hover over the element.</li>
-        </ul>
-        <p>Typographic scale when using abbreviation in text component:</p>
+          <h1>Base Typography</h1>
+          <p>
+            Basic elements which the design system has some styling listed here,
+            you can use the elements as it is, without any specific CSS classes.
+          </p>
+          <h3>Abbreviation</h3>
+          <p>
+            Abbreviation component defines an abbreviation or an acronym, like
+            "HTML", "CSS", "Mr.", "Dr.", "ASAP", "ATM".
+          </p>
+          <ul>
+            <li>
+              We can use the <code>abbr tag</code> in any component, to display
+              as a tooltip when you hover over the element.
+            </li>
+          </ul>
+          <p>Typographic scale when using abbreviation in text component:</p>
 
-        <Canvas of={AbbreviationComponent} />
+          <Canvas of={AbbreviationComponent.input} />
 
-        <h3>Blockquote</h3>
-        <p>The blockquote component is used to define a section that is quoted from another source.</p>
-        <ul>
-            <li>We can use the <code>blockquote tag</code> in any component to render the text found within the <code>blockquote tag</code>.</li>
-        </ul>
-        <p>Typographic scale when using blockquote in text component:</p>
+          <h3>Blockquote</h3>
+          <p>
+            The blockquote component is used to define a section that is quoted
+            from another source.
+          </p>
+          <ul>
+            <li>
+              We can use the <code>blockquote tag</code> in any component to
+              render the text found within the <code>blockquote tag</code>.
+            </li>
+          </ul>
+          <p>Typographic scale when using blockquote in text component:</p>
 
-        <Canvas of={BlockquoteComponent} />
+          <Canvas of={BlockquoteComponent.input} />
 
-        <h3>Cite</h3>
-        <p>The Cite component defines the title of a creative work (e.g. a book, a poem, a song, a movie, a painting, a sculpture, etc.).</p>
-        <ul>
-            <li>We can use <code>cite</code> in any component to render the text found within the <code>cite tag</code>.</li>
-        </ul>
-        <p>Typographic scale when using cite in text component:</p>
+          <h3>Cite</h3>
+          <p>
+            The Cite component defines the title of a creative work (e.g. a
+            book, a poem, a song, a movie, a painting, a sculpture, etc.).
+          </p>
+          <ul>
+            <li>
+              We can use <code>cite</code> in any component to render the text
+              found within the <code>cite tag</code>.
+            </li>
+          </ul>
+          <p>Typographic scale when using cite in text component:</p>
 
-        <Canvas of={CiteComponent} />
+          <Canvas of={CiteComponent.input} />
 
-        <h3>Code</h3>
-        <p>The code component is used to define a piece of computer code. The content inside is displayed in the browser's default monospace font.</p>
-        <ul>
-            <li>We can use the <code>code tag</code> in any component to render the text found within the <code>code tag</code> in monospace font.</li>
-        </ul>
-        <p>Typographic scale when using code in text component:</p>
+          <h3>Code</h3>
+          <p>
+            The code component is used to define a piece of computer code. The
+            content inside is displayed in the browser's default monospace font.
+          </p>
+          <ul>
+            <li>
+              We can use the <code>code tag</code> in any component to render
+              the text found within the <code>code tag</code> in monospace font.
+            </li>
+          </ul>
+          <p>Typographic scale when using code in text component:</p>
 
-        <Canvas of={CodeComponent} />
+          <Canvas of={CodeComponent.input} />
 
-        <h3>Description List</h3>
-        <p>A description list is a list of terms, with a description of each term.</p>
-        <ul>
-            <li>The <code>dl tag</code> defines the description list, the <code>dt tag</code> defines the term (name), and the <code>dd tag</code> describes each term.</li>
-        </ul>
+          <h3>Description List</h3>
+          <p>
+            A description list is a list of terms, with a description of each
+            term.
+          </p>
+          <ul>
+            <li>
+              The <code>dl tag</code> defines the description list, the{" "}
+              <code>dt tag</code> defines the term (name), and the{" "}
+              <code>dd tag</code> describes each term.
+            </li>
+          </ul>
 
-        <Canvas of={DescriptionlistComponent} />
+          <Canvas of={DescriptionlistComponent.input} />
 
-        <h3>Details</h3>
-        <p>The details tag creates a disclosure widget in which information is visible only when the widget is toggled into an "open" state. A summary or label must be provided using the summary element.</p>
+          <h3>Details</h3>
+          <p>
+            The details tag creates a disclosure widget in which information is
+            visible only when the widget is toggled into an "open" state. A
+            summary or label must be provided using the summary element.
+          </p>
 
-        <Canvas of={DetailsTagComponent} />
+          <Canvas of={DetailsTagComponent.input} />
 
-        <h3>Figcaption</h3>
-        <p>The <code>figcaption</code> tag is used to caption the image. The <code>figcaption</code> tag is used with the <code>figure</code> tag.</p>
+          <h3>Figcaption</h3>
+          <p>
+            The <code>figcaption</code> tag is used to caption the image. The{" "}
+            <code>figcaption</code> tag is used with the <code>figure</code>{" "}
+            tag.
+          </p>
 
-        <Canvas of={FigcaptionComponent} />
+          <Canvas of={FigcaptionComponent.input} />
 
-        <h3>Headings</h3>
-        <p>We can use the <code>h1/h2/h3/h4/h5/h6 tags</code> in any component to display the headings. h1 for most important heading to h6 for least important heading.</p>
-        <p>Typographic scale when using headings in text component:</p>
+          <h3>Headings</h3>
+          <p>
+            We can use the <code>h1/h2/h3/h4/h5/h6 tags</code> in any component
+            to display the headings. h1 for most important heading to h6 for
+            least important heading.
+          </p>
+          <p>Typographic scale when using headings in text component:</p>
 
-        <Canvas of={HeadingComponent} />
+          <Canvas of={HeadingComponent.input} />
 
-        <h3>Horizontal Rule</h3>
-        <p>The <code>hr tag</code> defines a thematic break in an HTML page, and is most often displayed as a horizontal rule.</p>
-        <ul>
-            <li>We can use the <code>hr tag</code> in any component to render a horizontal line.</li>
-        </ul>
-        <p>Typographic scale when using hr in text component:</p>
+          <h3>Horizontal Rule</h3>
+          <p>
+            The <code>hr tag</code> defines a thematic break in an HTML page,
+            and is most often displayed as a horizontal rule.
+          </p>
+          <ul>
+            <li>
+              We can use the <code>hr tag</code> in any component to render a
+              horizontal line.
+            </li>
+          </ul>
+          <p>Typographic scale when using hr in text component:</p>
 
-        <Canvas of={HrComponent} />
+          <Canvas of={HrComponent.input} />
 
-        <h3>Mark</h3>
-        <p>The <code>mark tag</code> defines marked or highlighted text.</p>
-        <ul>
-            <li>We can use the <code>mark tag</code> in any component to render the text found within the <code>mark tag</code> in a highlighted style.</li>
-        </ul>
-        <p>Typographic scale when using mark in text component:</p>
+          <h3>Mark</h3>
+          <p>
+            The <code>mark tag</code> defines marked or highlighted text.
+          </p>
+          <ul>
+            <li>
+              We can use the <code>mark tag</code> in any component to render
+              the text found within the <code>mark tag</code> in a highlighted
+              style.
+            </li>
+          </ul>
+          <p>Typographic scale when using mark in text component:</p>
 
-        <Canvas of={MarkComponent} />
+          <Canvas of={MarkComponent.input} />
 
-        <h3>Ordered List</h3>
-        <p>The <code>ol tag</code> defines an ordered list. An ordered list can be numerical or alphabetical.</p>
-        <ul>
-            <li>We can use the <code>ol tag</code> in any component to render the text found within the <code>ol tag</code> in a numerical or alphabetical list.</li>
-        </ul>
+          <h3>Ordered List</h3>
+          <p>
+            The <code>ol tag</code> defines an ordered list. An ordered list can
+            be numerical or alphabetical.
+          </p>
+          <ul>
+            <li>
+              We can use the <code>ol tag</code> in any component to render the
+              text found within the <code>ol tag</code> in a numerical or
+              alphabetical list.
+            </li>
+          </ul>
 
-        <Canvas of={ListComponent} />
+          <Canvas of={ListComponent.input} />
 
-        <h3>Paragraph</h3>
-        <p>The <code>p tag</code> defines a paragraph.</p>
-        <ul>
-            <li>We can use the <code>p tag</code> in any component to render the text found within the <code>p tag</code> in a paragraph.</li>
-        </ul>
-        <p>Typographic scale when using paragraph in text component:</p>
+          <h3>Paragraph</h3>
+          <p>
+            The <code>p tag</code> defines a paragraph.
+          </p>
+          <ul>
+            <li>
+              We can use the <code>p tag</code> in any component to render the
+              text found within the <code>p tag</code> in a paragraph.
+            </li>
+          </ul>
+          <p>Typographic scale when using paragraph in text component:</p>
 
-        <Canvas of={PComponent} />
+          <Canvas of={PComponent.input} />
 
-        <h3>Quotation</h3>
-        <p>The <code>q tag</code> defines a short quotation.</p>
-        <ul>
-            <li>We can use the <code>q tag</code> in any component to render the text found within the <code>q tag</code> in a short quotation.</li>
-        </ul>
-        <p>Typographic scale when using quotation in text component:</p>
+          <h3>Quotation</h3>
+          <p>
+            The <code>q tag</code> defines a short quotation.
+          </p>
+          <ul>
+            <li>
+              We can use the <code>q tag</code> in any component to render the
+              text found within the <code>q tag</code> in a short quotation.
+            </li>
+          </ul>
+          <p>Typographic scale when using quotation in text component:</p>
 
-        <Canvas of={QuotationComponent} />
+          <Canvas of={QuotationComponent.input} />
 
           <h3>Small</h3>
 
-          <p>The <code>small tag</code> defines smaller text.</p>
+          <p>
+            The <code>small tag</code> defines smaller text.
+          </p>
           <ul>
-            <li>We can use the <code>small tag</code> in any component to render the text found within the <code>small tag</code> in a smaller font size.</li>
+            <li>
+              We can use the <code>small tag</code> in any component to render
+              the text found within the <code>small tag</code> in a smaller font
+              size.
+            </li>
           </ul>
           <p>Typographic scale when using small in text component:</p>
 
-          <Canvas of={SmallComponent} />            
+          <Canvas of={SmallComponent.input} />
 
-            <h3>Unordered List</h3>
+          <h3>Unordered List</h3>
 
-            <p>The <code>ul tag</code> defines an unordered list. An unordered list can be bulleted.</p>
-            <ul>
-              <li>We can use the <code>ul tag</code> in any component to render the text found within the <code>ul tag</code> in a bulleted list.</li>
-            </ul>
+          <p>
+            The <code>ul tag</code> defines an unordered list. An unordered list
+            can be bulleted.
+          </p>
+          <ul>
+            <li>
+              We can use the <code>ul tag</code> in any component to render the
+              text found within the <code>ul tag</code> in a bulleted list.
+            </li>
+          </ul>
 
-            <Canvas of={ListComponent} />
+          <Canvas of={ListComponent.input} />
 
-            <h3>Usage</h3>
+          <h3>Usage</h3>
 
-            <p>- Include <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css </a> file in your HTML file, no other CSS and JS file required.</p>
-          </section>
-          )
-        }
-    }
-  }
+          <p>
+            - Include{" "}
+            <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+              https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css{" "}
+            </a>{" "}
+            file in your HTML file, no other CSS and JS file required.
+          </p>
+        </section>
+      ),
+    },
+  },
+});
 
+const TemplateHeading = (args, { globals: { locale } }) => {
+  const caption = getCaptionForLocaleHeading(locale);
+  return (
+    <>
+      <Heading type="1" label={caption.detail1}></Heading>
+      <Heading type="2" label={caption.detail2}></Heading>
+      <Heading type="3" label={caption.detail3}></Heading>
+      <Heading type="4" label={caption.detail4}></Heading>
+      <Heading type="5" label={caption.detail5}></Heading>
+      <Heading type="6" label={caption.detail6}></Heading>
+    </>
+  );
+};
+const TemplateAbbreviation = (args, { globals: { locale } }) => {
+  const caption = getCaptionForLocaleAbbr(locale);
+  return <Abbreviation type="1" label={caption.detail1}></Abbreviation>;
+};
+const TemplateBlockquote = (args, { globals: { locale } }) => {
+  const caption = getCaptionForLocaleBlockquote(locale);
+  return (
+    <Blockquote text={caption.detail} citeText={caption.citeText}></Blockquote>
+  );
+};
+const TemplateCite = (args, { globals: { locale } }) => {
+  const caption = getCaptionForLocaleCite(locale);
+  return (
+    <p>
+      <Cite label={caption.detail}></Cite>
+    </p>
+  );
+};
+const TemplateCode = (args, { globals: { locale } }) => {
+  const caption = getCaptionForLocaleCode(locale);
+  return (
+    <p>
+      {caption.detail1} <Code label={caption.detail2}></Code> {caption.detail3}{" "}
+      <Code label={caption.detail4}></Code> {caption.detail5}
+    </p>
+  );
+};
+const TemplateHr = (args, { globals: { locale } }) => {
+  const caption = getCaptionForLocaleHr(locale);
+  return <Hr detailsText={caption.detail}></Hr>;
+};
+const TemplateMark = (args, { globals: { locale } }) => {
+  const caption = getCaptionForLocaleMark(locale);
+  return <Mark label={caption.detail}></Mark>;
+};
+const TemplateP = (args, { globals: { locale } }) => {
+  const caption = getCaptionForLocaleParagraph(locale);
+  return <P label={caption.detail}></P>;
+};
+const TemplateQuotation = (args, { globals: { locale } }) => {
+  const caption = getCaptionForLocaleQuotation(locale);
+  return <Quotation label={caption.detail}></Quotation>;
+};
+const TemplateSmall = (args, { globals: { locale } }) => {
+  const caption = getCaptionForLocaleSmall(locale);
+  return <Small label={caption.detail}></Small>;
+};
+const TemplateList = (args, { globals: { locale } }) => {
+  const caption = getCaptionForLocaleList(locale);
+  return <List data={caption} type="ul"></List>;
+};
+const TemplateDescriptionlist = (args, { globals: { locale } }) => {
+  const caption = getCaptionForLocaleList(locale);
+  return <Descriptionlist data={caption}></Descriptionlist>;
+};
+const TemplateDetailsTag = (args, { globals: { locale } }) => {
+  const caption = getLocaleForDetails(locale);
+  return (
+    <DetailsTag
+      summary={caption.summary}
+      details={caption.details}
+    ></DetailsTag>
+  );
+};
+const TemplateFigcaption = (args, { globals: { locale } }) => {
+  const caption = getLocaleForFigcaption(locale);
+  return <Figcaption details={caption.details}></Figcaption>;
+};
 
+export const AbbreviationComponent = meta.story({
+  render: TemplateAbbreviation,
+  name: "Abbreviation",
+});
+export const HeadingComponent = meta.story({
+  render: TemplateHeading,
+  name: "Headings",
+});
+export const BlockquoteComponent = meta.story({
+  render: TemplateBlockquote,
+  name: "Blockquote",
+});
+export const CiteComponent = meta.story({
+  render: TemplateCite,
+  name: "Cite",
+});
+export const CodeComponent = meta.story({
+  render: TemplateCode,
+  name: "Code",
+});
+export const HrComponent = meta.story({
+  render: TemplateHr,
+  name: "Horizontal Rule",
+});
+export const MarkComponent = meta.story({
+  render: TemplateMark,
+  name: "Mark",
+});
+export const PComponent = meta.story({
+  render: TemplateP,
+  name: "Paragraph",
+});
+export const QuotationComponent = meta.story({
+  render: TemplateQuotation,
+  name: "Quotation",
+});
+export const SmallComponent = meta.story({
+  render: TemplateSmall,
+  name: "Small",
+});
+export const ListComponent = meta.story({
+  render: TemplateList,
+  name: "Unordered List",
+});
+export const DescriptionlistComponent = meta.story({
+  render: TemplateDescriptionlist,
+  name: "Description List",
+});
+export const DetailsTagComponent = meta.story({
+  render: TemplateDetailsTag,
+  name: "Details",
+});
+export const FigcaptionComponent = meta.story({
+  render: TemplateFigcaption,
+  name: "Figcaption",
+});
 
-  const TemplateHeading  = (args, {globals: {locale} }) => {
-    const caption = getCaptionForLocaleHeading(locale);
-    return (
-      <>
-        <Heading type="1" label={caption.detail1}></Heading>
-        <Heading type="2" label={caption.detail2}></Heading>
-        <Heading type="3" label={caption.detail3}></Heading>
-        <Heading type="4" label={caption.detail4}></Heading>
-        <Heading type="5" label={caption.detail5}></Heading>
-        <Heading type="6" label={caption.detail6}></Heading>
-      </>
-    );
+const getCaptionForLocaleHeading = (locale) => {
+  switch (locale) {
+    case "english":
+      const engText = {
+        detail1: "Headline 1",
+        detail2: "Headline 2",
+        detail3: "Headline 3",
+        detail4: "Headline 4",
+        detail5: "Headline 5",
+        detail6: "Headline 6",
+      };
+      return engText;
+    case "arabic":
+      const arabicText = {
+        detail1: "العنوان 1.",
+        detail2: "العنوان 2",
+        detail3: "العنوان 3",
+        detail4: "العنوان 4",
+        detail5: "العنوان 5",
+        detail6: "العنوان 6",
+      };
+      return arabicText;
+    case "burmese":
+      const burmeseText = {
+        detail1: "ခခေါင်းစီး ၁",
+        detail2: "ခေါင်းစဉ် ၂",
+        detail3: "ခေါင်းစဉ် ၃",
+        detail4: "ခေါင်းစဉ် ၄",
+        detail5: "ခေါင်းစဉ် ၅",
+        detail6: "ခေါင်းစီး ၆",
+      };
+      return burmeseText;
+    case "japanese":
+      const japaneseText = {
+        detail1: "見出し1",
+        detail2: "見出し2",
+        detail3: "見出し3",
+        detail4: "見出し4",
+        detail5: "見出し5",
+        detail6: "見出し6",
+      };
+      return japaneseText;
+    case "ukrainian":
+      const ukrainianText = {
+        detail1: "Заголовок 1",
+        detail2: "Заголовок 2",
+        detail3: "Заголовок 3",
+        detail4: "Заголовок 4",
+        detail5: "Заголовок 5",
+        detail6: "Заголовок 6",
+      };
+      return ukrainianText;
+    default:
+      return {
+        detail1: "Headline 1",
+        detail2: "Headline 2",
+        detail3: "Headline 3",
+        detail4: "Headline 4",
+        detail5: "Headline 5",
+        detail6: "Headline 6",
+      };
   }
-  const TemplateAbbreviation  = (args, {globals: {locale} }) => {
-    const caption = getCaptionForLocaleAbbr(locale);
-    return <Abbreviation type="1" label={caption.detail1}></Abbreviation>;
-  }
-  const TemplateBlockquote  = (args, {globals: {locale} }) => {
-    const caption = getCaptionForLocaleBlockquote(locale);
-    return (
-      <Blockquote
-        text={caption.detail}
-        citeText={caption.citeText}
-      ></Blockquote>
-    );
-  }
-  const TemplateCite  = (args, {globals: {locale} }) => {
-    const caption = getCaptionForLocaleCite(locale);
-    return (
-      <p>
-        <Cite label={caption.detail}></Cite>
-      </p>
-    );
-  }
-  const TemplateCode  = (args, {globals: {locale} }) => {
-    const caption = getCaptionForLocaleCode(locale);
-    return (
-      <p>
-        {caption.detail1} <Code label={caption.detail2}></Code> {
-          caption.detail3
-        } <Code label={caption.detail4}></Code> {caption.detail5}
-      </p>
-    );
-  }
-  const TemplateHr  = (args, {globals: {locale} }) => {
-    const caption = getCaptionForLocaleHr(locale);
-    return <Hr detailsText={caption.detail}></Hr>;
-  }
-  const TemplateMark  = (args, {globals: {locale} }) => {
-    const caption = getCaptionForLocaleMark(locale);
-    return <Mark label={caption.detail}></Mark>;
-  }
-  const TemplateP  = (args, {globals: {locale} }) => {
-    const caption = getCaptionForLocaleParagraph(locale);
-    return <P label={caption.detail}></P>;
-  }
-  const TemplateQuotation  = (args, {globals: {locale} }) => {
-    const caption = getCaptionForLocaleQuotation(locale);
-    return <Quotation label={caption.detail}></Quotation>;
-  }
-  const TemplateSmall  = (args, {globals: {locale} }) => {
-    const caption = getCaptionForLocaleSmall(locale);
-    return <Small label={caption.detail}></Small>;
-  }
-  const TemplateList  = (args, {globals: {locale} }) => {
-    const caption = getCaptionForLocaleList(locale);
-    return <List data={caption} type="ul"></List>;
-  }
-  const TemplateDescriptionlist  = (args, {globals: {locale} }) => {
-    const caption = getCaptionForLocaleList(locale);
-    return <Descriptionlist data={caption}></Descriptionlist>;
-  }
-  const TemplateDetailsTag  = (args, {globals: {locale} }) => {
-    const caption = getLocaleForDetails(locale);
-    return (
-      <DetailsTag
-        summary={caption.summary}
-        details={caption.details}
-      ></DetailsTag>
-    );
-  }
-  const TemplateFigcaption  = (args, {globals: {locale} }) => {
-    const caption = getLocaleForFigcaption(locale);
-    return <Figcaption details={caption.details}></Figcaption>;
-  }
-  
-
-
-  export const AbbreviationComponent = TemplateAbbreviation.bind({});  
-  AbbreviationComponent.storyName = "Abbreviation";
-  export const HeadingComponent = TemplateHeading.bind({});
-  HeadingComponent.storyName = "Headings";
-  export const BlockquoteComponent = TemplateBlockquote.bind({});
-  BlockquoteComponent.storyName = "Blockquote";
-  export const CiteComponent = TemplateCite.bind({});
-  CiteComponent.storyName = "Cite";
-  export const CodeComponent = TemplateCode.bind({});
-  CodeComponent.storyName = "Code";
-  export const HrComponent = TemplateHr.bind({});
-  HrComponent.storyName = "Horizontal Rule";
-  export const MarkComponent = TemplateMark.bind({});
-  MarkComponent.storyName = "Mark";
-  export const PComponent = TemplateP.bind({});
-  PComponent.storyName = "Paragraph";
-  export const QuotationComponent = TemplateQuotation.bind({});
-  QuotationComponent.storyName = "Quotation";
-  export const SmallComponent = TemplateSmall.bind({});
-  SmallComponent.storyName = "Small";
-  export const ListComponent = TemplateList.bind({});
-  ListComponent.storyName = "Unordered List";
-  export const DescriptionlistComponent = TemplateDescriptionlist.bind({});
-  DescriptionlistComponent.storyName = "Description List";
-  export const DetailsTagComponent = TemplateDetailsTag.bind({});
-  DetailsTagComponent.storyName = "Details";
-  export const FigcaptionComponent = TemplateFigcaption.bind({});
-  FigcaptionComponent.storyName = "Figcaption";
-
-  const getCaptionForLocaleHeading = (locale) => {
-    switch (locale) {
-      case "english":
-        const engText = {
-          detail1: "Headline 1",
-          detail2: "Headline 2",
-          detail3: "Headline 3",
-          detail4: "Headline 4",
-          detail5: "Headline 5",
-          detail6: "Headline 6",
-        };
-        return engText;
-      case "arabic":
-        const arabicText = {
-          detail1: "العنوان 1.",
-          detail2: "العنوان 2",
-          detail3: "العنوان 3",
-          detail4: "العنوان 4",
-          detail5: "العنوان 5",
-          detail6: "العنوان 6",
-        };
-        return arabicText;
-      case "burmese":
-        const burmeseText = {
-          detail1: "ခခေါင်းစီး ၁",
-          detail2: "ခေါင်းစဉ် ၂",
-          detail3: "ခေါင်းစဉ် ၃",
-          detail4: "ခေါင်းစဉ် ၄",
-          detail5: "ခေါင်းစဉ် ၅",
-          detail6: "ခေါင်းစီး ၆",
-        };
-        return burmeseText;
-      case "japanese":
-        const japaneseText = {
-          detail1: "見出し1",
-          detail2: "見出し2",
-          detail3: "見出し3",
-          detail4: "見出し4",
-          detail5: "見出し5",
-          detail6: "見出し6",
-        };
-        return japaneseText;
-      case "ukrainian":
-        const ukrainianText = {
-          detail1: "Заголовок 1",
-          detail2: "Заголовок 2",
-          detail3: "Заголовок 3",
-          detail4: "Заголовок 4",
-          detail5: "Заголовок 5",
-          detail6: "Заголовок 6",
-        };
-        return ukrainianText;
-      default:
-        return {
-          detail1: "Headline 1",
-          detail2: "Headline 2",
-          detail3: "Headline 3",
-          detail4: "Headline 4",
-          detail5: "Headline 5",
-          detail6: "Headline 6",
-        };
-    }
-  };
-
-
+};
 
 const getCaptionForLocaleAbbr = (locale) => {
   switch (locale) {
@@ -394,8 +505,6 @@ const getCaptionForLocaleAbbr = (locale) => {
   }
 };
 
-
-
 const getCaptionForLocaleBlockquote = (locale) => {
   switch (locale) {
     case "english":
@@ -421,8 +530,7 @@ const getCaptionForLocaleBlockquote = (locale) => {
       return arabicText;
     case "burmese":
       const burmeseText = {
-        detail:
-          "“Blockquote သည်အင်တာနက်ကိုယ်တိုင်၏နာကျင်မှုဖြစ်သည်။ ကူးတို့ဆိပ်ရဲ့ ဒဏ်ပေးအုံး ဘယ်သူလဲ။”",
+        detail: "“Blockquote သည်အင်တာနက်ကိုယ်တိုင်၏နာကျင်မှုဖြစ်သည်။ ကူးတို့ဆိပ်ရဲ့ ဒဏ်ပေးအုံး ဘယ်သူလဲ။”",
         citeText: "-နာမည် မျိုးနွယ်အမည်",
       };
       return burmeseText;
@@ -441,7 +549,6 @@ const getCaptionForLocaleBlockquote = (locale) => {
       };
   }
 };
-
 
 const getCaptionForLocaleCite = (locale) => {
   switch (locale) {
@@ -465,7 +572,6 @@ const getCaptionForLocaleCite = (locale) => {
   }
 };
 
-
 const getCaptionForLocaleCode = (locale) => {
   switch (locale) {
     case "english":
@@ -484,8 +590,7 @@ const getCaptionForLocaleCode = (locale) => {
         detail2: "length()",
         detail3: "об'єкта",
         detail4: "String",
-        detail5:
-          "містить довжину рядка у кодових одиницях UTF-16.",
+        detail5: "містить довжину рядка у кодових одиницях UTF-16.",
       };
       return ukText;
     case "arabic":
@@ -529,7 +634,6 @@ const getCaptionForLocaleCode = (locale) => {
       };
   }
 };
-
 
 const getLocaleForDetails = (locale) => {
   switch (locale) {
@@ -657,7 +761,6 @@ const getCaptionForLocaleHr = (locale) => {
   }
 };
 
-
 const getCaptionForLocaleMark = (locale) => {
   switch (locale) {
     case "english":
@@ -688,7 +791,10 @@ const getCaptionForLocaleParagraph = (locale) => {
       };
       return engText;
     case "ukrainian":
-      return {detail: "Будучи агентством Організації Об'єднаних Націй, що спеціалізується на питаннях розвитку, ПРООН підтримує стратегічні ініціативи, спрямовані на розвиток потенціалу, аби сприяти всебічному зростанню і сталому людському розвитку. Завдяки партнерству з національними, обласними та місцевими органами влади, громадянським суспільством і приватним сектором, ПРООН прагне підтримати Україну на шляху до подолання бідності, розвитку людського потенціалу, досягнення справедливих результатів, захисту довкілля і просування демократичного врядування."}
+      return {
+        detail:
+          "Будучи агентством Організації Об'єднаних Націй, що спеціалізується на питаннях розвитку, ПРООН підтримує стратегічні ініціативи, спрямовані на розвиток потенціалу, аби сприяти всебічному зростанню і сталому людському розвитку. Завдяки партнерству з національними, обласними та місцевими органами влади, громадянським суспільством і приватним сектором, ПРООН прагне підтримати Україну на шляху до подолання бідності, розвитку людського потенціалу, досягнення справедливих результатів, захисту довкілля і просування демократичного врядування.",
+      };
     case "arabic":
       const arabicText = {
         detail:
@@ -715,7 +821,6 @@ const getCaptionForLocaleParagraph = (locale) => {
   }
 };
 
-
 const getCaptionForLocaleQuotation = (locale) => {
   switch (locale) {
     case "english":
@@ -725,7 +830,10 @@ const getCaptionForLocaleQuotation = (locale) => {
       };
       return engText;
     case "ukrainian":
-      return {detail: "Еней був парубок моторний I хлопець хоть куди козак, Удавсь на всеє зле проворний, Завзятіший од всіх бурлак."}
+      return {
+        detail:
+          "Еней був парубок моторний I хлопець хоть куди козак, Удавсь на всеє зле проворний, Завзятіший од всіх бурлак.",
+      };
     case "arabic":
       const arabicText = {
         detail:
@@ -752,15 +860,15 @@ const getCaptionForLocaleQuotation = (locale) => {
   }
 };
 
-
-
 const getCaptionForLocaleSmall = (locale) => {
   switch (locale) {
     case "english":
       const engText = { detail: "Et occaecati eos nulla molestiae repellat." };
       return engText;
     case "ukrainian":
-      return {detail: "Програма ПРООН із підвищення стійкості та відновлення"}
+      return {
+        detail: "Програма ПРООН із підвищення стійкості та відновлення",
+      };
     case "arabic":
       const arabicText = {
         detail: "برنامج الأمم المتحدة الإنمائي في الدول العربية",
@@ -780,8 +888,6 @@ const getCaptionForLocaleSmall = (locale) => {
       return { detail: "Et occaecati eos nulla molestiae repellat." };
   }
 };
-
-
 
 const getCaptionForLocaleList = (locale) => {
   switch (locale) {
@@ -805,18 +911,18 @@ const getCaptionForLocaleList = (locale) => {
       return engText.data;
     case "ukrainian":
       return [
-          {
-            label: "НАПРЯМ 1",
-            text: "Можливості Уряду реагувати на кризові ситуації та вирішувати їх.",
-          },
-          {
-            label: "НАПРЯМ 2",
-            text: "Безперервне надання державних послуг.",
-          },
-          {
-            label: "НАПРЯМ 3",
-            text: "Аварійні роботи, що сприяють відновленню та відбудові.",
-          },
+        {
+          label: "НАПРЯМ 1",
+          text: "Можливості Уряду реагувати на кризові ситуації та вирішувати їх.",
+        },
+        {
+          label: "НАПРЯМ 2",
+          text: "Безперервне надання державних послуг.",
+        },
+        {
+          label: "НАПРЯМ 3",
+          text: "Аварійні роботи, що сприяють відновленню та відбудові.",
+        },
       ];
     case "arabic":
       const arabicText = {
@@ -892,4 +998,3 @@ const getCaptionForLocaleList = (locale) => {
       return dummy.data;
   }
 };
-

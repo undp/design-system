@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { Switch } from "./Switch";
 
 const getCaptionForLocale = (locale) => {
@@ -18,8 +19,7 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-
-export default {
+const meta = preview.meta({
   title: "Components/UI components/Buttons/Switch",
   argTypes: {
     size: {
@@ -63,16 +63,26 @@ export default {
         <>
           <h1>Switch Component</h1>
 
-          <p>A switch allows a user to toggle between two mutually exclusive options.</p>
+          <p>
+            A switch allows a user to toggle between two mutually exclusive
+            options.
+          </p>
 
           <h3>Overview</h3>
 
-          <p>The switch component is used to toggle between two mutually exclusive options, such as on and off. It can be customized in size, state, and display options.</p>
+          <p>
+            The switch component is used to toggle between two mutually
+            exclusive options, such as on and off. It can be customized in size,
+            state, and display options.
+          </p>
 
           <h4>When to use:</h4>
 
           <ul>
-            <li>Use a switch when you need to allow the user to toggle between two states.</li>
+            <li>
+              Use a switch when you need to allow the user to toggle between two
+              states.
+            </li>
             <li>Switches are commonly used in settings and forms.</li>
           </ul>
 
@@ -83,8 +93,12 @@ export default {
           <p>The switch component can have different sizes and states:</p>
 
           <ol>
-            <li>Sizes: <code>default</code>, <code>small</code></li>
-            <li>States: <code>default</code>, <code>disabled</code></li>
+            <li>
+              Sizes: <code>default</code>, <code>small</code>
+            </li>
+            <li>
+              States: <code>default</code>, <code>disabled</code>
+            </li>
           </ol>
 
           <h3>Behaviors</h3>
@@ -94,30 +108,32 @@ export default {
           <p>Switch components can have the following states:</p>
 
           <ul>
-            <li><strong>Default:</strong> The switch is in its normal state.</li>
-            <li><strong>Focus:</strong> The switch is focused, often indicated with a border or shadow.</li>
-            <li><strong>Disabled:</strong> The switch is disabled and cannot be toggled.</li>
+            <li>
+              <strong>Default:</strong> The switch is in its normal state.
+            </li>
+            <li>
+              <strong>Focus:</strong> The switch is focused, often indicated
+              with a border or shadow.
+            </li>
+            <li>
+              <strong>Disabled:</strong> The switch is disabled and cannot be
+              toggled.
+            </li>
           </ul>
 
-          <Canvas>
-            <Story name="Switch" >
-              {(args) => (
-                <Switch
-                  label={caption.label}
-                  valueOn={caption.on}
-                  valueOff={caption.off}
-                  id="edit-switch"
-                  {...args}
-                />
-              )}
-            </Story>
-          </Canvas>
+          <Canvas of={SwitchStory} />
 
           <h3>Usage</h3>
 
           <ul>
-            <li>Copy the HTML from the HTML Tab of the canvas for the switch component from the controls.</li>
-            <li>Include the CSS files listed below concerning the switch component.</li>
+            <li>
+              Copy the HTML from the HTML Tab of the canvas for the switch
+              component from the controls.
+            </li>
+            <li>
+              Include the CSS files listed below concerning the switch
+              component.
+            </li>
           </ul>
 
           <h3>CSS and JS References</h3>
@@ -127,8 +143,16 @@ export default {
           <p>Add the base layout style from:</p>
 
           <ul>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css</a></li>
-            <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/switch.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/switch.min.css</a></li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/base-minimal.min.css
+              </a>
+            </li>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/switch.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/switch.min.css
+              </a>
+            </li>
           </ul>
 
           <p>Use the above CSS concerning the switch component.</p>
@@ -143,16 +167,11 @@ export default {
             <li>The switch changes its appearance when toggled.</li>
             <li>The switch changes its appearance when hovered or focused.</li>
           </ul>
-
-          
-
-          
-
         </>
       ),
     },
   },
-};
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -165,7 +184,9 @@ const Template = (args, { globals: { locale } }) => {
       {...args}
     />
   );
-}
+};
 
-export const SwitchStory = Template.bind({});
-SwitchStory.storyName = "Switch";
+export const SwitchStory = meta.story({
+  render: Template,
+  name: "Switch",
+});

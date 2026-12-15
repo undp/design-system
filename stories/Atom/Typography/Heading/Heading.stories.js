@@ -1,18 +1,80 @@
-import { Meta, Story } from '@storybook/addon-docs/blocks';
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
+import { Heading } from "./Heading";
 
-const getCaptionForLocale = (locale) => {
-  switch(locale) {
-    case 'english': const engText = {detail1: 'HEADLINE 1', detail2: 'Headline 2', detail3: 'Headline 3', detail4: 'Headline 4', detail5: 'Headline 5', detail6: 'HEADLINE 6'}; return engText;
-    case "ukrainian": return {detail1: "Заголовок 1", detail2: "Заголовок 2", detail3: "Заголовок 3", detail4: "Заголовок 4", detail5: "Заголовок 5", detail6: "Заголовок 6"};
-    case 'arabic': const arabicText = {detail1: 'العنوان 1.', detail2: 'العنوان 2', detail3: 'العنوان 3', detail4: 'العنوان 4', detail5: 'العنوان 5', detail6: 'العنوان 6'}; return arabicText;
-    case 'burmese': const burmeseText = {detail1: 'ခခေါင်းစီး ၁', detail2: 'ခေါင်းစဉ် ၂', detail3: 'ခေါင်းစဉ် ၃', detail4: 'ခေါင်းစဉ် ၄', detail5: 'ခေါင်းစဉ် ၅', detail6: 'ခေါင်းစဉ် ၆'}; return burmeseText;
-    case 'japanese': const japaneseText = {detail1: '見出し1', detail2: '見出し2', detail3: '見出し3', detail4: '見出し4', detail5: '見出し5', detail6: '見出し6'}; return japaneseText;
-    default:
-      return {detail1: 'HEADLINE 1', detail2: 'Headline 2', detail3: 'Headline 3', detail4: 'Headline 4', detail5: 'Headline 5', detail6: 'HEADLINE 6'};
-  }
-};
+const renderHeadingScale = () => (
+  <>
+    <Heading type="1" label="Heading level 1" />
+    <Heading type="2" label="Heading level 2" />
+    <Heading type="3" label="Heading level 3" />
+    <Heading type="4" label="Heading level 4" />
+    <Heading type="5" label="Heading level 5" />
+    <Heading type="6" label="Heading level 6" />
+  </>
+);
 
+const meta = preview.meta({
+  title: "Foundation/Typography/Headers",
+  component: Heading,
+  argTypes: {
+    type: {
+      name: "Heading level",
+      control: { type: "select" },
+      options: ["1", "2", "3", "4", "5", "6"],
+      description: "Selects the semantic HTML heading level, from h1 to h6.",
+    },
+    label: {
+      control: { type: "text" },
+      description: "Text displayed inside the heading.",
+    },
+    applyFitTitle: {
+      name: "Fit heading text",
+      control: { type: "boolean" },
+      description:
+        "Adjusts the heading font size to fit its available width. Enabled by default for level 2 headings.",
+    },
+  },
+  parameters: {
+    docs: {
+      page: () => (
+        <>
+          <h1>Headings</h1>
+          <p>
+            Use headings to organize page content into a clear, hierarchical
+            structure. Choose the heading level based on the content outline,
+            rather than its visual appearance.
+          </p>
 
-export default {
-  title: 'Foundation/Typography/Headers',
-};
+          <h2>Heading levels</h2>
+          <p>
+            The component renders the matching semantic HTML element, from{" "}
+            <code>h1</code> through <code>h6</code>.
+          </p>
+          <Canvas of={HeadingScale} />
+
+          <h2>Usage</h2>
+          <p>
+            Set <code>type</code> to a level from <code>"1"</code> to{" "}
+            <code>"6"</code> and pass the heading text in <code>label</code>.
+            Level 2 headings use text fitting by default; set{" "}
+            <code>applyFitTitle</code> to override that behavior.
+          </p>
+          <Canvas of={HeadingStory} />
+        </>
+      ),
+    },
+  },
+});
+
+export const HeadingScale = meta.story({
+  render: renderHeadingScale,
+  name: "Heading levels",
+});
+
+export const HeadingStory = meta.story({
+  args: {
+    type: "2",
+    label: "A clear, descriptive heading",
+  },
+  name: "Heading",
+});

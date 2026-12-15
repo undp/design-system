@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { Smallcopy } from "./SmallCopy";
 
 const getCaptionForLocale = (locale) => {
@@ -95,60 +96,56 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default { 
+const meta = preview.meta({
   title: "Components/UI components/Text/Small copy lockup",
   parameters: {
     docs: {
-        page: () => (
-            <>
-              <h1>Small Copy Lockup</h1>
+      page: () => (
+        <>
+          <h1>Small Copy Lockup</h1>
 
-              <p>The Small Copy Lockup component defines a section of information data with some items - location, phone number, and email ID.</p>
+          <p>
+            The Small Copy Lockup component defines a section of information
+            data with some items - location, phone number, and email ID.
+          </p>
 
-              <Canvas>
-                <Story name="Small copy lockup">
-                  {(args, { globals: { locale } }) => {
-                    const caption = getCaptionForLocale(locale);
-                    return (
-                      <Smallcopy
-                        locationName={caption.locationlabel}
-                        phoneName={caption.phonelabel}
-                        phonenumber={caption.phone}
-                        emailName={caption.emaillabel}
-                        emailid={caption.email}
-                      ></Smallcopy>
-                    );
-                  }}
-                </Story>
-              </Canvas>
+          <Canvas of={SmallCopyStory} />
 
-              <h3>Usage</h3>
+          <h3>Usage</h3>
 
-              <ul>
-                <li>Take HTML from the HTML tab in canvas whichever background color you like.</li>
-                <li>Include CSS and JS from the 'CSS and JS References' section.</li>
-              </ul>
+          <ul>
+            <li>
+              Take HTML from the HTML tab in canvas whichever background color
+              you like.
+            </li>
+            <li>
+              Include CSS and JS from the 'CSS and JS References' section.
+            </li>
+          </ul>
 
-              <h3>CSS and JS References</h3>
+          <h3>CSS and JS References</h3>
 
-              <h4>CSS:</h4>
-              <p>Add the base style only, located at <strong>dist/css/base-minimal.min.css</strong> along with the following:</p>
-              <ul>
-                <li><a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/smallcopy.min.css">https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/smallcopy.min.css</a></li>
-              </ul>
+          <h4>CSS:</h4>
+          <p>
+            Add the base style only, located at{" "}
+            <strong>dist/css/base-minimal.min.css</strong> along with the
+            following:
+          </p>
+          <ul>
+            <li>
+              <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/smallcopy.min.css">
+                https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components/smallcopy.min.css
+              </a>
+            </li>
+          </ul>
 
-              <h4>JS:</h4>
-              <p>NA</p>
-
-              
-
-              
-
-            </>
-        )
-    }
-  }
-}
+          <h4>JS:</h4>
+          <p>NA</p>
+        </>
+      ),
+    },
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
@@ -161,8 +158,9 @@ const Template = (args, { globals: { locale } }) => {
       emailid={caption.email}
     ></Smallcopy>
   );
-}
+};
 
-export const SmallCopyStory = Template.bind({});
-SmallCopyStory.storyName = "Small copy lockup";
-
+export const SmallCopyStory = meta.story({
+  render: Template,
+  name: "Small copy lockup",
+});

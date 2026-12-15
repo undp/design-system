@@ -1,4 +1,5 @@
-import { Meta, Story, Canvas } from "@storybook/addon-docs/blocks";
+import preview from "#.storybook/preview";
+import { Canvas } from "@storybook/addon-docs/blocks";
 import { LightboxGallery } from "./LightboxGallery";
 import galleryThum1 from "../../../../assets/images/parallax-gallery-thumb1.jpg";
 import galleryImg1 from "../../../../assets/images/parallax-gallery-img1.jpg";
@@ -353,109 +354,103 @@ const getCaptionForLocale = (locale) => {
   }
 };
 
-export default {
- title: "Components/UI components/Gallery/Lightbox gallery",
+const meta = preview.meta({
+  title: "Components/UI components/Gallery/Lightbox gallery",
   component: LightboxGallery,
   parameters: {
     docs: {
       page: () => (
         <>
           <h1>Lightbox Gallery</h1>
-  
+
           <h3>Overview</h3>
-  
+
           <p>
             The Lightbox Gallery displays images in the front darkening the rest
             of the webpage.
           </p>
-  
+
           <h4>When to use:</h4>
-  
+
           <p>To gain the attention of the user.</p>
-  
+
           <h3>Formatting</h3>
-  
+
           <h4>Default</h4>
-  
+
           <p>
             It consists of two sections: text with CTA link section and Image
             section.
           </p>
-  
+
           <h3>Content</h3>
-  
+
           <h3>Behaviors</h3>
-  
+
           <h4>States</h4>
-  
+
           <p>
             There will be a set of 2-row images when clicked on a specific image
             then that image will be displayed in a popup view. The component is
             compatible with both mobile and tablet.
           </p>
-  
+
           <p>View of a set of images in a row:</p>
-  
+
           <p>When selected a specific image:</p>
-  
-          <Canvas>
-            <Story name="Lightbox Gallery">
-            {(args, { globals: { locale } }) => {
-              const caption = getCaptionForLocale(locale);
-              return (
-                <LightboxGallery
-                  titleText={caption.titleText}
-                  descText={caption.descText}
-                  buttonText={caption.buttonText}
-                  data={caption.featureddata}
-                  {...args}
-                ></LightboxGallery>
-              );
-            }}
-            </Story>
-          </Canvas>
+
+          <Canvas of={LightGallery} />
 
           <div>
             <h3>Usage:</h3>
-  
-            
-          <ul>
-            <li>Copy HTML from the HTML tab of the canvas.</li>
-            <li>Include the CSS and JS files listed below.</li>
-            <li>
+
+            <ul>
+              <li>Copy HTML from the HTML tab of the canvas.</li>
+              <li>Include the CSS and JS files listed below.</li>
+              <li>
                 Refer{" "}
                 <a href="https://github.com/undp/design-system/wiki/Swiper-documentation">
                   this document
                 </a>{" "}
                 for Swiper integration & options
               </li>
-            <li>Choose one of the following initialization methods:</li>
-          </ul>
+              <li>Choose one of the following initialization methods:</li>
+            </ul>
 
-          
-
-          <h4>Method 1: Automatic Initialization (Recommended)</h4>
-          <ul>
-            <li>Include the component initializer script:
-              <code>&lt;script src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js"&gt;&lt;/script&gt;</code>
-            </li>
-            <li>Add the required data attribute to your lightbox gallery element:
-              <code>data-undpds-component="lightbox-gallery"</code>
-            </li>
-            <li>The lightbox gallery will initialize automatically when the page loads - no JavaScript calls required!</li>
-          </ul>
-          <h4>Method 2: Manual Initialization (Traditional)</h4>
-          <ul>
-            <li>Include <code>lightbox-gallery.min.js</code> in your HTML.</li>
-            <li>Call the initialization function directly in your JavaScript:
-              <code>lightboxGallery();</code>
-            </li>
-          </ul>
+            <h4>Method 1: Automatic Initialization (Recommended)</h4>
+            <ul>
+              <li>
+                Include the component initializer script:
+                <code>
+                  &lt;script
+                  src="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js"&gt;&lt;/script&gt;
+                </code>
+              </li>
+              <li>
+                Add the required data attribute to your lightbox gallery
+                element:
+                <code>data-undpds-component="lightbox-gallery"</code>
+              </li>
+              <li>
+                The lightbox gallery will initialize automatically when the page
+                loads - no JavaScript calls required!
+              </li>
+            </ul>
+            <h4>Method 2: Manual Initialization (Traditional)</h4>
+            <ul>
+              <li>
+                Include <code>lightbox-gallery.min.js</code> in your HTML.
+              </li>
+              <li>
+                Call the initialization function directly in your JavaScript:
+                <code>lightboxGallery();</code>
+              </li>
+            </ul>
 
             <h3>CSS and JS References</h3>
-  
+
             <h4>CSS:</h4>
-  
+
             <p>
               Add the base layout style from
               <ul>
@@ -496,9 +491,9 @@ export default {
                 </li>
               </ul>
             </p>
-  
+
             <h4>JS:</h4>
-  
+
             <ul>
               <li>
                 <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/lightbox-gallery.min.js">
@@ -508,42 +503,41 @@ export default {
               <li>
                 <a href="https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/init.min.js">
                   init.min.js
-                </a> (for automatic initialization)
+                </a>{" "}
+                (for automatic initialization)
               </li>
             </ul>
-  
+
             <h3>Interactions</h3>
-  
+
             <ul>
               <li>By clicking on the image, it opens in the lightbox.</li>
               <li>By clicking on the close option, it can be closed.</li>
               <li>
-                By swiping left/right or by using keyboard arrows, the images can
-                be navigated.
+                By swiping left/right or by using keyboard arrows, the images
+                can be navigated.
               </li>
             </ul>
-  
-            
-  
-            
           </div>
         </>
       ),
     },
-  }
-};
+  },
+});
 
 const Template = (args, { globals: { locale } }) => {
   const caption = getCaptionForLocale(locale);
- return (
-  <LightboxGallery
-  titleText={caption.titleText}
-  descText={caption.descText}
-  buttonText={caption.buttonText}
-  data={caption.featureddata}
-  {...args}
-></LightboxGallery>
- )
+  return (
+    <LightboxGallery
+      titleText={caption.titleText}
+      descText={caption.descText}
+      buttonText={caption.buttonText}
+      data={caption.featureddata}
+      {...args}
+    ></LightboxGallery>
+  );
 };
 
-export const LightGallery = Template.bind({});
+export const LightGallery = meta.story({
+  render: Template,
+});
