@@ -19,3 +19,4 @@ chromatic-diagnostics.json
 docs/test-*.html
 .playwright-mcp
 /.cache
+*.log
