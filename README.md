@@ -19,7 +19,7 @@ Living Style Guide & Documentation: **[Demo](https://design.undp.org)**
 ```bash
 npm install @undp/design-system
 ```
-See Starter project at the link below for details of implementaiton
+See Starter project at the link below for details of implementation
 
 ## Starter project
 
@@ -60,7 +60,7 @@ View available Components [here](https://design.undp.org). Every components has 
 - All Design System assets ready for production available as a separate package: [@undp/design-system-assets](https://www.npmjs.com/package/@undp/design-system-assets)
 - It can be used as a dependency or linked via CDN (https://cdn.jsdelivr.net/npm/@undp/design-system-assets/)
 - CSS components and templates are available as individual css files and as cumulative [components.min.css](https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/components.min.css) / [templates.min.css](https://cdn.jsdelivr.net/npm/@undp/design-system-assets/css/templates.min.css)
-- JS plugins available as inidividual files and as a single script [all.min.js](https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/all.min.js)
+- JS plugins available as individual files and as a single script [all.min.js](https://cdn.jsdelivr.net/npm/@undp/design-system-assets/js/all.min.js)
 
 ## License
 
