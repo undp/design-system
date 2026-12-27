@@ -107,7 +107,7 @@ const meta = preview.meta({
       page: () => (
         <>
           <h1>Text Panel</h1>
-          <p>On the text panel, it shows all the forms structures.</p>
+          <p>On the text panel, it shows all the form structures.</p>
 
           <h3>Overview</h3>
           <p>
