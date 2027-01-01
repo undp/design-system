@@ -101,7 +101,7 @@
     "react-syntax-highlighter": "^16.1.2",
     "remove-files-webpack-plugin": "^1.5.0",
     "resolve-url-loader": "^5.0.0",
-    "sass": "^1.109.0",
+    "sass": "^2.3.0",
     "sass-embedded": "^1.109.0",
     "sass-loader": "^17.1.1",
     "storybook": "^11.0.5",
